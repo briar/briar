@@ -45,7 +45,13 @@ public final class AndroidVoiceRecorder {
 			r.prepare();
 			r.start();
 		} catch (IOException | RuntimeException e) {
-			r.release();
+			// A partly configured recorder must not leak native resources.
+			try {
+				r.release();
+			} catch (RuntimeException ignored) {
+				// Keep the original setup failure
+			}
+			output.delete();
 			throw new IOException("Unable to start AAC voice recorder", e);
 		}
 		recorder = r;
