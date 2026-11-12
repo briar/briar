@@ -96,6 +96,8 @@ public abstract class ThreadListActivity<I extends ThreadItem, A extends ThreadI
 			int position = adapter.getVisibleUnreadPosBottom(layoutManager);
 			if (position != NO_POSITION) {
 				list.getRecyclerView().scrollToPosition(position);
+			} else {
+				scrollToBottom();
 			}
 		});
 
@@ -222,6 +224,11 @@ public abstract class ThreadListActivity<I extends ThreadItem, A extends ThreadI
 		if (position != NO_POSITION) {
 			layoutManager.scrollToPositionWithOffset(position, 0);
 		}
+	}
+
+	private void scrollToBottom() {
+		int count = adapter.getItemCount();
+		if (count > 0) list.getRecyclerView().scrollToPosition(count - 1);
 	}
 
 	protected void displaySnackbar(@StringRes int stringId) {

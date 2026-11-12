@@ -72,11 +72,15 @@ public class UnreadMessageButton extends FrameLayout {
 	}
 
 	public void setUnreadCount(int count) {
+		setUnreadCount(count, false);
+	}
+
+	public void setUnreadCount(int count, boolean alwaysShow) {
+		if (count == 0 && !alwaysShow) fab.hide();
+		else fab.show();
 		if (count == 0) {
-			fab.hide();
 			unread.setVisibility(INVISIBLE);
 		} else {
-			fab.show();
 			unread.setVisibility(VISIBLE);
 			unread.setText(String.format(Locale.getDefault(), "%d", count));
 		}
