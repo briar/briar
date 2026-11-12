@@ -71,6 +71,11 @@ public class UnreadMessageButton extends FrameLayout {
 		fab.setOnClickListener(l);
 	}
 
+	@Override
+	public void setOnLongClickListener(@Nullable OnLongClickListener l) {
+		fab.setOnLongClickListener(l);
+	}
+
 	public void setUnreadCount(int count) {
 		setUnreadCount(count, false);
 	}

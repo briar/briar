@@ -100,6 +100,10 @@ public abstract class ThreadListActivity<I extends ThreadItem, A extends ThreadI
 				scrollToBottom();
 			}
 		});
+		downButton.setOnLongClickListener(v -> {
+			scrollToBottom();
+			return true;
+		});
 
 		viewModel.getItems().observe(this, result -> result
 				.onError(this::handleException)
