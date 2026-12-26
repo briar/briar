@@ -58,7 +58,7 @@ class ThreadScrollListener<I extends ThreadItem>
 	private void updateUnreadButtons(int firstVisible, int lastVisible,
 			int count) {
 		if (firstVisible == NO_POSITION || lastVisible == NO_POSITION) {
-			setUnreadButtons(0, 0);
+			setUnreadButtons(0, 0, false);
 			return;
 		}
 		int unreadCounterFirst = 0;
@@ -71,16 +71,18 @@ class ThreadScrollListener<I extends ThreadItem>
 			I item = requireNonNull(adapter.getItemAt(i));
 			if (!item.isRead()) unreadCounterLast++;
 		}
-		setUnreadButtons(unreadCounterFirst, unreadCounterLast);
+		setUnreadButtons(unreadCounterFirst, unreadCounterLast,
+				lastVisible < count - 1);
 	}
 
-	private void setUnreadButtons(int upCount, int downCount) {
+	private void setUnreadButtons(int upCount, int downCount,
+			boolean showDownButton) {
 		if (LOG.isLoggable(INFO)) {
 			LOG.info("Updating unread count: top=" + upCount +
 					" bottom=" + downCount);
 		}
 		upButton.setUnreadCount(upCount);
-		downButton.setUnreadCount(downCount);
+		downButton.setUnreadCount(downCount, showDownButton);
 	}
 
 }
