@@ -57,21 +57,28 @@ public class VoiceActivity extends BriarActivity {
 	private void loadAttachment(AttachmentItem item) {
 		status.setText("Loading voice message…");
 		runOnDbThread(() -> {
+			File temp = null;
 			try {
+				temp = File.createTempFile("playback-", ".m4a", getCacheDir());
+				File file = temp;
 				Attachment attachment = attachmentReader.getAttachment(item.getHeader());
-				File file = new File(getCacheDir(), "playback-" + System.currentTimeMillis() + ".m4a");
 				try (InputStream in = attachment.getStream();
 						FileOutputStream out = new FileOutputStream(file)) {
 					byte[] buffer = new byte[8192];
 					int read;
 					while ((read = in.read(buffer)) != -1) out.write(buffer, 0, read);
 				}
-				runOnUiThreadUnlessDestroyed(() -> {
+				runOnUiThread(() -> {
+					if (isDestroyed() || isFinishing()) {
+						file.delete();
+						return;
+					}
 					playbackFile = file;
 					status.setText("Voice message ready");
 					playButton.setEnabled(true);
 				});
 			} catch (Exception e) {
+				if (temp != null) temp.delete();
 				runOnUiThreadUnlessDestroyed(() -> {
 					status.setText("Unable to load voice message");
 					playButton.setEnabled(false);
@@ -81,30 +88,53 @@ public class VoiceActivity extends BriarActivity {
 	}
 
 	private void togglePlayback() {
-		if (player != null && player.isPlaying()) {
-			player.pause();
-			playButton.setText("Play voice message");
-			status.setText("Paused");
-			return;
-		}
 		if (playbackFile == null) return;
 		try {
-			if (player == null) player = new MediaPlayer();
-			else player.reset();
-			player.setDataSource(playbackFile.getAbsolutePath());
-			player.setOnPreparedListener(mp -> {
-				mp.start();
-				playButton.setText("Pause voice message");
-				status.setText("Playing");
+			if (player != null) {
+				if (player.isPlaying()) {
+					player.pause();
+					playButton.setText("Play voice message");
+					status.setText("Paused");
+				} else startPlayback(player);
+				return;
+			}
+			playButton.setEnabled(false);
+			player = new MediaPlayer();
+			player.setOnErrorListener((mp, what, extra) -> {
+				if (player == mp) playbackFailed();
+				return true;
 			});
+			player.setDataSource(playbackFile.getAbsolutePath());
+			player.setOnPreparedListener(this::startPlayback);
 			player.setOnCompletionListener(mp -> {
+				if (mp != player) return;
 				playButton.setText("Play voice message");
 				status.setText("Finished");
 			});
 			player.prepareAsync();
 		} catch (Exception e) {
-			status.setText("Unable to play voice message");
+			playbackFailed();
 		}
+	}
+
+	private void startPlayback(MediaPlayer mp) {
+		if (mp != player) return;
+		try {
+			mp.start();
+			playButton.setEnabled(true);
+			playButton.setText("Pause voice message");
+			status.setText("Playing");
+		} catch (IllegalStateException e) {
+			playbackFailed();
+		}
+	}
+
+	private void playbackFailed() {
+		if (player != null) player.release();
+		player = null;
+		playButton.setEnabled(true);
+		playButton.setText("Play voice message");
+		status.setText("Unable to play voice message");
 	}
 
 	@Override

@@ -1,6 +1,7 @@
 package org.briarproject.bramble.voice;
 
 import android.media.MediaRecorder;
+import android.os.SystemClock;
 
 import org.briarproject.bramble.api.voice.VoiceMessage;
 import org.briarproject.nullsafety.NotNullByDefault;
@@ -31,28 +32,24 @@ public final class AndroidVoiceRecorder {
 			throw new IOException("Unable to create recording directory");
 
 		MediaRecorder r = new MediaRecorder();
-		r.setAudioSource(MediaRecorder.AudioSource.MIC);
-		r.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4);
-		r.setAudioEncoder(MediaRecorder.AudioEncoder.AAC);
-		// Keep the bitrate low for cellular transfer, but don't force a sampling
-		// rate. Some older Android/Samsung AAC encoders reject 16 kHz even though
-		// they support AAC/MPEG-4 perfectly well.
-		r.setAudioEncodingBitRate(24000);
-		r.setMaxDuration(MAX_DURATION_MS);
-		r.setOutputFile(output.getAbsolutePath());
 		try {
+			r.setAudioSource(MediaRecorder.AudioSource.MIC);
+			r.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4);
+			r.setAudioEncoder(MediaRecorder.AudioEncoder.AAC);
+			// Keep the bitrate low for cellular transfer, but don't force a sampling
+			// rate. Some older Android/Samsung AAC encoders reject 16 kHz even though
+			// they support AAC/MPEG-4 perfectly well.
+			r.setAudioEncodingBitRate(24000);
+			r.setMaxDuration(MAX_DURATION_MS);
+			r.setOutputFile(output.getAbsolutePath());
 			r.prepare();
-		r.start();
-		} catch (RuntimeException e) {
-			try {
-				r.reset();
-			} finally {
-				r.release();
-			}
+			r.start();
+		} catch (IOException | RuntimeException e) {
+			r.release();
 			throw new IOException("Unable to start AAC voice recorder", e);
 		}
 		recorder = r;
-		startedAt = System.currentTimeMillis();
+		startedAt = SystemClock.elapsedRealtime();
 	}
 
 	public VoiceMessage stop() {
@@ -61,10 +58,10 @@ public final class AndroidVoiceRecorder {
 		recorder = null;
 		try {
 			r.stop();
-	} finally {
+		} finally {
 			r.release();
-	}
-		long duration = Math.min(MAX_DURATION_MS, System.currentTimeMillis() - startedAt);
+		}
+		long duration = Math.min(MAX_DURATION_MS, SystemClock.elapsedRealtime() - startedAt);
 		return new VoiceMessage(output.getName(), duration, output.length());
 	}
 

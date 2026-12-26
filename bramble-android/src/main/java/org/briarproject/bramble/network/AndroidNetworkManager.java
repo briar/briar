@@ -14,7 +14,6 @@ import android.net.NetworkCapabilities;
 import android.net.NetworkInfo;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
-import android.os.Build;
 import android.telephony.TelephonyManager;
 
 import org.briarproject.bramble.api.Cancellable;
@@ -96,7 +95,7 @@ class AndroidNetworkManager implements NetworkManager, Service {
 		connectivityManager = (ConnectivityManager)
 				requireNonNull(app.getSystemService(CONNECTIVITY_SERVICE));
 		telephonyManager = (TelephonyManager)
-				requireNonNull(app.getSystemService(TELEPHONY_SERVICE));
+				app.getSystemService(TELEPHONY_SERVICE);
 	}
 
 	@Override
@@ -156,18 +155,18 @@ class AndroidNetworkManager implements NetworkManager, Service {
 		try {
 			if (SDK_INT >= 23) {
 				Network active = connectivityManager.getActiveNetwork();
-				if (active != null) {
-					NetworkCapabilities capabilities =
-							connectivityManager.getNetworkCapabilities(active);
-					if (capabilities != null &&
-							capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) {
-						int type = telephonyManager.getDataNetworkType();
-						return mapTelephonyType(type);
-					}
-				}
+				if (active == null) return CellularNetworkType.UNKNOWN;
+				NetworkCapabilities capabilities =
+						connectivityManager.getNetworkCapabilities(active);
+				if (capabilities == null) return CellularNetworkType.UNKNOWN;
+				if (!capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR))
+					return CellularNetworkType.NONE;
 			}
-			return mapTelephonyType(telephonyManager.getNetworkType());
-		} catch (SecurityException e) {
+			if (telephonyManager == null) return CellularNetworkType.UNKNOWN;
+			int type = SDK_INT >= 24 ? telephonyManager.getDataNetworkType()
+					: telephonyManager.getNetworkType();
+			return mapTelephonyType(type);
+		} catch (SecurityException | UnsupportedOperationException e) {
 			logException(LOG, WARNING, e);
 			return CellularNetworkType.UNKNOWN;
 		}

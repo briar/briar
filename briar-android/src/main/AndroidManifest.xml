@@ -153,6 +153,10 @@
 		</activity>
 
 		<activity
+			android:name="org.briarproject.briar.android.conversation.VoiceActivity"
+			android:exported="false" />
+
+		<activity
 			android:name=".android.conversation.ImageActivity"
 			android:exported="false"
 			android:parentActivityName="org.briarproject.briar.android.conversation.ConversationActivity"
