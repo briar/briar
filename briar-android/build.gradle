@@ -16,17 +16,16 @@ def getStdout = { command, defaultValue ->
 }
 
 android {
-	compileSdkVersion 37
-	buildToolsVersion '37.0.0'
-	packagingOptions {
+	compileSdk 37
+	packaging {
 		jniLibs {
 			keepDebugSymbols += ['**/*.so']
 		}
 	}
 
 	defaultConfig {
-		minSdkVersion 21
-		targetSdkVersion 37
+		minSdk 21
+		targetSdk 37
 		versionCode 1
 		versionName "0.1.0"
 		applicationId "app.kliq.lite"
@@ -51,7 +50,7 @@ android {
 			applicationIdSuffix ".debug"
 			//noinspection NotShrinkingResources
 			shrinkResources false
-			minifyEnabled true
+			minifyEnabled false
 			crunchPngs false
 			proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.txt'
 			testProguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.txt', 'proguard-test.txt'
