@@ -1,0 +1,163 @@
+name: Monitor Briar upstream improvements
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: kliq-upstream-monitor
+  cancel-in-progress: false
+
+jobs:
+  inspect-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out KLIQ branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Compare official Briar upstream and prepare review report
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const upstream = { owner: 'briar', repo: 'briar' };
+            const baselinePath = '.github/upstream/briar-baseline.txt';
+            const fs = require('fs');
+
+            const base = fs.readFileSync(baselinePath, 'utf8').trim();
+            if (!/^[0-9a-f]{40}$/i.test(base)) {
+              core.setFailed('Invalid upstream baseline SHA; refusing to guess a comparison range.');
+              return;
+            }
+
+            const latest = await github.rest.repos.getBranch({
+              ...upstream,
+              branch: 'master'
+            });
+            const head = latest.data.commit.sha;
+
+            if (head === base) {
+              core.notice('KLIQ is already up to date with the recorded Briar review baseline.');
+              return;
+            }
+
+            let comparison;
+            try {
+              comparison = await github.rest.repos.compareCommitsWithBasehead({
+                ...upstream,
+                basehead: `${base}...${head}`
+              });
+            } catch (error) {
+              core.setFailed(`Could not compare upstream baseline ${base} with ${head}: ${error.message}. Baseline was not changed.`);
+              return;
+            }
+
+            const commits = comparison.data.commits || [];
+            const files = comparison.data.files || [];
+            if (comparison.data.status === 'behind' || comparison.data.status === 'diverged') {
+              core.setFailed('Upstream history diverged from the saved baseline. Manual baseline review is required.');
+              return;
+            }
+
+            const groups = {
+              security_crypto: [],
+              transport_network: [],
+              storage_sync: [],
+              android_platform: [],
+              protocol_identity: [],
+              build_tests_docs: [],
+              other: []
+            };
+            for (const file of files) {
+              const p = file.filename.toLowerCase();
+              let group = 'other';
+              if (/crypto|crypt|key|identity|authorid|handshake|security/.test(p)) group = 'security_crypto';
+              else if (/transport|bluetooth|tor|tcp|network|discovery|connection/.test(p)) group = 'transport_network';
+              else if (/database|storage|sync|message|mailbox|attachment/.test(p)) group = 'storage_sync';
+              else if (/android|gradle|manifest|activity|service|notification/.test(p)) group = 'android_platform';
+              else if (/protocol|contact|introduction|qr|record|wire/.test(p)) group = 'protocol_identity';
+              else if (/test|build|workflow|readme|doc/.test(p)) group = 'build_tests_docs';
+              groups[group].push(file);
+            }
+
+            const labels = {
+              security_crypto: 'Security / cryptography — mandatory expert review; never auto-port',
+              transport_network: 'Transport / networking — inspect for Briar identifiers and discovery coupling',
+              storage_sync: 'Storage / synchronization — check data compatibility and KLIQ message semantics',
+              android_platform: 'Android / platform — usually adaptable after regression tests',
+              protocol_identity: 'Protocol / identity — redesign or adapt; never restore Briar wire compatibility',
+              build_tests_docs: 'Build / tests / docs — review tooling, tests and licensing notices',
+              other: 'Other — manual classification required'
+            };
+
+            const sections = Object.entries(groups)
+              .filter(([, items]) => items.length)
+              .map(([key, items]) => `### ${labels[key]}\n${items.map(f => `- \`${f.filename}\` — ${f.status}; +${f.additions}/-${f.deletions}`).join('\n')}`)
+              .join('\n\n');
+
+            const commitList = commits.slice(0, 100).map(c =>
+              `- [${c.sha.slice(0, 7)}](${c.html_url}) — ${(c.commit.message || '').split('\n')[0]}`
+            ).join('\n');
+
+            const marker = `<!-- kliq-upstream-review:${head} -->`;
+            const title = `Upstream Briar review: ${head.slice(0, 7)}`;
+            const body = [
+              marker,
+              '## Automatic upstream review report',
+              '',
+              `- Source: [briar/briar](https://github.com/briar/briar)`,
+              `- Previous reviewed baseline: \`${base}\``,
+              `- Current upstream HEAD: [${head.slice(0, 12)}](https://github.com/briar/briar/commit/${head})`,
+              `- Comparison status: **${comparison.data.status}**; ${commits.length} commits; ${files.length} changed files.`,
+              '',
+              '## Changed areas',
+              sections || 'No file-level changes were returned by the comparison API.',
+              '',
+              '## Upstream commits',
+              commitList || 'No commits returned.',
+              '',
+              '## KLIQ handling rules',
+              '- This report is an inventory, not approval to merge upstream code.',
+              '- Review each patch and its dependencies before porting.',
+              '- Never reintroduce Briar network IDs, discovery, identity semantics, or wire compatibility.',
+              '- Security and cryptographic changes require focused review and KLIQ regression tests.',
+              '- Preserve applicable copyright, license, and modification notices.',
+              '- Port suitable changes to a dedicated KLIQ branch and run the full build/test suite before release.',
+              '',
+              '## Required reviewer outcome',
+              'For each relevant change, record: **port**, **adapt**, **reject**, or **not applicable**, with rationale and test evidence.'
+            ].join('\n');
+
+            const existing = await github.rest.issues.listForRepo({
+              owner, repo, state: 'all', per_page: 100
+            });
+            const duplicate = existing.data.find(i => i.body && i.body.includes(marker));
+            if (!duplicate) {
+              await github.rest.issues.create({
+                owner, repo, title, body,
+                labels: ['upstream-review']
+              });
+            } else {
+              core.notice(`Review issue already exists: #${duplicate.number}`);
+            }
+
+            const baseline = await github.rest.repos.getContent({
+              owner, repo, path: baselinePath, ref: context.ref.replace('refs/heads/', '')
+            });
+            await github.rest.repos.createOrUpdateFileContents({
+              owner, repo, path: baselinePath,
+              message: `chore: record reviewed Briar upstream baseline ${head.slice(0, 7)}`,
+              content: Buffer.from(head + '\n').toString('base64'),
+              sha: baseline.data.sha,
+              branch: context.ref.replace('refs/heads/', '')
+            });
+
+            core.notice(`Created or confirmed upstream review for ${commits.length} commits and advanced baseline to ${head}.`);
