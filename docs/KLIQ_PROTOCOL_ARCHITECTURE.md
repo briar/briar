@@ -118,3 +118,10 @@ This document records the selected direction. It does not claim that the indepen
 - Changed the author-ID hash label to `app.kliq.protocol/identity/AUTHOR_ID/v1`.
 - Changed both handshake master-key derivation labels and both ownership-proof MAC labels to the KLIQ protocol namespace.
 - Added focused unit tests that assert identity and handshake labels remain inside the KLIQ domain. These tests are included in the API/core CI test tasks.
+
+
+## Progress log — transport namespaces
+
+- Namespaced the Bluetooth, LAN TCP, Tor, WAN TCP, and removable-drive transport IDs under `app.kliq.protocol/transport/*`.
+- Added an API test asserting those transport IDs use the KLIQ namespace.
+- The underlying transport implementations and peer-discovery mechanisms are still adapted from Briar; the new identifiers prevent accidental reuse of Briar transport IDs but do not constitute a new discovery protocol.
