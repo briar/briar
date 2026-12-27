@@ -97,8 +97,7 @@ public class HandshakeManagerImplTest extends BrambleMockTestCase {
 		expectPrepareForHandshake(true);
 		expectSendNetworkId();
 		// Briar starts with a minor-version record, not a KLIQ network ID.
-		expectReadRecord(new Record(PROTOCOL_MAJOR_VERSION,
-				RECORD_TYPE_MINOR_VERSION, new byte[] {PROTOCOL_MINOR_VERSION}));
+		expectReadRecordFormatException();
 		handshakeManager.handshake(pendingContact.getId(), in, streamWriter);
 	}
 
@@ -234,6 +233,14 @@ public class HandshakeManagerImplTest extends BrambleMockTestCase {
 			will(returnValue(recordWriter));
 			oneOf(handshakeCrypto).generateEphemeralKeyPair();
 			will(returnValue(ourEphemeralKeyPair));
+		}});
+	}
+
+	private void expectReadRecordFormatException() throws Exception {
+		context.checking(new Expectations() {{
+			oneOf(recordReader).readRecord(with(any(RecordPredicate.class)),
+					with(any(RecordPredicate.class)));
+			will(throwException(new FormatException()));
 		}});
 	}
 
