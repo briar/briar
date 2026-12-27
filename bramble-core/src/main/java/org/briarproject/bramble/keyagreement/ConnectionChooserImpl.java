@@ -34,6 +34,7 @@ class ConnectionChooserImpl implements ConnectionChooser {
 
 	// The following are locking: lock
 	private boolean stopped = false;
+	private int pending = 0;
 	private final Queue<KeyAgreementConnection> results = new LinkedList<>();
 
 	@Inject
@@ -44,14 +45,32 @@ class ConnectionChooserImpl implements ConnectionChooser {
 
 	@Override
 	public void submit(Callable<KeyAgreementConnection> task) {
-		ioExecutor.execute(() -> {
-			try {
-				KeyAgreementConnection c = task.call();
-				if (c != null) addResult(c);
-			} catch (Exception e) {
-				if (LOG.isLoggable(INFO)) LOG.info(e.toString());
-			}
-		});
+		synchronized (lock) {
+			if (stopped) return;
+			pending++;
+		}
+		try {
+			ioExecutor.execute(() -> {
+				try {
+					KeyAgreementConnection c = task.call();
+					if (c != null) addResult(c);
+				} catch (Exception e) {
+					LOG.info("Nearby connection task failed: " +
+							e.getClass().getSimpleName());
+				} finally {
+					taskFinished();
+				}
+			});
+		} catch (java.util.concurrent.RejectedExecutionException e) {
+			taskFinished();
+			throw e;
+		}
+	}
+
+	private void taskFinished() {
+		synchronized (lock) {
+			if (--pending == 0) lock.notifyAll();
+		}
 	}
 
 	@Nullable
@@ -61,7 +80,7 @@ class ConnectionChooserImpl implements ConnectionChooser {
 		long now = clock.currentTimeMillis();
 		long end = now + timeout;
 		synchronized (lock) {
-			while (!stopped && results.isEmpty() && now < end) {
+			while (!stopped && pending > 0 && results.isEmpty() && now < end) {
 				lock.wait(end - now);
 				now = clock.currentTimeMillis();
 			}
