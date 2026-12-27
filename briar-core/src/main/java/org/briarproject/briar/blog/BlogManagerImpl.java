@@ -118,6 +118,10 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 		GroupId groupId = m.getGroupId();
 		MessageType type = getMessageType(meta);
 
+		if (type == POST) {
+			MediaManifest manifest = MediaManifest.parse(list.getString(1));
+			if (manifest != null) readParts(txn, m, manifest, false);
+		}
 		if (type == POST || type == COMMENT) {
 			BlogPostHeader h =
 					getPostHeaderFromMetadata(txn, groupId, m.getId(), meta);
@@ -212,6 +216,91 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 		for (RemoveBlogHook hook : removeHooks)
 			hook.removingBlog(txn, b);
 		db.removeGroup(txn, b.getGroup());
+	}
+
+	@Override
+	public void addLocalMediaPost(GroupId group, long time, LocalAuthor author,
+			String html, boolean video, byte[] data) throws DbException,
+			FormatException, GeneralSecurityException {
+		if (data.length == 0 || data.length > MediaManifest.LIMIT)
+			throw new FormatException();
+		MediaManifest manifest = new MediaManifest(video, html);
+		List<Message> parts = new ArrayList<>();
+		int type = MessageType.MEDIA_PART.getInt();
+		for (int start = 0; start < data.length; start += MediaManifest.PART) {
+			int index = parts.size();
+			byte[] bytes = Arrays.copyOfRange(data, start,
+					Math.min(start + MediaManifest.PART, data.length));
+			byte[] sig = clientHelper.sign(MediaManifest.LABEL,
+					BdfList.of(group, time, index, bytes), author.getPrivateKey());
+			Message part = clientHelper.createMessage(group, time,
+					BdfList.of(type, index, bytes, sig));
+			manifest.ids.add(part.getId());
+			parts.add(part);
+		}
+		BlogPost post = blogPostFactory.createBlogPost(group, time, null,
+				author, manifest.encode());
+		Transaction txn = db.startTransaction(false);
+		try {
+			if (!getBlog(txn, group).getAuthor().equals(author)) throw new FormatException();
+			for (Message part : parts) {
+				BdfDictionary meta = new BdfDictionary();
+				meta.put(KEY_TYPE, type);
+				meta.put(KEY_READ, true);
+				clientHelper.addLocalMessage(txn, part, meta, true, false);
+			}
+			addLocalPost(txn, post);
+			db.commitTransaction(txn);
+		} finally {
+			db.endTransaction(txn);
+		}
+	}
+
+	@Nullable private MediaManifest manifest(BdfList body) throws FormatException {
+		return body.getInt(0) == POST.getInt() ? MediaManifest.parse(body.getString(1)) : null;
+	}
+
+	@Override @Nullable
+	public String getPostMediaType(MessageId id) throws DbException {
+		try {
+			MediaManifest m = manifest(clientHelper.getMessageAsList(id));
+			return m == null ? null : m.video ? "video/mp4" : "image/jpeg";
+		} catch (FormatException e) {
+			throw new DbException(e);
+		}
+	}
+
+	@Override @Nullable
+	public byte[] getPostMedia(MessageId id) throws DbException {
+		return db.transactionWithResult(true, txn -> {
+			try {
+				MediaManifest m = manifest(clientHelper.getMessageAsList(txn, id));
+				if (m == null) return null;
+				return readParts(txn, clientHelper.getMessage(txn, id), m, true);
+			} catch (FormatException e) {
+				throw new DbException(e);
+			}
+		});
+	}
+
+	private byte[] readParts(Transaction txn, Message post, MediaManifest m,
+			boolean collect) throws DbException, FormatException {
+		java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+		for (int i = 0; i < m.ids.size(); i++) {
+			Message part = clientHelper.getMessage(txn, m.ids.get(i));
+			if (!part.getGroupId().equals(post.getGroupId()) ||
+					part.getTimestamp() != post.getTimestamp()) throw new FormatException();
+			BdfList body = clientHelper.toList(part, true);
+			if (body.getInt(0) != MessageType.MEDIA_PART.getInt() ||
+					body.getInt(1) != i) throw new FormatException();
+			byte[] bytes = body.getRaw(2);
+			if (bytes.length == 0 || bytes.length > MediaManifest.PART ||
+					i * MediaManifest.PART + bytes.length > MediaManifest.LIMIT ||
+					(i + 1 < m.ids.size() && bytes.length != MediaManifest.PART))
+				throw new FormatException();
+			if (collect) out.write(bytes, 0, bytes.length);
+		}
+		return out.toByteArray();
 	}
 
 	@Override
@@ -331,6 +420,8 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 
 		BdfDictionary meta = new BdfDictionary();
 		MessageType type = header.getType();
+		if (type == POST && MediaManifest.parse(body.getString(1)) != null)
+			throw new FormatException();
 		if (type == POST) {
 			// Wrap post
 			Group group = db.getGroup(txn, header.getGroupId());
@@ -494,7 +585,9 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 		MessageType type = MessageType.valueOf(message.getInt(0));
 		if (type == POST) {
 			// Type, text, signature
-			return message.getString(1);
+			String text = message.getString(1);
+			MediaManifest media = MediaManifest.parse(text);
+			return media == null ? text : media.caption;
 		} else if (type == WRAPPED_POST) {
 			// Type, copied group descriptor, copied timestamp, copied text,
 			// copied signature

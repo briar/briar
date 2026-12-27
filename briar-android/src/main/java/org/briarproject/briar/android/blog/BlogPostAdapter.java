@@ -43,6 +43,12 @@ class BlogPostAdapter extends ListAdapter<BlogPostItem, BlogPostViewHolder> {
 	}
 
 	@Override
+	public void onViewRecycled(BlogPostViewHolder holder) {
+		holder.clearMedia();
+		super.onViewRecycled(holder);
+	}
+
+	@Override
 	public void onBindViewHolder(BlogPostViewHolder ui, int position) {
 		ui.bindItem(getItem(position));
 	}

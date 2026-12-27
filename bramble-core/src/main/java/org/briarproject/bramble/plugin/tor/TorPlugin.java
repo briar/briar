@@ -272,7 +272,7 @@ class TorPlugin implements DuplexPlugin, EventListener {
 			Socket s;
 			try {
 				s = ss.accept();
-				s.setSoTimeout(socketTimeout);
+				s.setSoTimeout(CellularTiming.readTimeout(socketTimeout, networkManager.getNetworkStatus()));
 			} catch (IOException e) {
 				// This is expected when the server socket is closed
 				LOG.info("Server socket closed");
@@ -330,7 +330,8 @@ class TorPlugin implements DuplexPlugin, EventListener {
 
 	@Override
 	public int getPollingInterval() {
-		return backoff.getPollingInterval();
+		return CellularTiming.poll(backoff.getPollingInterval(),
+				networkManager.getNetworkStatus());
 	}
 
 	@Override
@@ -371,7 +372,7 @@ class TorPlugin implements DuplexPlugin, EventListener {
 				LOG.info("Connecting to v3 " + scrubOnion(onion3));
 			}
 			s = torSocketFactory.createSocket(onion3 + ".onion", 80);
-			s.setSoTimeout(socketTimeout);
+			s.setSoTimeout(CellularTiming.readTimeout(socketTimeout, networkManager.getNetworkStatus()));
 			if (LOG.isLoggable(INFO)) {
 				LOG.info("Connected to v3 " + scrubOnion(onion3));
 			}

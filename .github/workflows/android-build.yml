@@ -27,7 +27,7 @@ jobs:
         run: ./gradlew --no-daemon :briar-android:assembleOfficialDebug
 
       - name: Run API/core tests
-        run: ./gradlew --no-daemon :bramble-api:test :bramble-core:test
+        run: ./gradlew --no-daemon :bramble-api:test :bramble-core:test :briar-core:test --tests 'org.briarproject.briar.blog.*'
 
       - name: Package source
         run: git archive --format=zip --output=briar-modified-source.zip HEAD

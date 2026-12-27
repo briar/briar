@@ -75,6 +75,24 @@ class BlogPostValidator extends BdfMessageValidator {
 		int type = body.getInt(0);
 		body.remove(0);
 		switch (MessageType.valueOf(type)) {
+			case MEDIA_PART:
+				checkSize(body, 3);
+				int index = body.getInt(0);
+				if (index < 0 || index >= MediaManifest.COUNT) throw new FormatException();
+				byte[] bytes = body.getRaw(1);
+				checkLength(bytes, 1, MediaManifest.PART);
+				byte[] sig = body.getRaw(2);
+				checkLength(sig, 1, MAX_SIGNATURE_LENGTH);
+				try {
+					clientHelper.verifySignature(sig, MediaManifest.LABEL,
+							BdfList.of(g.getId(), m.getTimestamp(), index, bytes),
+							blogFactory.parseBlog(g).getAuthor().getPublicKey());
+				} catch (GeneralSecurityException e) {
+					throw new InvalidMessageException(e);
+				}
+				c = new BdfMessageContext(new BdfDictionary());
+				c.getDictionary().put(KEY_READ, true);
+				break;
 			case POST:
 				c = validatePost(m, g, body);
 				addMessageMetadata(c, m.getTimestamp());
@@ -122,7 +140,9 @@ class BlogPostValidator extends BdfMessageValidator {
 		meta.put(KEY_ORIGINAL_MSG_ID, m.getId());
 		meta.put(KEY_AUTHOR, clientHelper.toList(a));
 		meta.put(KEY_RSS_FEED, b.isRssFeed());
-		return new BdfMessageContext(meta);
+		MediaManifest media = MediaManifest.parse(text);
+		return media == null ? new BdfMessageContext(meta) :
+				new BdfMessageContext(meta, media.ids);
 	}
 
 	private BdfMessageContext validateComment(Message m, Group g, BdfList body)
@@ -190,6 +210,7 @@ class BlogPostValidator extends BdfMessageValidator {
 
 		// Copied text of original post
 		String text = body.getString(2);
+		if (MediaManifest.parse(text) != null) throw new FormatException();
 		checkLength(text, 0, MAX_BLOG_POST_TEXT_LENGTH);
 
 		// Copied signature of original post
