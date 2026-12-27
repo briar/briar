@@ -11,31 +11,31 @@ apply from: '../dagger.gradle'
 dependencies {
 	api project(':bramble-api')
 
-	api "org.briarproject:onionwrapper-core:$onionwrapper_version"
+	api "org.briarproject:onionwrapper-core:${rootProject.ext.onionwrapper_version}"
 
-	implementation "org.bouncycastle:bcprov-jdk15to18:$bouncy_castle_version"
+	implementation "org.bouncycastle:bcprov-jdk15to18:${rootProject.ext.bouncy_castle_version}"
 	//noinspection GradleDependency
 	implementation 'com.h2database:h2:1.4.192' // The last version that supports Java 1.6
 	implementation 'org.bitlet:weupnp:0.1.4'
 	implementation 'net.i2p.crypto:eddsa:0.3.0'
 	implementation 'org.whispersystems:curve25519-java:0.5.0'
 	implementation 'org.briarproject:socks-socket:0.1'
-	implementation "com.squareup.okhttp3:okhttp:$okhttp_version"
-	implementation "com.fasterxml.jackson.core:jackson-databind:$jackson_version"
+	implementation "com.squareup.okhttp3:okhttp:${rootProject.ext.okhttp_version}"
+	implementation "com.fasterxml.jackson.core:jackson-databind:${rootProject.ext.jackson_version}"
 
-	annotationProcessor "com.google.dagger:dagger-compiler:$dagger_version"
+	annotationProcessor "com.google.dagger:dagger-compiler:${rootProject.ext.dagger_version}"
 
 	testImplementation project(path: ':bramble-api', configuration: 'testOutput')
 
 	testImplementation 'org.hsqldb:hsqldb:2.3.5' // The last version that supports Java 1.6
 	testImplementation 'net.jodah:concurrentunit:0.4.6'
-	testImplementation "junit:junit:$junit_version"
-	testImplementation "org.jmock:jmock:$jmock_version"
-	testImplementation "org.jmock:jmock-junit4:$jmock_version"
-	testImplementation "org.jmock:jmock-imposters:$jmock_version"
-	testImplementation "com.squareup.okhttp3:mockwebserver:$mockwebserver_version"
+	testImplementation "junit:junit:${rootProject.ext.junit_version}"
+	testImplementation "org.jmock:jmock:${rootProject.ext.jmock_version}"
+	testImplementation "org.jmock:jmock-junit4:${rootProject.ext.jmock_version}"
+	testImplementation "org.jmock:jmock-imposters:${rootProject.ext.jmock_version}"
+	testImplementation "com.squareup.okhttp3:mockwebserver:${rootProject.ext.mockwebserver_version}"
 
-	testAnnotationProcessor "com.google.dagger:dagger-compiler:$dagger_version"
+	testAnnotationProcessor "com.google.dagger:dagger-compiler:${rootProject.ext.dagger_version}"
 
 	signature 'org.codehaus.mojo.signature:java16:1.1@signature'
 }
