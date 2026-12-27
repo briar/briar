@@ -133,3 +133,9 @@ This document records the selected direction. It does not claim that the indepen
 - Added API tests for the KLIQ contact-introduction namespace.
 - Renamed the Android auxiliary process names to `:kliq_error_handler` and `:kliq_startup_failure`.
 - Mailbox integration, contact-exchange payloads, sync/message framing, and the underlying discovery implementations remain upstream-derived and require separate review, replacement, or explicit disabling before claiming full network independence.
+
+
+## Progress log — mailbox namespace
+
+- Moved the mailbox transport identifier to `app.kliq.protocol/transport/mailbox` and assigned its QR format ID `3`, separate from the inherited BQP and mailbox identifiers.
+- Added tests for the KLIQ mailbox transport and QR format IDs. This only separates identifiers; a KLIQ-owned mailbox service/API and its security model have not been implemented.
