@@ -139,3 +139,28 @@ jobs:
           git add .github/upstream/briar-baseline.txt
           git commit -m "chore(kliq): record processed Briar upstream baseline"
           git push origin "$TARGET_BRANCH"
+
+      - name: Report candidate pipeline failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          REF_NAME: ${{ github.ref_name }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          TITLE="KLIQ upstream candidate failed (run $RUN_ID)"
+          COUNT=$(gh issue list --state all --search "in:title $TITLE" --json number --jq 'length')
+          if [[ "$COUNT" == "0" ]]; then
+            gh issue create --title "$TITLE" --body "$(cat <<EOF
+          ## Automated Briar candidate failed
+
+          - Run: $RUN_URL
+          - Branch: `$REF_NAME`
+          - Commit: `$COMMIT_SHA`
+
+          Inspect the failed run logs and resolve the cause before retrying. The workflow does not auto-merge upstream code. Do not manually advance the reviewed baseline after a failed candidate.
+          EOF
+          )"
+          fi
