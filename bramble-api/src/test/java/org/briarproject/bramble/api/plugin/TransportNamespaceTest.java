@@ -1,5 +1,6 @@
 package org.briarproject.bramble.api.plugin;
 
+import org.briarproject.bramble.api.plugin.file.RemovableDriveConstants;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
@@ -16,5 +17,7 @@ public class TransportNamespaceTest {
 				TorConstants.ID.getString());
 		assertEquals("app.kliq.protocol/transport/wan",
 				WanTcpConstants.ID.getString());
+		assertEquals("app.kliq.protocol/transport/drive",
+				RemovableDriveConstants.ID.getString());
 	}
 }
