@@ -25,6 +25,7 @@ import org.briarproject.bramble.api.plugin.LanTcpConstants;
 import org.briarproject.bramble.api.plugin.Plugin.State;
 import org.briarproject.bramble.api.plugin.TorConstants;
 import org.briarproject.bramble.api.plugin.TransportId;
+import app.kliq.lite.BuildConfig;
 import app.kliq.lite.R;
 import app.kliq.lite.android.BriarApplication;
 import app.kliq.lite.android.StartupFailureActivity;
@@ -91,18 +92,22 @@ public class NavDrawerActivity extends BriarActivity implements
 	private static final Logger LOG =
 			getLogger(NavDrawerActivity.class.getName());
 
-	public static Uri CONTACT_URI =
-			Uri.parse("briar-content://org.briarproject.briar/contact");
-	public static Uri GROUP_URI =
-			Uri.parse("briar-content://org.briarproject.briar/group");
-	public static Uri FORUM_URI =
-			Uri.parse("briar-content://org.briarproject.briar/forum");
-	public static Uri BLOG_URI =
-			Uri.parse("briar-content://org.briarproject.briar/blog");
-	public static Uri CONTACT_ADDED_URI =
-			Uri.parse("briar-content://org.briarproject.briar/contact/added");
-	public static Uri SIGN_OUT_URI =
-			Uri.parse("briar-content://org.briarproject.briar/sign-out");
+	private static final String CONTENT_SCHEME = "kliq-content";
+	private static final String CONTENT_BASE =
+			CONTENT_SCHEME + "://" + BuildConfig.APPLICATION_ID;
+
+	public static final Uri CONTACT_URI =
+			Uri.parse(CONTENT_BASE + "/contact");
+	public static final Uri GROUP_URI =
+			Uri.parse(CONTENT_BASE + "/group");
+	public static final Uri FORUM_URI =
+			Uri.parse(CONTENT_BASE + "/forum");
+	public static final Uri BLOG_URI =
+			Uri.parse(CONTENT_BASE + "/blog");
+	public static final Uri CONTACT_ADDED_URI =
+			Uri.parse(CONTENT_BASE + "/contact/added");
+	public static final Uri SIGN_OUT_URI =
+			Uri.parse(CONTENT_BASE + "/sign-out");
 
 	private final List<Transport> transports = new ArrayList<>(3);
 	private final MutableLiveData<ImageView> torIcon = new MutableLiveData<>();
@@ -269,7 +274,7 @@ public class NavDrawerActivity extends BriarActivity implements
 		// will call System.exit()
 		exitIfStartupFailed(intent);
 
-		if ("briar-content".equals(intent.getScheme())) {
+		if (CONTENT_SCHEME.equals(intent.getScheme())) {
 			handleContentIntent(intent);
 		} else {
 			handleExternalIntent(this, intent);

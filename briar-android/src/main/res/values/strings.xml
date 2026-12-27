@@ -252,7 +252,7 @@
 	<string name="qr_code_invalid">The QR code is invalid</string>
 	<string name="qr_code_too_old_1">The QR code you have scanned comes from an older version of KLIQ.\n\nPlease ask your contact to upgrade to the latest version and then try again.</string>
 	<string name="qr_code_too_new_1">The QR code you have scanned comes from a newer version of KLIQ.\n\nPlease upgrade to the latest version and then try again.</string>
-	<string name="mailbox_qr_code_for_contact">The QR code you have scanned comes from KLIQ Mailbox.\n\nIf you want to link a Mailbox, please choose Settings > Mailbox from the KLIQ menu.</string>
+	<string name="mailbox_qr_code_for_contact">This is a Mailbox code. To add a contact, scan the KLIQ contact code on the other device.</string>
 	<string name="qr_code_format_unknown">The QR code you have scanned is not meant for adding a KLIQ contact.\n\nPlease scan the QR code shown on your contact\'s screen.</string>
 	<string name="camera_error">Camera error</string>
 	<string name="connecting_to_device">Connecting to device\u2026</string>
@@ -632,10 +632,8 @@
 	<!-- Mailbox -->
 	<string name="mailbox_settings_title">Mailbox</string>
 	<string name="mailbox_setup_title">Mailbox setup</string>
-	<string name="mailbox_setup_intro">A Mailbox enables your contacts to send you messages while you are offline. The Mailbox will receive your messages and store them until you come online.\n
-		\nYou can install the KLIQ Mailbox app on a spare device. Keep it connected to power and Wi-Fi so it\'s always online.</string>
-	<string name="mailbox_setup_download">First, install the Mailbox app on another device by searching for \"KLIQ Mailbox\" on Google Play or wherever you downloaded KLIQ.\n
-		\nThen link your Mailbox with KLIQ by scanning the QR code shown by the Mailbox app.</string>
+	<string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
+	<string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
 	<string name="mailbox_setup_download_link">Share Download Link</string>
 	<string name="mailbox_setup_button_scan">Scan Mailbox QR code</string>
 	<string name="permission_camera_qr_denied_body">You have denied access to the camera, but scanning a QR code requires using the camera.\n\nPlease consider granting access.</string>
@@ -736,7 +734,7 @@
 	<!-- Settings Actions -->
 	<string name="pref_category_actions">Actions</string>
 	<string name="share_app_link">Share download link</string>
-	<string name="share_app_link_text">Download KLIQ at %s</string>
+	<string name="share_app_link_text">KLIQ project: %s</string>
 	<string name="send_feedback">Send feedback</string>
 
 	<!-- Link Warning -->
@@ -940,4 +938,5 @@
 	<!-- This is a message to be used in screenshots. -->
 	<string name="screenshot_message_3">No problem, hope you like it 😀</string>
 
+    <string name="kliq_mailbox_unavailable">New Mailbox links are unavailable in this version. You can still exchange messages when both devices connect.</string>
 </resources>

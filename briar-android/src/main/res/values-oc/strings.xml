@@ -1,14 +1,14 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
 	<!--Setup-->
-	<string name="setup_title">La benvenguda a Briar</string>
+	<string name="setup_title">La benvenguda a KLIQ</string>
 	<string name="setup_name_explanation">Vòstre escais-nom serà mostrat al costat de cada de vòstra publicacion. Poiretz pas lo cambiar aprèp la creacion del compte.</string>
 	<string name="setup_next">Seguent</string>
 	<string name="setup_password_intro">Causissètz un senhal</string>
-	<string name="setup_password_explanation">Lo compte Briar es gardat d’un biais chifrat dins vòstre periferic, non pas sul cloud. S’oblidetz vòstre senhal o desinstalletz Briar, i a pas cap de manièra per recuperar vòstre compte.\n\nCausissètz un long senhal qu’es pas aisit de trobar, tal coma quatre mots a l’asard, o dètz letras, nombres e simbòls aleatòris.</string>
+	<string name="setup_password_explanation">Lo compte KLIQ es gardat d’un biais chifrat dins vòstre periferic, non pas sul cloud. S’oblidetz vòstre senhal o desinstalletz KLIQ, i a pas cap de manièra per recuperar vòstre compte.\n\nCausissètz un long senhal qu’es pas aisit de trobar, tal coma quatre mots a l’asard, o dètz letras, nombres e simbòls aleatòris.</string>
 	<string name="dnkm_doze_title">Connexions de rèireplan</string>
 	<string name="dnkm_doze_intro">Per recebre los messatges, cal que Bria demòre connectat en rèireplan.</string>
-	<string name="dnkm_doze_explanation">Per recebre los messatge, cal que Briar demòre connectat en rèireplan. Mercés de desactivar l’optimizacion de la batariá perque Bria demòre connectat.</string>
+	<string name="dnkm_doze_explanation">Per recebre los messatge, cal que KLIQ demòre connectat en rèireplan. Mercés de desactivar l’optimizacion de la batariá perque Bria demòre connectat.</string>
 	<string name="dnkm_doze_button">Autorizar las connexions</string>
 	<string name="choose_nickname">Causir un escais-nom</string>
 	<string name="choose_password">Causir un senhal</string>
@@ -19,35 +19,35 @@
 	<string name="create_account_button">Crear un compte</string>
 	<string name="more_info">Mai d’informacions</string>
 	<string name="don_t_ask_again">Demandar pas mai</string>
-	<string name="dnkm_huawei_protected_text">Mercé de tocar lo boton çai-jos per vos assegurar que Briar es protegit dins l’ecran « Aplicacions protegidas ».</string>
-	<string name="dnkm_huawei_protected_button">Projècte Briar</string>
-	<string name="dnkm_huawei_protected_help">Se Briar es pas ajustat a la lista de las aplicacion protegidas poirà pas s’executar en rèire plan.</string>
-	<string name="dnkm_xiaomi_button">Projècte Briar</string>
+	<string name="dnkm_huawei_protected_text">Mercé de tocar lo boton çai-jos per vos assegurar que KLIQ es protegit dins l’ecran « Aplicacions protegidas ».</string>
+	<string name="dnkm_huawei_protected_button">Projècte KLIQ</string>
+	<string name="dnkm_huawei_protected_help">Se KLIQ es pas ajustat a la lista de las aplicacion protegidas poirà pas s’executar en rèire plan.</string>
+	<string name="dnkm_xiaomi_button">Projècte KLIQ</string>
 	<string name="dnkm_warning_dozed">%s a pas pogut s’executar en rèire plan</string>
 	<!--Login-->
 	<string name="enter_password">Senhal</string>
 	<string name="try_again">Senhal incorècte, tornatz ensajar</string>
 	<string name="dialog_title_cannot_check_password">Verificacion del senhal impossibla</string>
-	<string name="dialog_message_cannot_check_password">Briar pòt pas verificar vòstre senhal. Mercés de reaviar l’aparelh per resòlver aqueste problèma.</string>
+	<string name="dialog_message_cannot_check_password">KLIQ pòt pas verificar vòstre senhal. Mercés de reaviar l’aparelh per resòlver aqueste problèma.</string>
 	<string name="sign_in_button">Se connectar</string>
 	<string name="forgotten_password">Senhal oblidat</string>
   <string name="dialog_title_lost_password">Senhal oblidat</string>
-  <string name="dialog_message_lost_password">Vòstre compte Briar es salvat e chifrat sus vòstre aparelh, non pas sus un servidor alonhat «cloud». En fach podèm pas reïnicializar vòstre senhal.
+  <string name="dialog_message_lost_password">Vòstre compte KLIQ es salvat e chifrat sus vòstre aparelh, non pas sus un servidor alonhat «cloud». En fach podèm pas reïnicializar vòstre senhal.
 Volètz suprimir vòstre compte e ne crear un nòu ?\n
 \nMèfi : vòstra identitat, vòstres contactes e messatges seràn perduts per totjorn.</string>
-  <string name="startup_failed_notification_title">Briar a pas pogut aviar</string>
+  <string name="startup_failed_notification_title">KLIQ a pas pogut aviar</string>
   <string name="startup_failed_notification_text">Tocatz per mai d’informacions.</string>
-  <string name="startup_failed_activity_title">Fracàs de l’aviada de Briar.</string>
-  <string name="startup_failed_db_error">Per una rason desconeguda, la basa de donadas de Briar es corrompuda e òm pòt pas la reparar. Vòstre compte, vòstras donadas e totes vòstres contactes son perduts. Malaürosament, avètz de reïnstallar Briar o configurar un nòu compte en causir « Ai oblidat mon senhal » dins la fenèstra per picar lo senhal. </string>
+  <string name="startup_failed_activity_title">Fracàs de l’aviada de KLIQ.</string>
+  <string name="startup_failed_db_error">Per una rason desconeguda, la basa de donadas de KLIQ es corrompuda e òm pòt pas la reparar. Vòstre compte, vòstras donadas e totes vòstres contactes son perduts. Malaürosament, avètz de reïnstallar KLIQ o configurar un nòu compte en causir « Ai oblidat mon senhal » dins la fenèstra per picar lo senhal. </string>
   <string name="startup_failed_data_too_old_error">Vòstre compte foguèt creat amb una anciana version d’aicesta aplicacion e pòt pas èsser dobrit amb aquesta. Vos cal siá reïnstallar l’anciana version o configurar un nòu compte en causir « Ai oblidat mon senhal » dins la fenèstra per picar lo senhal.</string>
   <string name="startup_failed_data_too_new_error">Aquesta version de l’aplicacion es tròp anciana. Mercés de la metre al nivèl de la darrièra e de tornar ensajar.</string>
-  <string name="startup_failed_service_error">Briar a pas pogut aviar un modul necessari. Tornar installar Briar pòt resolver aquò. Que aquò siá dich : perdretz vòstre compte e totas las donadas ligadas a aqueste. Briar utiliza pas de servidor centralizat per salvar sas donadas.</string>
+  <string name="startup_failed_service_error">KLIQ a pas pogut aviar un modul necessari. Tornar installar KLIQ pòt resolver aquò. Que aquò siá dich : perdretz vòstre compte e totas las donadas ligadas a aqueste. KLIQ utiliza pas de servidor centralizat per salvar sas donadas.</string>
   <plurals name="expiry_warning">
-    <item quantity="one">Aquò es una version de test de Briar. Vòstre compte expirarà d’aquí %d jorn e pòt pas èsser renovat.</item>
-    <item quantity="other">Aquò es una version de test de Briar. Vòstre compte expirarà d’aquí %d jorns e pòt pas èsser renovat.</item>
+    <item quantity="one">Aquò es una version de test de KLIQ. Vòstre compte expirarà d’aquí %d jorn e pòt pas èsser renovat.</item>
+    <item quantity="other">Aquò es una version de test de KLIQ. Vòstre compte expirarà d’aquí %d jorns e pòt pas èsser renovat.</item>
   </plurals>
   <string name="expiry_date_reached">Vòstre logicial s’acabèt.\nMercés d’aver ensajat !</string>
-  <string name="download_briar">Per tenir d’utilizar Briar, mercés de telecargar la darrièra version.</string>
+  <string name="download_briar">Per tenir d’utilizar KLIQ, mercés de telecargar la darrièra version.</string>
   <string name="create_new_account">Vos caldrà crear un nòu compte, mas podètz emplegar lo meteis escais-nom.</string>
   <string name="download_briar_button">Telecargar la darrièra version</string>
   <string name="startup_open_database">Deschirament de la basa de donadas…</string>
@@ -71,11 +71,11 @@ Volètz suprimir vòstre compte e ne crear un nòu ?\n
   <!--Transports: Bluetooth-->
   <string name="transport_bt">Bluetooth</string>
   <!--Notifications-->
-  <string name="reminder_notification_title">Desconnectat de Briar</string>
+  <string name="reminder_notification_title">Desconnectat de KLIQ</string>
   <string name="reminder_notification_text">Tocatz per vos desconnectar</string>
-  <string name="reminder_notification_channel_title">Recòrd de connexion Briar</string>
+  <string name="reminder_notification_channel_title">Recòrd de connexion KLIQ</string>
   <string name="reminder_notification_dismiss">Refusar</string>
-  <string name="ongoing_notification_title">Connectat a Briar</string>
+  <string name="ongoing_notification_title">Connectat a KLIQ</string>
   <string name="ongoing_notification_text">Tocatz per dobrir</string>
   <plurals name="private_message_notification_text">
     <item quantity="one">Novèl messatge privat.</item>
@@ -154,7 +154,7 @@ Volètz suprimir vòstre compte e ne crear un nòu ?\n
   <string name="save_image_success">L’imatge es enregistrada</string>
   <string name="save_image_error">Enregistrament de l’imatge impossible</string>
   <string name="dialog_title_no_image_support">Imatges pas disponibles</string>
-  <string name="dialog_message_no_image_support">Vòstre contacte Briar pòt pas encara recebre d’imatges junts. Un còp qu’aurà mes a jorn sa version veiretz una icòna diferenta.</string>
+  <string name="dialog_message_no_image_support">Vòstre contacte KLIQ pòt pas encara recebre d’imatges junts. Un còp qu’aurà mes a jorn sa version veiretz una icòna diferenta.</string>
   <string name="dialog_title_image_support">Ara podètz enviar d’imatges a aqueste contacte</string>
   <string name="dialog_message_image_support">Tocatz aquesta icòna per juntar d’imatges.</string>
   <string name="messaging_too_many_attachments_toast">Solament los %d primièrs imatges seràn enviats</string>
@@ -190,7 +190,7 @@ Volètz suprimir vòstre compte e ne crear un nòu ?\n
   <string name="add_contact_choose_a_nickname">Picatz l’escais-nom</string>
   <string name="nickname_intro">Donatz un escais-nom a vòstre contacte. Pas que vosautres poiretz lo veire.</string>
   <string name="your_link">Donatz aqueste ligam al contacte que volètz ajustar</string>
-  <string name="link_clip_label">Ligam Briar</string>
+  <string name="link_clip_label">Ligam KLIQ</string>
   <string name="link_copied_toast">Ligam copiat</string>
   <string name="adding_contact_error">I a agut una error en ajustar lo contacte.</string>
   <string name="pending_contact_requests_snackbar">I a de demandas d’apondon en espèra</string>
@@ -205,7 +205,7 @@ Volètz suprimir vòstre compte e ne crear un nòu ?\n
   <string name="own_link_error">Picatz lo ligam del contacte, non pas lo vòstre</string>
   <string name="nickname_missing">Mercés de picar un escais-nom</string>
   <string name="invalid_link">Ligam invalid</string>
-  <string name="unsupported_link">Aqueste ligam ven d’una version de Briar mai recenta. Passatz a la darrièra version e tornatz ensajar.</string>
+  <string name="unsupported_link">Aqueste ligam ven d’una version de KLIQ mai recenta. Passatz a la darrièra version e tornatz ensajar.</string>
   <string name="intent_own_link">Avètz dubèrt vòstre pròpi ligam. Utilizatz çò d’un contacte que volètz ajustar !</string>
   <string name="missing_link">Mercés de picar un ligam</string>
   <!--This is a numeral indicating the first step in a series of screens-->
@@ -234,7 +234,7 @@ Volètz suprimir vòstre compte e ne crear un nòu ?\n
   <string name="pending_contact_updated_toast">Contact en espèra actualizat</string>
   <!--Introductions-->
   <string name="introduction_onboarding_title">Presentatz vòstres contactes</string>
-  <string name="introduction_onboarding_text">Podètz presentar vòstres contactes, lor caldrà pas se veire per s’apondre e se connectar a Briar.</string>
+  <string name="introduction_onboarding_text">Podètz presentar vòstres contactes, lor caldrà pas se veire per s’apondre e se connectar a KLIQ.</string>
   <string name="introduction_menu_item">Escafar l’introduccion</string>
   <string name="introduction_activity_title">Seleccionar contacte</string>
   <string name="introduction_not_possible">Avètz encara una presentacion en cors amb aqueles contactes. Mercés d’autorizar d’en primièr per que se termine. Se vos o vòstres contactes sètz pas sovent en linha, aquò pòt tardar una estona.</string>
@@ -407,7 +407,7 @@ contactes qu’avètz partejat aqueste flux quitaràn benlèu de recebre las mes
   <!--Settings Profile Picture-->
   <!--Settings Display-->
   <string name="pref_language_title">Lenga &amp; region</string>
-  <string name="pref_language_changed">Aquel paramètre serà pres en compte aprèp una reaviada de Briar. Desconnectatz-vos e reaviatz Briar.</string>
+  <string name="pref_language_changed">Aquel paramètre serà pres en compte aprèp una reaviada de KLIQ. Desconnectatz-vos e reaviatz KLIQ.</string>
   <string name="pref_language_default">Sistèma per defaut</string>
   <string name="display_settings_title">Afichatge</string>
   <string name="pref_theme_title">Tèma</string>
@@ -424,11 +424,11 @@ contactes qu’avètz partejat aqueste flux quitaràn benlèu de recebre las mes
   <!--Settings Security and Panic-->
   <string name="security_settings_title">Seguretat</string>
   <string name="pref_lock_title">Verrolatge de l’aplicacion</string>
-  <string name="pref_lock_summary">Utilizar l’ecran de verrolhatge per protegir Briar quand es connectat</string>
+  <string name="pref_lock_summary">Utilizar l’ecran de verrolhatge per protegir KLIQ quand es connectat</string>
   <string name="pref_lock_disabled_summary">Per utilizar aquesta foncion, configuratz un ecran de verrolatge per l’aparelh</string>
   <string name="pref_lock_timeout_title">Temps d’inactivitat abans verrolatge</string>
   <!--The %s placeholder is replaced with the following time spans, e.g. 5 Minutes, 1 Hour-->
-  <string name="pref_lock_timeout_summary">Sens utilizar Briar, lo verrolhar aprèp %s</string>
+  <string name="pref_lock_timeout_summary">Sens utilizar KLIQ, lo verrolhar aprèp %s</string>
   <!--Will be shown in a list of lock times. Should fit into the %s of "automatically lock it after %s"-->
   <string name="pref_lock_timeout_1">1 minuta</string>
   <!--Will be shown in a list of lock times. Should fit into the %s of "automatically lock it after %s"-->
@@ -440,7 +440,7 @@ contactes qu’avètz partejat aqueste flux quitaràn benlèu de recebre las mes
   <!--Will be shown in a list of lock times. Should fit into the %s of "automatically lock it after %s"-->
   <string name="pref_lock_timeout_60">1 ora</string>
   <string name="pref_lock_timeout_never">Pas jamai</string>
-  <string name="pref_lock_timeout_never_summary">Jamai verrolhar Briar automaticament</string>
+  <string name="pref_lock_timeout_never_summary">Jamai verrolhar KLIQ automaticament</string>
   <string name="change_password">Modificar lo senhal</string>
   <string name="current_password">Senhal actual</string>
   <string name="choose_new_password">Nòu senhal</string>
@@ -457,7 +457,7 @@ contactes qu’avètz partejat aqueste flux quitaràn benlèu de recebre las mes
   <string name="dialog_message_connect_panic_app">Sètz segur de voler autorizar %1$s a aviar las accions de destruccion del boton Urgéncia ?</string>
   <string name="panic_setting_destructive_action">Accions destructrises</string>
   <string name="panic_setting_signout_title">Se desconnectar</string>
-  <string name="panic_setting_signout_summary">Se desconnectar de Briar en apiejant lo boton Urgéncia ?</string>
+  <string name="panic_setting_signout_summary">Se desconnectar de KLIQ en apiejant lo boton Urgéncia ?</string>
   <string name="purge_setting_title">Suprimir lo compte</string>
   <string name="purge_setting_summary">Suprimir vòstre compte en apiejant lo boton Urgéncia. Mèfi, aquò escafarà per totjorn vòstra identitat, vòstres contactes e messatges.</string>
   <!--Settings Notifications-->
@@ -491,10 +491,10 @@ contactes qu’avètz partejat aqueste flux quitaràn benlèu de recebre las mes
   <string name="link_warning_text">Aquò pòt servir a vos identificar. Soscatz se vos fisatz de la persona que vos a enviat aqueste ligam e pensatz de lo dobrir amb Tor Browser. </string>
   <string name="link_warning_open_link">Dobrir lo ligam</string>
   <!--Crash Reporter-->
-  <string name="crash_report_title">Senhalar lo fracàs de Briar</string>
-  <string name="briar_crashed">Malastre, Briar a arrestat de foncionar.</string>
+  <string name="crash_report_title">Senhalar lo fracàs de KLIQ</string>
+  <string name="briar_crashed">Malastre, KLIQ a arrestat de foncionar.</string>
   <string name="not_your_fault">Es pas vòstra fauta.</string>
-  <string name="please_send_report">Ajudatz-nos a melhorar Briar en nos enviant un rapòrt de fracàs.</string>
+  <string name="please_send_report">Ajudatz-nos a melhorar KLIQ en nos enviant un rapòrt de fracàs.</string>
   <string name="report_is_encrypted">Asseguram que lo rapòrt es chifrat e enviat en tota seguretat.</string>
   <string name="feedback_title">Comentaris</string>
   <string name="describe_crash">Describètz çò que s’es passat</string>
@@ -504,31 +504,31 @@ contactes qu’avètz partejat aqueste flux quitaràn benlèu de recebre las mes
   <string name="include_debug_report_feedback">Ajustar de donas anonimas tocant aqueste periferic</string>
   <string name="send_report">Enviar lo rapòrt</string>
   <string name="close">Tampar</string>
-  <string name="dev_report_saved">Rapòrt salvat. Serà enviat a vòstra connexion venenta a Briar.</string>
+  <string name="dev_report_saved">Rapòrt salvat. Serà enviat a vòstra connexion venenta a KLIQ.</string>
   <!--Sign Out-->
-  <string name="progress_title_logout">Desconnecion de Briar...</string>
+  <string name="progress_title_logout">Desconnecion de KLIQ...</string>
   <!--Screen Filters & Tapjacking-->
   <string name="screen_filter_title">Superposicion detectada</string>
-  <string name="screen_filter_body">Una autra aplicacion se subrepausa a Briar. Per protegir vòstra seguretat, Briar respondrà pas a las tòcas tant qu’una aplicacion li passa dessús.\n\n Las aplicacions seguentas pòdon subrepausar las autras :\n\n %1$s</string>
+  <string name="screen_filter_body">Una autra aplicacion se subrepausa a KLIQ. Per protegir vòstra seguretat, KLIQ respondrà pas a las tòcas tant qu’una aplicacion li passa dessús.\n\n Las aplicacions seguentas pòdon subrepausar las autras :\n\n %1$s</string>
   <string name="screen_filter_allow">Autorizar aquestas aplicacions a se subrepausar</string>
   <!--Permission Requests-->
   <string name="permission_camera_title">Permission de la camèra</string>
-  <string name="permission_camera_request_body">Per numerizar lo còdi QR cal que Briar aja l’accès a la camèra.</string>
+  <string name="permission_camera_request_body">Per numerizar lo còdi QR cal que KLIQ aja l’accès a la camèra.</string>
   <string name="permission_location_title">Autorizacion de localizacion</string>
-  <string name="permission_location_request_body">Per trobar de periferics Bluetooth, Briar deu aver l’autorizacion 
-d’accedir a vòstra posicion.\n\n Briar garda pas vòstra posicion e la 
+  <string name="permission_location_request_body">Per trobar de periferics Bluetooth, KLIQ deu aver l’autorizacion
+d’accedir a vòstra posicion.\n\n KLIQ garda pas vòstra posicion e la
 parteja pas amb degun.</string>
   <string name="permission_camera_location_title">Camèra e localizacion</string>
-  <string name="permission_camera_location_request_body">Per numerizar un còdi QR, Briar deu accedir a la camèra.\n\nPer trobar de periferics Bluetooth, Briar deu aver l’autorizacion d’accedir a vòstra posicion.\n\n Briar garda pas vòstra posicion e la parteja pas amb degun.</string>
+  <string name="permission_camera_location_request_body">Per numerizar un còdi QR, KLIQ deu accedir a la camèra.\n\nPer trobar de periferics Bluetooth, KLIQ deu aver l’autorizacion d’accedir a vòstra posicion.\n\n KLIQ garda pas vòstra posicion e la parteja pas amb degun.</string>
   <string name="permission_camera_denied_body">Avètz regetat l’accès a la camèra, mas per ajustar de contacte cal utilizar la camèra.\n\n Mercés de li donar l’accès</string>
   <string name="qr_code">Còdi QR</string>
   <string name="show_qr_code_fullscreen">Mostrar lo còdi QR en ecran complèt</string>
   <!--App Locking-->
-  <string name="lock_unlock">Desverrolhar Briar</string>
-  <string name="lock_unlock_verbose">Picatz vòstre PIN, esquèma o senhal per desverrollhar Briar</string>
+  <string name="lock_unlock">Desverrolhar KLIQ</string>
+  <string name="lock_unlock_verbose">Picatz vòstre PIN, esquèma o senhal per desverrollhar KLIQ</string>
   <string name="lock_unlock_fingerprint_description">Tocatz lo captaire de detada amb lo det enregistrat per contunhar</string>
   <string name="lock_unlock_password">Utilizar lo senhal</string>
-  <string name="lock_is_locked">Briar es verrolhat</string>
+  <string name="lock_is_locked">KLIQ es verrolhat</string>
   <string name="lock_tap_to_unlock">Tocatz per desverrolhar</string>
   <!--Connections Screen-->
   <!--Screenshots-->
@@ -541,7 +541,7 @@ parteja pas amb degun.</string>
   <!--This is a message to be used in screenshots. Please use the same translation for Bob!-->
   <string name="screenshot_message_1">Adieu lo Joan !</string>
   <!--This is a message to be used in screenshots. Please use the same translation for Alice!-->
-  <string name="screenshot_message_2">Adieu l’Alicia ! Mercés de m’aver parlat de Briar !</string>
+  <string name="screenshot_message_2">Adieu l’Alicia ! Mercés de m’aver parlat de KLIQ !</string>
   <!--This is a message to be used in screenshots.-->
   <string name="screenshot_message_3">Amb plaser, espri que t\'agradarà !</string>
 </resources>

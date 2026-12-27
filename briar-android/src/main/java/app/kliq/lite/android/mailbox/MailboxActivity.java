@@ -142,14 +142,15 @@ public class MailboxActivity extends BriarActivity {
 	}
 
 	private void onNotSetup() {
+		// No compatible KLIQ Mailbox distribution yet. Existing pairings
+		// still reach the status and unlink screens via IsPaired.
 		progressBar.setVisibility(INVISIBLE);
-		FragmentManager fm = getSupportFragmentManager();
-		// If we already have a back stack, fragment state was restored after
-		// activity got killed, so don't re-add our fragment again.
-		if (fm.getBackStackEntryCount() == 0) {
-			showFragment(fm, new SetupIntroFragment(), SetupIntroFragment.TAG,
-					false);
-		}
+		new MaterialAlertDialogBuilder(this)
+				.setTitle(R.string.mailbox_settings_title)
+				.setMessage(R.string.kliq_mailbox_unavailable)
+				.setPositiveButton(android.R.string.ok, null)
+				.setOnDismissListener(dialog -> finish())
+				.show();
 	}
 
 	private void onShowDownload() {

@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources xmlns:tools="http://schemas.android.com/tools">
   <!--Setup-->
-  <string name="setup_title">مرحبًا بك في Briar (براير)</string>
+  <string name="setup_title">أهلًا بك في KLIQ</string>
   <string name="setup_name_explanation">سيتم إظهار اسمك المستعار بجانب كل ما تنشره من محتوى. لا يمكنك تغيير الاسم بعد إنشاء حسابك.</string>
   <string name="setup_next">التالي</string>
   <string name="setup_password_intro">اختيار كلمة السر</string>
-  <string name="setup_password_explanation">سيتم تخزين حسابك على Briar (براير) مشفرا على جهازك، وليس على الإنترنت. لذا في حالة نسيان كلمة السر الخاصة بك أو إلغاء تثبيت Briar (براير) لا توجد طريقه لاسترجاع حسابك.\n\nالرجاء اختيار كلمة سر طويلة يصعب تخمينها مثل أربع كلمات عشوائية أو عشرة حروف عشوائية مع أرقام ورموز.</string>
-  <string name="dnkm_doze_intro">لاستقبال الرسائل، يحتاج براير أن يبقى متصلاً في الخلفية.</string>
-  <string name="dnkm_doze_explanation">لاستقبال الرسائل، يحتاج براير أن يبقى متصلاً في الخلفية. الرجاء تعطيل تحسين البطارية حتى يتمكن براير من البقاء متصلاً.</string>
+  <string name="setup_password_explanation">يُحفظ حسابك مشفّرًا على جهازك فقط. إذا نسيت كلمة المرور أو أزلت التطبيق، لن تتمكن من استعادة حسابك.\n\nاختر كلمة مرور طويلة يصعب تخمينها، مثل أربع كلمات عشوائية.</string>
+  <string name="dnkm_doze_intro">لاستقبال الرسائل، يحتاج KLIQ أن يبقى متصلاً في الخلفية.</string>
+  <string name="dnkm_doze_explanation">لاستقبال الرسائل، يحتاج KLIQ أن يبقى متصلاً في الخلفية. الرجاء تعطيل تحسين البطارية حتى يتمكن KLIQ من البقاء متصلاً.</string>
   <string name="choose_nickname">اختيار اسمك المستعار</string>
   <string name="choose_password">اختيار كلمة السر</string>
   <string name="confirm_password">تأكيد كلمة السر</string>
@@ -19,48 +19,48 @@
   <string name="create_account_button">إنشاء الحساب</string>
   <string name="more_info">معلومات أكثر</string>
   <string name="don_t_ask_again">عدم الطلب مرة أخرى</string>
-  <string name="dnkm_huawei_protected_text">الرجاء النقر على الزر في الأسفل والتأكد من أن براير محمي في شاشة \"التطبيقات المحمية\".</string>
-  <string name="dnkm_huawei_protected_button">احمِ براير</string>
-  <string name="dnkm_huawei_protected_help">إذا لم يتم إضافة براير في قائمة التطبيقات المحمية، فلن يتمكن من العمل في الخلفية.</string>
-  <string name="dnkm_huawei_app_launch_text">يُرجى النقر على الزر أدناه، وفتح شاشة \"تشغيل التطبيق\" والتأكد من ضبط براير على \"الإدارة يدويًا\".</string>
-  <string name="dnkm_huawei_app_launch_help">إذا لم يتم ضبط براير على \"الإدارة يدويًا\" في شاشة \"تشغيل التطبيق\"، فلن يتمكن من العمل في الخلفية.</string>
-  <string name="dnkm_xiaomi_text">للتشغيل في الخلفية، يجب أن يكون براير مقفلاً بقائمة التطبيقات الحديثة.</string>
-  <string name="dnkm_xiaomi_button">احمِ براير</string>
-  <string name="dnkm_xiaomi_help">إذا لم يكن براير مقفلاً لقائمة التطبيقات الحديثة، فلن يتمكن من العمل في الخلفية.</string>
-  <string name="dnkm_xiaomi_dialog_body_old">1. افتح قائمة التطبيقات الحديثة (وتسمى أيضًا مبدل التطبيقات)\n\n2. مرّر سريعًا للأسفل على صورة براير لإظهار رمز القفل\n\n3. إذا لم يكن القفل مقفلاً، فانقر فوق لقفله</string>
-  <string name="dnkm_xiaomi_dialog_body_new">1. افتح قائمة التطبيقات الحديثة (وتسمى أيضًا مبدل التطبيقات)\n\n2. إذا كان لدى براير صورة صغيرة لقفل بجوار اسمه، فلن تحتاج إلى القيام بأي شيء\n\n3. إذا لم يكن هناك قفل، فاضغط مطولاً على صورة براير حتى يظهر زر القفل، ثم انقر عليه</string>
-  <string name="dnkm_xiaomi_lock_apps_text">الرجاء النقر على الزر أدناه لفتح إعدادات الأمان. انقر على \"تعزيز السرعة\"، ثم انقر على \"قفل التطبيقات\"، وتأكد من ضبط براير على \"مقفل\".</string>
-  <string name="dnkm_xiaomi_lock_apps_help">إذا لم يُضبط براير على \"مقفل\" في شاشة \"قفل التطبيقات\"، فلن يتمكن من العمل في الخلفية.</string>
-  <string name="dnkm_warning_dozed_1">لم يتمكن براير من العمل في الخلفية</string>
+  <string name="dnkm_huawei_protected_text">الرجاء النقر على الزر في الأسفل والتأكد من أن KLIQ محمي في شاشة \"التطبيقات المحمية\".</string>
+  <string name="dnkm_huawei_protected_button">احمِ KLIQ</string>
+  <string name="dnkm_huawei_protected_help">إذا لم يتم إضافة KLIQ في قائمة التطبيقات المحمية، فلن يتمكن من العمل في الخلفية.</string>
+  <string name="dnkm_huawei_app_launch_text">يُرجى النقر على الزر أدناه، وفتح شاشة \"تشغيل التطبيق\" والتأكد من ضبط KLIQ على \"الإدارة يدويًا\".</string>
+  <string name="dnkm_huawei_app_launch_help">إذا لم يتم ضبط KLIQ على \"الإدارة يدويًا\" في شاشة \"تشغيل التطبيق\"، فلن يتمكن من العمل في الخلفية.</string>
+  <string name="dnkm_xiaomi_text">للتشغيل في الخلفية، يجب أن يكون KLIQ مقفلاً بقائمة التطبيقات الحديثة.</string>
+  <string name="dnkm_xiaomi_button">احمِ KLIQ</string>
+  <string name="dnkm_xiaomi_help">إذا لم يكن KLIQ مقفلاً لقائمة التطبيقات الحديثة، فلن يتمكن من العمل في الخلفية.</string>
+  <string name="dnkm_xiaomi_dialog_body_old">1. افتح قائمة التطبيقات الحديثة (وتسمى أيضًا مبدل التطبيقات)\n\n2. مرّر سريعًا للأسفل على صورة KLIQ لإظهار رمز القفل\n\n3. إذا لم يكن القفل مقفلاً، فانقر فوق لقفله</string>
+  <string name="dnkm_xiaomi_dialog_body_new">1. افتح قائمة التطبيقات الحديثة (وتسمى أيضًا مبدل التطبيقات)\n\n2. إذا كان لدى KLIQ صورة صغيرة لقفل بجوار اسمه، فلن تحتاج إلى القيام بأي شيء\n\n3. إذا لم يكن هناك قفل، فاضغط مطولاً على صورة KLIQ حتى يظهر زر القفل، ثم انقر عليه</string>
+  <string name="dnkm_xiaomi_lock_apps_text">الرجاء النقر على الزر أدناه لفتح إعدادات الأمان. انقر على \"تعزيز السرعة\"، ثم انقر على \"قفل التطبيقات\"، وتأكد من ضبط KLIQ على \"مقفل\".</string>
+  <string name="dnkm_xiaomi_lock_apps_help">إذا لم يُضبط KLIQ على \"مقفل\" في شاشة \"قفل التطبيقات\"، فلن يتمكن من العمل في الخلفية.</string>
+  <string name="dnkm_warning_dozed_1">لم يتمكن KLIQ من العمل في الخلفية</string>
   <!--Login-->
   <string name="enter_password">‮كلمة السّر</string>
   <string name="try_again">كلمة السرّ خاطئة, الرجاء المحاولة مجدّدا</string>
   <string name="dialog_title_cannot_check_password">لا يمكن التحقق من كلمة السر</string>
-  <string name="dialog_message_cannot_check_password">لم يتمكن براير من التحقق من كلمة اسرّ. الرجاء إعادة تشغيل جهازك لحل المشكلة.</string>
-  <string name="sign_in_title">تسجيل الدخول إلى براير</string>
+  <string name="dialog_message_cannot_check_password">لم يتمكن KLIQ من التحقق من كلمة اسرّ. الرجاء إعادة تشغيل جهازك لحل المشكلة.</string>
+  <string name="sign_in_title">تسجيل الدخول إلى KLIQ</string>
   <string name="sign_in_button">تسجيل الدخول</string>
   <string name="forgotten_password">نسيت كلمة سرّك؟</string>
   <string name="dialog_title_lost_password">فقدت كلمة السر</string>
-  <string name="dialog_message_lost_password">حسابك على Briar (براير) سيتم تخزينه مشفرا على جهازك، وليس على الإنترنت. لذا فلا يمكننا إعادة تعيين كلمة السر الخاصة بك. فهل تودّ/ين حذف حسابك والبدء من جديد؟\n\nتحذير: سيتمّ حذف هويّاتك وجهات اتصالك ورسائلك الى الأبد.</string>
-  <string name="startup_failed_activity_title">فشل تشغيل Briar (براير)</string>
-  <string name="startup_failed_clock_error">تعذر بدء تشغيل تطبيق براير لأن ساعة جهازك خاطئة.\n\nيُرجى ضبط ساعة جهازك على الوقت الصحيح والمحاولة مرة أخرى.</string>
-  <string name="startup_failed_db_error">لم يتمكن براير من فتح قاعدة البيانات التي تحتوي على حسابك وجهات اتصالك ورسائلك.\n\nيُرجى الترقية إلى أحدث إصدار من التطبيق والمحاولة مرة أخرى، أو إعداد حساب جديد عن طريق اختيار \"نسيتُ كلمة السر\" في مطالبة كلمة السر.</string>
+  <string name="dialog_message_lost_password">لا يمكن إعادة تعيين كلمة المرور لأن حسابك محفوظ على جهازك فقط. هل تريد حذف الحساب والبدء من جديد؟\n\nتحذير: ستُحذف هويتك وجهات اتصالك ورسائلك نهائيًا.</string>
+  <string name="startup_failed_activity_title">فشل تشغيل KLIQ</string>
+  <string name="startup_failed_clock_error">تعذر بدء تشغيل تطبيق KLIQ لأن ساعة جهازك خاطئة.\n\nيُرجى ضبط ساعة جهازك على الوقت الصحيح والمحاولة مرة أخرى.</string>
+  <string name="startup_failed_db_error">لم يتمكن KLIQ من فتح قاعدة البيانات التي تحتوي على حسابك وجهات اتصالك ورسائلك.\n\nيُرجى الترقية إلى أحدث إصدار من التطبيق والمحاولة مرة أخرى، أو إعداد حساب جديد عن طريق اختيار \"نسيتُ كلمة السر\" في مطالبة كلمة السر.</string>
   <string name="startup_failed_data_too_old_error">أُنشئ حسابك باستخدام إصدار قديم من هذا التطبيق ولا يمكن فتحه باستخدام هذا الإصدار.\n\nيجب عليك إما إعادة تثبيت الإصدار القديم أو إعداد حساب جديد عن طريق اختيار \"نسيتُ كلمة السر\" في مطالبة كلمة السر.</string>
   <string name="startup_failed_data_too_new_error">أُنشئ حسابك باستخدام إصدار أحدث من هذا التطبيق ولا يمكن فتحه باستخدام هذا الإصدار.\n\nيُرجى الترقية إلى احدث إصدار والمحاولة مرة أخرى.</string>
-  <string name="startup_failed_service_error">تعذر على براير بدء تشغيل المكون المطلوب.\n\nيُرجى الترقية إلى أحدث إصدار من التطبيق والمحاولة مرة أخرى.</string>
+  <string name="startup_failed_service_error">تعذر على KLIQ بدء تشغيل المكون المطلوب.\n\nيُرجى الترقية إلى أحدث إصدار من التطبيق والمحاولة مرة أخرى.</string>
   <plurals name="expiry_warning">
-    <item quantity="zero">هذا إصدار تجريبي من Briar (براير). حسابك سينتهي اليوم ولن يمكن تجديده.</item>
-    <item quantity="one">هذا إصدار تجريبي من Briar (براير). حسابك سينتهي خلال يوم ولن يمكن تجديده.</item>
-    <item quantity="two">هذا إصدار تجريبي من Briar (براير). حسابك سينتهي خلال يومين ولن يمكن تجديده.</item>
-    <item quantity="few">هذا إصدار تجريبي من Briar (براير). حسابك سينتهي خلال %d أيام ولن يمكن تجديده.</item>
-    <item quantity="many">هذا إصدار تجريبي من Briar (براير). حسابك سينتهي خلال %d يوم ولن يمكن تجديده.</item>
-    <item quantity="other">هذا إصدار تجريبي من Briar (براير). حسابك سينتهي خلال %d يوم ولن يمكن تجديده.</item>
+    <item quantity="zero">هذا إصدار تجريبي من KLIQ. حسابك سينتهي اليوم ولن يمكن تجديده.</item>
+    <item quantity="one">هذا إصدار تجريبي من KLIQ. حسابك سينتهي خلال يوم ولن يمكن تجديده.</item>
+    <item quantity="two">هذا إصدار تجريبي من KLIQ. حسابك سينتهي خلال يومين ولن يمكن تجديده.</item>
+    <item quantity="few">هذا إصدار تجريبي من KLIQ. حسابك سينتهي خلال %d أيام ولن يمكن تجديده.</item>
+    <item quantity="many">هذا إصدار تجريبي من KLIQ. حسابك سينتهي خلال %d يوم ولن يمكن تجديده.</item>
+    <item quantity="other">هذا إصدار تجريبي من KLIQ. حسابك سينتهي خلال %d يوم ولن يمكن تجديده.</item>
   </plurals>
   <string name="expiry_date_reached">هذا البرنامج قد انتهت مدته.\nشكرا لك للتجربة!</string>
-  <string name="download_briar">لمتابعة استخدام Briar (براير)، يرجى تنزيل آخر إصدار. </string>
+  <string name="download_briar">لمتابعة استخدام KLIQ، يرجى تنزيل آخر إصدار. </string>
   <string name="create_new_account">انت في حاجة لانشاء حساب جديد، لكن يمكنك استعمال نفس الاسم المستعار.</string>
-  <string name="download_briar_button">تنزيل آخر أصدار</string>
-  <string name="old_android_expiry_date_reached">لم يعد براير يعمل على نظام التشغيل Android 4.\nيُرجى تثبيت براير على جهاز أحدث.</string>
+  <string name="download_briar_button">تنزيل أحدث إصدار</string>
+  <string name="old_android_expiry_date_reached">لم يعد KLIQ يعمل على نظام التشغيل Android 4.\nيُرجى تثبيت KLIQ على جهاز أحدث.</string>
   <string name="old_android_delete_account">يمكنك النقر على الزر أدناه لحذف حسابك من هذا الجهاز.</string>
   <string name="delete_account_button">حذف الحساب</string>
   <string name="startup_open_database">جارِ فك تشفير قاعدة البيانات...</string>
@@ -77,43 +77,43 @@
   <string name="lock_button">قفل التطبيق</string>
   <string name="settings_button">الإعدادات</string>
   <string name="sign_out_button">تسجيل الخروج</string>
-  <string name="transports_onboarding_text">انقر هنا للتحكم في كيفية اتصال براير بجهات اتصالك.</string>
+  <string name="transports_onboarding_text">انقر هنا للتحكم في كيفية اتصال KLIQ بجهات اتصالك.</string>
   <!--Transports: Tor-->
   <string name="transport_tor">إنترنت</string>
   <string name="tor_device_status_online_wifi">جهازك لديه ولوج لشبكة الانترنت عبر ال Wi-Fi </string>
   <string name="tor_device_status_online_mobile">جهازك لديه ولوج لشبكة الانترنت عبر بيانات الهاتف</string>
   <string name="tor_device_status_offline">جهازك ليس متصل بالانترنت</string>
-  <string name="tor_plugin_status_enabling">جاري اتصال Briar  بالانترنت</string>
-  <string name="tor_plugin_status_active">Briar متصل بالانترنت</string>
-  <string name="tor_plugin_status_inactive">لم يتمكن براير من الاتصال بالانترنت </string>
-  <string name="tor_plugin_status_disabled">ضُبط Briar على عدم استخدام الإنترنت</string>
-  <string name="tor_plugin_status_disabled_mobile_data">ضُبط Briar على عدم استخدام بيانات الهاتف المحمول</string>
-  <string name="tor_plugin_status_disabled_battery">ضُبط براير على عدم استخدام الإنترنت عند التشغيل على البطارية</string>
-  <string name="tor_plugin_status_disabled_country_blocked">ضُبط براير على عدم استخدام الإنترنت في هذا البلد</string>
+  <string name="tor_plugin_status_enabling">جارٍ اتصال KLIQ بالإنترنت</string>
+  <string name="tor_plugin_status_active">KLIQ متصل بالإنترنت</string>
+  <string name="tor_plugin_status_inactive">لم يتمكن KLIQ من الاتصال بالانترنت </string>
+  <string name="tor_plugin_status_disabled">ضُبط KLIQ على عدم استخدام الإنترنت</string>
+  <string name="tor_plugin_status_disabled_mobile_data">ضُبط KLIQ على عدم استخدام بيانات الهاتف المحمول</string>
+  <string name="tor_plugin_status_disabled_battery">ضُبط KLIQ على عدم استخدام الإنترنت عند التشغيل على البطارية</string>
+  <string name="tor_plugin_status_disabled_country_blocked">ضُبط KLIQ على عدم استخدام الإنترنت في هذا البلد</string>
   <!--Transports: Wi-Fi-->
   <string name="transport_lan">واي-فاي</string>
   <string name="transport_lan_long">نفس شبكة الWi-Fi </string>
   <string name="lan_device_status_on">جهازك متصل بشبكة الWi-Fi</string>
   <string name="lan_device_status_off">جهازك ليس متصل بشبكة الWi-Fi</string>
-  <string name="lan_plugin_status_enabling">جاري ايصال Briar بشبكة الWi-Fi</string>
-  <string name="lan_plugin_status_active"> Briar متصل بشبكة الWi-Fi</string>
-  <string name="lan_plugin_status_inactive">لم يتمكن Briar من الاتصال بشبكة ال Wi-Fi</string>
-  <string name="lan_plugin_status_disabled">إعدادات Briar لاتسمح بالاتصال بشبكة ال Wi-Fi</string>
+  <string name="lan_plugin_status_enabling">جاري ايصال KLIQ بشبكة الWi-Fi</string>
+  <string name="lan_plugin_status_active"> KLIQ متصل بشبكة الWi-Fi</string>
+  <string name="lan_plugin_status_inactive">لم يتمكن KLIQ من الاتصال بشبكة ال Wi-Fi</string>
+  <string name="lan_plugin_status_disabled">إعدادات KLIQ لاتسمح بالاتصال بشبكة ال Wi-Fi</string>
   <!--Transports: Bluetooth-->
   <string name="transport_bt">بلوتوث</string>
   <string name="bt_device_status_on"> البلوتوث مفعّل  </string>
   <string name="bt_device_status_off">البلوتوث مفعّل</string>
-  <string name="bt_plugin_status_enabling">جارِ اتصال براير بالبلوتوث</string>
-  <string name="bt_plugin_status_active">Briar متصل بالبلوتوث</string>
-  <string name="bt_plugin_status_inactive">لم يتمكن Briar من الاتصال بالبلوتوث</string>
-  <string name="bt_plugin_status_disabled">إعدادات Briar لاتسمح بالاتصال بالبلوتوث</string>
+  <string name="bt_plugin_status_enabling">جارِ اتصال KLIQ بالبلوتوث</string>
+  <string name="bt_plugin_status_active">KLIQ متصل بالبلوتوث</string>
+  <string name="bt_plugin_status_inactive">لم يتمكن KLIQ من الاتصال بالبلوتوث</string>
+  <string name="bt_plugin_status_disabled">إعدادات KLIQ لاتسمح بالاتصال بالبلوتوث</string>
   <!--Notifications-->
-  <string name="reminder_notification_title">تم تسجيل الخروج من Briar (براير)</string>
+  <string name="reminder_notification_title">تم تسجيل الخروج من KLIQ</string>
   <string name="reminder_notification_text">الرجاء اللمس لإعادة الدخول</string>
-  <string name="reminder_notification_channel_title">التذكير بتسجيل الدخول إلى Briar (براير)</string>
+  <string name="reminder_notification_channel_title">التذكير بتسجيل الدخول إلى KLIQ</string>
   <string name="reminder_notification_dismiss">رفض</string>
-  <string name="ongoing_notification_title">تم تسجيل الدخول إلى Briar (براير)</string>
-  <string name="ongoing_notification_text">الرجاء اللمس لفتح Briar (براير).</string>
+  <string name="ongoing_notification_title">تم تسجيل الدخول إلى KLIQ</string>
+  <string name="ongoing_notification_text">الرجاء اللمس لفتح KLIQ.</string>
   <plurals name="private_message_notification_text">
     <item quantity="zero">لا رسائل خاصة جديدة.</item>
     <item quantity="one"> رسالة خاصة جديدة.</item>
@@ -250,7 +250,7 @@
   <string name="save_image_success">تم حفظ الصورة</string>
   <string name="save_image_error">لم نتمكن من حفظ الصورة </string>
   <string name="dialog_title_no_image_support">الصور غير متوفرة</string>
-  <string name="dialog_message_no_image_support">Briar (براير) لدى جهة الاتصال لا يدعم إرفاق الصور. فور تحديثهم للبرنامج ستظهر لكم أيفونة مختلفة. </string>
+  <string name="dialog_message_no_image_support">KLIQ لدى جهة الاتصال لا يدعم إرفاق الصور. فور تحديثهم للبرنامج ستظهر لكم أيفونة مختلفة. </string>
   <string name="dialog_title_image_support">يمكنم الآن إرسال الصور لجهة الاتصال هذه</string>
   <string name="dialog_message_image_support">الضغط على هذه الأيقونة لإرفاق الصور.</string>
   <string name="messaging_too_many_attachments_toast">تمكّنا من إرسال %d من الصورة فقط</string>
@@ -267,10 +267,10 @@
   <string name="contact_already_exists">جهة الإتصال %s بالفعل موجودة</string>
   <string name="contact_already_exists_general">جهة الاتصال موجودة بالفعل</string>
   <string name="qr_code_invalid">رمز QR غير صالح</string>
-  <string name="qr_code_too_old_1">رمز QR الذي قمت بمسحه ضوئيًا يأتي من إصدار أقدم من براير.\n\nيُرجى مطالبة جهة الاتصال اتصالك بالترقية إلى أحدث إصدار ثم حاول مجددًا.</string>
-  <string name="qr_code_too_new_1">رمز QR الذي قمت بمسحه ضوئيًا يأتي من إصدار أحدث من براير.\n\nيُرجى مطالبة جهة الاتصال اتصالك بالترقية إلى أحدث إصدار ثم حاول مجددًا.</string>
-  <string name="mailbox_qr_code_for_contact">يأتي رمز QR الذي مسحته ضوئيًا من صندوق بريد براير Briar Mailbox.\n\nإذا كنت تريد ربط صندوق بريد، فيرجى اختيار الإعدادات &gt; صندوق البريد من قائمة براير.</string>
-  <string name="qr_code_format_unknown">رمز QR الذي مسحته ضوئيًا ليس مخصصًا لإضافة جهة اتصال لـبراير.\n\nيُرجى مسح رمز QR الظاهر على شاشة جهة اتصالك.</string>
+  <string name="qr_code_too_old_1">رمز QR الذي قمت بمسحه ضوئيًا يأتي من إصدار أقدم من KLIQ.\n\nيُرجى مطالبة جهة الاتصال اتصالك بالترقية إلى أحدث إصدار ثم حاول مجددًا.</string>
+  <string name="qr_code_too_new_1">رمز QR الذي قمت بمسحه ضوئيًا يأتي من إصدار أحدث من KLIQ.\n\nيُرجى مطالبة جهة الاتصال اتصالك بالترقية إلى أحدث إصدار ثم حاول مجددًا.</string>
+  <string name="mailbox_qr_code_for_contact">هذا الرمز خاص بصندوق بريد. لإضافة جهة اتصال، امسح رمز KLIQ من جهاز الشخص الآخر.</string>
+  <string name="qr_code_format_unknown">رمز QR الذي مسحته ضوئيًا ليس مخصصًا لإضافة جهة اتصال لـKLIQ.\n\nيُرجى مسح رمز QR الظاهر على شاشة جهة اتصالك.</string>
   <string name="camera_error">خطأ بالكاميرا</string>
   <string name="connecting_to_device">يتم الإتصال بالجهاز\u2026</string>
   <string name="authenticating_with_device">يتم التوثيق مع الجهاز\u2026</string>
@@ -292,7 +292,7 @@
   <string name="add_contact_choose_a_nickname">إدخال اسم مستعار</string>
   <string name="nickname_intro">إعطاء اسم مستعار لجهة الاتصال بإمكانكم رؤيته فقط. </string>
   <string name="your_link">أرسلوا هذا الرّابط لجهة الاتصال التي تودّون إضافتها </string>
-  <string name="link_clip_label">رابط Briar (براير)</string>
+  <string name="link_clip_label">رابط KLIQ</string>
   <string name="link_copied_toast">تمّ نسخ الرّابط</string>
   <string name="adding_contact_error">حصل خطأ عند إضافة جهة الاتصال.</string>
   <string name="pending_contact_requests_snackbar">هناك طلبات للاتصال بكم في الانتظار  </string>
@@ -307,7 +307,7 @@
   <string name="own_link_error">يرجى إخال رابط جهة الاتصال، وليس رابطكم</string>
   <string name="nickname_missing">يرجى إدخال اسم مستعار</string>
   <string name="invalid_link">الرّابط غير صالح</string>
-  <string name="unsupported_link">هذا الرّابط قادم من إصدار أحدث من Briar (براير). يرجى التحديث لآخر إصدار والمحاولة من جديد. </string>
+  <string name="unsupported_link">هذا الرّابط قادم من إصدار أحدث من KLIQ. يرجى التحديث لآخر إصدار والمحاولة من جديد. </string>
   <string name="intent_own_link">لقد فتحتم الرابط الخاص بكم. يرجى استخدام رابط جهة الاتصال التي تودّون إضافتها! </string>
   <string name="missing_link">يرجى إدخال رابط</string>
   <!--This is a numeral indicating the first step in a series of screens-->
@@ -346,7 +346,7 @@
   <string name="peer_trust_level_stranger">غريب</string>
   <!--Introductions-->
   <string name="introduction_onboarding_title">قم بتقديم جهات إتصالك</string>
-  <string name="introduction_onboarding_text">قم بتقديم جهات اتصالك لبعضها البعض حتى يتمكنوا من الاتصال على Briar.</string>
+  <string name="introduction_onboarding_text">قم بتقديم جهات اتصالك لبعضها البعض حتى يتمكنوا من الاتصال على KLIQ.</string>
   <string name="introduction_menu_item">إعمل تقديم</string>
   <string name="introduction_activity_title">إختر جهة إتصال</string>
   <string name="introduction_not_possible">بالفعل لديك تقديم مع جهات الإتصال هذه. من فضلك إسمح لذلك بالإنتهاء أولاً. إذا كنت أنت أو جهات اتصالك نادرًا ما تكونوا متصلين فإن ذلك يمكن أن يستغرق بعض الوقت.</string>
@@ -559,7 +559,7 @@
   <string name="change_profile_picture_failed_message">عذرًا، ولكن حدث خطأ ما أثناء تحديث صورة ملفك الشخصي</string>
   <!--Settings Display-->
   <string name="pref_language_title">اللغة &amp; المنطقة</string>
-  <string name="pref_language_changed">هذا الإعداد سيتفعل بعد إعادة تشغيل Briar (براير). الرجاء تسجيل الخروج ثم اعادة تشغيل Briar (براير).</string>
+  <string name="pref_language_changed">هذا الإعداد سيتفعل بعد إعادة تشغيل KLIQ. الرجاء تسجيل الخروج ثم اعادة تشغيل KLIQ.</string>
   <string name="pref_language_default">النظام الإفتراضي</string>
   <string name="display_settings_title">العرض</string>
   <string name="pref_theme_title">السمة</string>
@@ -585,11 +585,11 @@
   <!--Settings Security and Panic-->
   <string name="security_settings_title">الأمان</string>
   <string name="pref_lock_title">قفل التطبيق</string>
-  <string name="pref_lock_summary">الرجاء استخدام قفل شاشة الجهاز لحماية Briar (براير) في حال تسجيل الدخول</string>
+  <string name="pref_lock_summary">الرجاء استخدام قفل شاشة الجهاز لحماية KLIQ في حال تسجيل الدخول</string>
   <string name="pref_lock_disabled_summary">لاستخدام هذه الميزة، الرجاء إعداد قفل شاشة لجهازك</string>
   <string name="pref_lock_timeout_title">قفل التطبيق لعدم النّشاط </string>
   <!--The %s placeholder is replaced with the following time spans, e.g. 5 Minutes, 1 Hour-->
-  <string name="pref_lock_timeout_summary">في حالة عدم استعمال Briar (براير)، يقفل تلقائيا بعد %s</string>
+  <string name="pref_lock_timeout_summary">في حالة عدم استعمال KLIQ، يقفل تلقائيا بعد %s</string>
   <!--Will be shown in a list of lock times. Should fit into the %s of "automatically lock it after %s"-->
   <string name="pref_lock_timeout_1">1 دقيقة</string>
   <!--Will be shown in a list of lock times. Should fit into the %s of "automatically lock it after %s"-->
@@ -601,7 +601,7 @@
   <!--Will be shown in a list of lock times. Should fit into the %s of "automatically lock it after %s"-->
   <string name="pref_lock_timeout_60">ساعة</string>
   <string name="pref_lock_timeout_never">أبدًا</string>
-  <string name="pref_lock_timeout_never_summary">لا تقم أبدًا بقفل Briar (براير) تلقائيًا</string>
+  <string name="pref_lock_timeout_never_summary">لا تقم أبدًا بقفل KLIQ تلقائيًا</string>
   <string name="change_password">تغيير كلمة السرّ</string>
   <string name="current_password">كلمة السر الحالية</string>
   <string name="choose_new_password">كلمة السر الجديدة</string>
@@ -609,7 +609,7 @@
   <string name="password_changed">تم تغيير كلمة السر</string>
   <string name="panic_setting">إعداد زر الذعر</string>
   <string name="panic_setting_title">زر الذعر</string>
-  <string name="panic_setting_hint">اضبط كيف يتصرف Briar (براير) عندما تضغط زر الذعر</string>
+  <string name="panic_setting_hint">اضبط كيف يتصرف KLIQ عندما تضغط زر الذعر</string>
   <string name="panic_app_setting_title">تطبيق زر الذعر</string>
   <string name="unknown_app">تطبيق غير معروف</string>
   <string name="panic_app_setting_summary">لا تطبيق قد تم إعداده</string>
@@ -618,9 +618,9 @@
   <string name="dialog_message_connect_panic_app">هل متأكد أنك تريد السماح ل %1$s أن يقوم بتفعيل إجراءات زر الذعر؟</string>
   <string name="panic_setting_destructive_action">إجراءات الخطر </string>
   <string name="panic_setting_signout_title">تسجيل الخروج</string>
-  <string name="panic_setting_signout_summary">تسجيل الخروج من Briar (براير) عند ضغط زر الذعر</string>
+  <string name="panic_setting_signout_summary">تسجيل الخروج من KLIQ عند ضغط زر الذعر</string>
   <string name="purge_setting_title">حذف الحساب</string>
-  <string name="purge_setting_summary">احذف حساب Briar (براير) إذا تم ضغط زر الذعر. انتبه: هذا سيسبب حذف دائم لكل معرفات وحساباتك ورسائلك.</string>
+  <string name="purge_setting_summary">احذف حساب KLIQ إذا تم ضغط زر الذعر. انتبه: هذا سيسبب حذف دائم لكل معرفات وحساباتك ورسائلك.</string>
   <!--Settings Notifications-->
   <string name="notification_settings_title">الإشعارات</string>
   <string name="notify_sign_in_title">ذكرني لتسجيل الدخول</string>
@@ -646,39 +646,37 @@
   <!--Mailbox-->
   <string name="mailbox_settings_title">صندوق البريد</string>
   <string name="mailbox_setup_title">إعداد صندوق البريد</string>
-  <string name="mailbox_setup_intro">يتيح صندوق البريد (Mailbox) لجهات اتصالك إرسال رسائل إليك أثناء عدم الاتصال بالإنترنت. سيتلقى صندوق البريد رسائلك ويخزنها حتى تتصل بالإنترنت.\n
-\nيمكنك تثبيت تطبيق Briar Mailbox على جهاز احتياطي. أبقِ جهازك متصلاً بمصدر الطاقة وشبكة Wi-Fi حتى يكون متصلاً بالإنترنت دائمًا.</string>
-  <string name="mailbox_setup_download">أولاً، ثبّت تطبيق Mailbox على جهاز آخر من خلال البحث عن \"Briar Mailbox\" على متجر Google أو في أي مكان قمت فيه بتنزيل براير.\n
-\nثم اربط صندوق البريد (Mailbox) الخاص بك مع Briar عن طريق مسح رمز QR الذي يظهر في تطبيق Mailbox.</string>
+  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
+  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">مشاركة رابط التنزيل</string>
   <string name="mailbox_setup_button_scan">امسح رمز QR صندوق البريد</string>
   <string name="permission_camera_qr_denied_body">لقد رفضت الوصول إلى الكاميرا، ولكن مسح رمز QR يتطلب استخدام الكاميرا.\n\nيُرجى مراعاة منح حق الوصول.</string>
   <string name="mailbox_setup_connecting">جارِ الاتصال بصندوق البريد…</string>
   <!--This string is shown when connecting to a Mailbox for the first time. The placeholder will be replaced with a duration, e.g. "2 minutes".-->
   <string name="mailbox_setup_connecting_info">قد يستغرق هذا ما يصل إلى %1s</string>
-  <string name="mailbox_qr_code_too_old">يأتي رمز QR الذي مسحته ضوئيًا من إصدار أقدم من Briar Mailbox.\n\nيُرجى ترقية Briar Mailbox إلى احدث إصدار ثم حاول مرة أخرى.</string>
-  <string name="mailbox_qr_code_too_new">يأتي رمز QR الذي مسحته ضوئيًا من إصدار أحدث من Briar Mailbox.\n\nيُرجى ترقية براير إلى احدث إصدار ثم حاول مرة أخرى.</string>
-  <string name="contact_qr_code_for_mailbox">رمز QR الذي مسحته ضوئيًا مخصص لإضافة جهة اتصال لـبراير.\n\nإذا كنت تريد إضافة جهة اتصال، فيُرجى الانتقال إلى قائمة جهات الاتصال والنقر على أيقونة +.</string>
-  <string name="mailbox_setup_qr_code_wrong_description">رمز QR الذي مسحته ضوئيًا لا يأتي من Briar Mailbox.\n\nيُرجى فتح تطبيق Briar Mailbox على جهاز Mailbox الخاص بك ومسح رمز QR الذي يقدمه ضوئيًا.</string>
+  <string name="mailbox_qr_code_too_old">يأتي رمز QR الذي مسحته ضوئيًا من إصدار أقدم من KLIQ Mailbox.\n\nيُرجى ترقية KLIQ Mailbox إلى احدث إصدار ثم حاول مرة أخرى.</string>
+  <string name="mailbox_qr_code_too_new">يأتي رمز QR الذي مسحته ضوئيًا من إصدار أحدث من KLIQ Mailbox.\n\nيُرجى ترقية KLIQ إلى احدث إصدار ثم حاول مرة أخرى.</string>
+  <string name="contact_qr_code_for_mailbox">رمز QR الذي مسحته ضوئيًا مخصص لإضافة جهة اتصال لـKLIQ.\n\nإذا كنت تريد إضافة جهة اتصال، فيُرجى الانتقال إلى قائمة جهات الاتصال والنقر على أيقونة +.</string>
+  <string name="mailbox_setup_qr_code_wrong_description">رمز QR الذي مسحته ضوئيًا لا يأتي من KLIQ Mailbox.\n\nيُرجى فتح تطبيق KLIQ Mailbox على جهاز Mailbox الخاص بك ومسح رمز QR الذي يقدمه ضوئيًا.</string>
   <string name="mailbox_setup_already_paired_title">صندوق البريد مرتبط بالفعل</string>
   <string name="mailbox_setup_already_paired_description">قم بإلغاء ربط صندوق البريد على جهازك الآخر وحاول مرة أخرى.</string>
   <string name="mailbox_setup_io_error_title">تعذر الاتصال</string>
   <string name="mailbox_setup_io_error_description">تأكد من أن كلا الجهازين متصلان بالإنترنت وحاول مرة أخرى.</string>
   <string name="mailbox_setup_assertion_error_title">خطأ في صندوق البريد</string>
-  <string name="mailbox_setup_assertion_error_description">يُرجى إرسال الملاحظات (مع بيانات مجهولة المصدر) عبر تطبيق براير إذا استمرت المشكلة.</string>
+  <string name="mailbox_setup_assertion_error_description">يُرجى إرسال الملاحظات (مع بيانات مجهولة المصدر) عبر تطبيق KLIQ إذا استمرت المشكلة.</string>
   <string name="mailbox_setup_camera_error_description">تعذر الوصول إلى الكاميرا. حاول مرة أخرى، ربما بعد إعادة تشغيل الجهاز.</string>
   <string name="mailbox_setup_paired_title">متصل</string>
-  <string name="mailbox_setup_paired_description">لقد ربطت صندوق بريدك بـبراير بنجاح.\n
+  <string name="mailbox_setup_paired_description">لقد ربطت صندوق بريدك بـKLIQ بنجاح.\n
 \nحافظ على اتصال صندوق بريدك بمصدر الطاقة وشبكة Wi-Fi حتى يكون متصلاً بالإنترنت دائمًا.</string>
   <string name="tor_offline_title">غير متصل</string>
   <string name="tor_offline_description">\nبعد ذلك، انتظر حتى يتحول لون رمز الكرة الأرضية في شاشة إعدادات الاتصال إلى اللون الأخضر.</string>
   <string name="tor_offline_button_check">تحقق من إعدادات الاتصال</string>
   <string name="mailbox_status_title">حالة صندوق البريد</string>
   <string name="mailbox_status_connected_title">صندوق البريد قيد التشغيل</string>
-  <string name="mailbox_status_problem_title">يواجه براير مشكلة في الاتصال بصندوق البريد</string>
+  <string name="mailbox_status_problem_title">يواجه KLIQ مشكلة في الاتصال بصندوق البريد</string>
   <string name="mailbox_status_failure_title">صندوق البريد غير متاح</string>
-  <string name="mailbox_status_app_too_old_title">براير قديم جداً</string>
-  <string name="mailbox_status_app_too_old_message">حدّث بريار إلى أحدث إصدار من التطبيق وحاول مرة أخرى.</string>
+  <string name="mailbox_status_app_too_old_title">KLIQ قديم جداً</string>
+  <string name="mailbox_status_app_too_old_message">حدّث KLIQ إلى أحدث إصدار من التطبيق وحاول مرة أخرى.</string>
   <string name="mailbox_status_mailbox_too_old_title">صندوق البريد قديم جدًا</string>
   <string name="mailbox_status_mailbox_too_old_message">قم بتحديث صندوق البريد  Mailbox الخاص بك إلى أحدث إصدار من التطبيق وحاول مرة أخرى.</string>
   <string name="mailbox_status_check_button">تحقق من اتصال</string>
@@ -689,12 +687,12 @@
   <string name="mailbox_status_unlink_button">فك الارتباط</string>
   <string name="mailbox_status_unlink_dialog_title">هل تريد إلغاء ارتباط صندوق البريد؟</string>
   <string name="mailbox_status_unlink_dialog_question">هل أنت متأكد أنك تريد إلغاء ربط صندوق بريدك؟</string>
-  <string name="mailbox_status_unlink_dialog_warning">إذا قمت بإلغاء ربط صندوق بريدك، فلن تتمكن من تلقي الرسائل عندما يكون براير غير متصل.</string>
+  <string name="mailbox_status_unlink_dialog_warning">إذا قمت بإلغاء ربط صندوق بريدك، فلن تتمكن من تلقي الرسائل عندما يكون KLIQ غير متصل.</string>
   <string name="mailbox_status_unlink_no_wipe_title">ألغيت ربط صندوق بريدك</string>
   <string name="mailbox_status_unlink_no_wipe_message">في المرة القادمة التي يمكنك فيها الوصول إلى جهاز Mailbox الخاص بك، يُرجى فتح تطبيق Mailbox والنقر على الزر \"Unlink\" لإكمال العملية.\n\nإذا لم يعد بإمكانك الوصول إلى جهاز Mailbox الخاص بك، فلا تقلق. يتم تعمية بياناتك بحيث تظل آمنة حتى لو لم تكمل العملية.</string>
   <string name="mailbox_status_unlink_success">ألغيت ربط صندوق بريدك</string>
-  <string name="mailbox_error_notification_channel_title">مشكلة صندوق بريد براير</string>
-  <string name="mailbox_error_notification_title">صندوق بريد براير غير متوفر</string>
+  <string name="mailbox_error_notification_channel_title">مشكلة صندوق بريد KLIQ</string>
+  <string name="mailbox_error_notification_title">صندوق بريد KLIQ غير متوفر</string>
   <string name="mailbox_error_notification_text">انقر لإصلاح المشكلة.</string>
   <string name="mailbox_error_wizard_button">اصلح المشكلة</string>
   <string name="mailbox_error_wizard_title">معالج استكشاف أخطاء صندوق البريد وإصلاحها</string>
@@ -710,16 +708,16 @@
   <string name="mailbox_error_wizard_answer1_4">أرى \"الجهاز غير متصل بالإنترنت\"</string>
   <string name="mailbox_error_wizard_info1_1_1">يُرجى إلغاء ربط  صندوق البريد Mailbox الخاص بك باستخدام الزر أدناه، ثم اتباع الإرشادات الموجودة على جهاز Mailbox لربطه مرة أخرى.</string>
   <string name="mailbox_error_wizard_info_1_1_2">يُرجى إلغاء ربط صندوق البريد Mailbox الخاص بك باستخدام الزر أدناه، ثم مسح رمز الاستجابة السريعة QR للربط مرة أخرى</string>
-  <string name="mailbox_error_wizard_info1_1_3">الرجاء استخدام الزر أدناه للتحقق من الاتصال بين براير وصندوق البريد.\n\n
+  <string name="mailbox_error_wizard_info1_1_3">الرجاء استخدام الزر أدناه للتحقق من الاتصال بين KLIQ وصندوق البريد.\n\n
 إذا فشل الاتصال مرة أخرى:\n
-\u2022 تأكد من تحديث تطبيقي Mailbox وبراير إلى الإصدار الأحدث.\n
-\u2022 أعد تشغيل أجهزة Mailbox وبراير وحاول مرة أخرى.</string>
-  <string name="mailbox_error_wizard_info1_1_4">تأكد من أن جهاز صندوق البريد متصل بالإنترنت بشكل صحيح.\n\nتأكد من أن الساعة الموجودة على جهاز صندوق البريد تعرض الوقت والتاريخ والمنطقة الزمنية الصحيحة.\n\nتأكد من تحديث تطبيقات صندوق البريد و براير إلى الإصدار الأحدث.\ n\nأعِد تشغيل أجهزة صندوق البريد و براير وحاول مرة أخرى.</string>
+\u2022 تأكد من تحديث تطبيقي Mailbox وKLIQ إلى الإصدار الأحدث.\n
+\u2022 أعد تشغيل أجهزة Mailbox وKLIQ وحاول مرة أخرى.</string>
+  <string name="mailbox_error_wizard_info1_1_4">تأكد من أن جهاز صندوق البريد متصل بالإنترنت بشكل صحيح.\n\nتأكد من أن الساعة الموجودة على جهاز صندوق البريد تعرض الوقت والتاريخ والمنطقة الزمنية الصحيحة.\n\nتأكد من تحديث تطبيقات صندوق البريد و KLIQ إلى الإصدار الأحدث.\ n\nأعِد تشغيل أجهزة صندوق البريد و KLIQ وحاول مرة أخرى.</string>
   <string name="mailbox_error_wizard_info2">يرجى العودة إلى هذه الشاشة عندما يكون لديك حق الوصول إلى الجهاز.</string>
   <string name="mailbox_error_wizard_info3">الرجاء إلغاء ربط صندوق بريك باستخدام الزر أدناه.\n\nبعد إلغاء ربط صندوق البريد القديم، يمكنك إعداد صندوق بريد جديد في أي وقت.</string>
   <!--About-->
-  <string name="about_title">عن </string>
-  <string name="briar_version">إصدار براير: %s</string>
+  <string name="about_title">عن KLIQ</string>
+  <string name="briar_version">إصدار KLIQ: %s</string>
   <string name="tor_version">إصدار تور: %s</string>
   <string name="links">روابط</string>
   <string name="briar_website">\u2022 <a href="">الموقع إلكتروني</a></string>
@@ -744,7 +742,7 @@
   <!--Settings Actions-->
   <string name="pref_category_actions">الإجراءات</string>
   <string name="share_app_link">مشاركة رابط التنزيل</string>
-  <string name="share_app_link_text">نزّل براير في %s</string>
+  <string name="share_app_link_text">مشروع KLIQ: %s</string>
   <string name="send_feedback">أرسل ملاحظاتك</string>
   <!--Link Warning-->
   <string name="link_warning_title">تنبيه بوجود رابط</string>
@@ -752,10 +750,10 @@
   <string name="link_warning_text">يمكن لهذا كشف هويّتك. تأكّدوا من ثقتكم بالشخص الذي أرسل لكم هذا الرّابط خذوا بعين الاعتبار فتح الرّابط في متصفّح تور (Tor).</string>
   <string name="link_warning_open_link">افتح الرابط</string>
   <!--Crash Reporter-->
-  <string name="crash_report_title">تقرير إنهيار Briar (براير)</string>
-  <string name="briar_crashed">آسف، لقد تحطم براير</string>
+  <string name="crash_report_title">تقرير إنهيار KLIQ</string>
+  <string name="briar_crashed">توقّف KLIQ عن العمل</string>
   <string name="not_your_fault">هذا ليس خطؤك.</string>
-  <string name="please_send_report">الرجاء مساعدتنا في تحسين Briar (براير) عبر إرسال تقرير الإنهيار.</string>
+  <string name="please_send_report">الرجاء مساعدتنا في تحسين KLIQ عبر إرسال تقرير الإنهيار.</string>
   <string name="report_is_encrypted">نعدك بأن التقرير سيرسل مشفرًا وبشكل آمن.</string>
   <string name="feedback_title">الإفادة حول التطبيق</string>
   <string name="describe_crash">وصف ما حدث (إختياري)</string>
@@ -780,72 +778,72 @@
   <string name="close">إغلاق</string>
   <string name="dev_report_sending">ارسال التعليقات</string>
   <string name="dev_report_sent">أرسلت ملاحظات</string>
-  <string name="dev_report_saved">تم حفظ التقرير. سيتم إرساله عند تسجيل الدخول إلى Briar (براير) في المرة القادمة.</string>
+  <string name="dev_report_saved">تم حفظ التقرير. سيتم إرساله عند تسجيل الدخول إلى KLIQ في المرة القادمة.</string>
   <string name="dev_report_error">خطأ: فشل إرسال التقرير</string>
   <!--Sign Out-->
-  <string name="progress_title_logout">تسجيل الخروج من Briar (براير)...</string>
+  <string name="progress_title_logout">تسجيل الخروج من KLIQ...</string>
   <!--Screen Filters & Tapjacking-->
   <string name="screen_filter_title">تم إكتشاف غلاف شاشة</string>
-  <string name="screen_filter_body">تطبيق آخر يعمل كغلاف فوق Briar (براير). لحماية أمنك فإن Briar (براير) لن يستجيب للمس طالما كان تطبيق آخر فوقه.\n\nيحتمل أن تكون أحد هذه التطبيقات التي تعمل بالفوق:\n\n %1$s</string>
-  <string name="screen_filter_body_api_30">تطبيق آخر يعمل كغلاف فوق براير. لحماية أمنك فإن براير لن يستجيب للمس طالما كان تطبيق آخر فوقه.\n\nراجع التطبيقات أدناه للعثور على التطبيق المسؤول.</string>
+  <string name="screen_filter_body">تطبيق آخر يعمل كغلاف فوق KLIQ. لحماية أمنك فإن KLIQ لن يستجيب للمس طالما كان تطبيق آخر فوقه.\n\nيحتمل أن تكون أحد هذه التطبيقات التي تعمل بالفوق:\n\n %1$s</string>
+  <string name="screen_filter_body_api_30">تطبيق آخر يعمل كغلاف فوق KLIQ. لحماية أمنك فإن KLIQ لن يستجيب للمس طالما كان تطبيق آخر فوقه.\n\nراجع التطبيقات أدناه للعثور على التطبيق المسؤول.</string>
   <string name="screen_filter_allow">السماح لهذه التطبيقات بالعمل فوق غيرها</string>
   <string name="screen_filter_review_apps">راجعْ التطبيقات</string>
   <!--Permission Requests-->
   <string name="permission_camera_title">إذن الكاميرا</string>
-  <string name="permission_camera_request_body">للتمكن من مسح رمز QR، يحتاج Briar (براير) إلى إستعمال الكاميرا.</string>
+  <string name="permission_camera_request_body">للتمكن من مسح رمز QR، يحتاج KLIQ إلى إستعمال الكاميرا.</string>
   <string name="permission_location_title">إذن معرفة الموقع </string>
   <string name="permission_nearby_devices_title">إذن الأجهزة القريبة</string>
-  <string name="permission_location_request_body">لاكتشاف أجهزة بلوتوث، يحتاج Briar (براير) لإذن بالوصول إلى موقعكم.\n\n لا يخزّن Briar (براير) موقعكم ولا يشاركه مع أي شخص. </string>
+  <string name="permission_location_request_body">لاكتشاف أجهزة بلوتوث، يحتاج KLIQ لإذن بالوصول إلى موقعكم.\n\n لا يخزّن KLIQ موقعكم ولا يشاركه مع أي شخص. </string>
   <string name="permission_camera_location_title">الكاميرا والموقع</string>
-  <string name="permission_camera_location_request_body">لمسح رمز الاستجابة السّريعة أو QR، يحتاج Briar (براير) للوصول إلى الكاميرا. \n\n لاكتشاف أجهزة بلوتوث، يحتاج Briar (براير) لإذن بالوصول إلى موقعكم. \n\n لا يخزّن Briar (براير) موقعكم ولا يشاركه مع أي شخص. </string>
+  <string name="permission_camera_location_request_body">لمسح رمز الاستجابة السّريعة أو QR، يحتاج KLIQ للوصول إلى الكاميرا. \n\n لاكتشاف أجهزة بلوتوث، يحتاج KLIQ لإذن بالوصول إلى موقعكم. \n\n لا يخزّن KLIQ موقعكم ولا يشاركه مع أي شخص. </string>
   <string name="permission_camera_bluetooth_title">الكاميرا والأجهزة القريبة</string>
-  <string name="permission_camera_bluetooth_request_body">لمسح رمز QR ضوئيًا، يحتاج براير إلى الوصول إلى الكاميرا.\n\nلاكتشاف أجهزة البلوتوث، يحتاج براير إلى إذن للعثور على الأجهزة القريبة والاتصال بها.</string>
+  <string name="permission_camera_bluetooth_request_body">لمسح رمز QR ضوئيًا، يحتاج KLIQ إلى الوصول إلى الكاميرا.\n\nلاكتشاف أجهزة البلوتوث، يحتاج KLIQ إلى إذن للعثور على الأجهزة القريبة والاتصال بها.</string>
   <string name="permission_camera_denied_body">قد رفضت إعطاء إذن الكاميرا، لكن إضافة جهات إتصال يتطلب إستعمال الكاميرا.\n\nالرجاء منح الإذن.</string>
-  <string name="permission_location_denied_body">لقد رفضت الوصول إلى موقعك، لكن براير يحتاج إلى هذا الإذن لاكتشاف أجهزة البلوتوث.\n\nالرجاء التفكير في منح حق الوصول.</string>
+  <string name="permission_location_denied_body">لقد رفضت الوصول إلى موقعك، لكن KLIQ يحتاج إلى هذا الإذن لاكتشاف أجهزة البلوتوث.\n\nالرجاء التفكير في منح حق الوصول.</string>
   <string name="permission_location_setting_title">إعداد الموقع</string>
   <string name="permission_location_setting_body">يجب تشغيل إعداد الموقع بجهازك للعثور على أجهزة أخرى عبر البلوتوث. الرجاء تفعيل الموقع للمتابعة. ويمكنك تعطيله مرة أخرى بعد ذلك.</string>
   <string name="permission_location_setting_hotspot_body">يجب تشغيل إعداد الموقع بجهازك لإنشاء نقطة اتصال Wi-Fi. الرجاء تفعيل الموقع للمتابعة. ويمكنك تعطيله مرة أخرى بعد ذلك.</string>
   <string name="permission_location_setting_button">تفعيل الموقع</string>
   <string name="permission_bluetooth_title">إذن الأجهزة القريبة</string>
-  <string name="permission_bluetooth_body">لاستخدام اتصال البلوتوث، يحتاج براير إلى إذن للعثور على الأجهزة القريبة والاتصال بها.</string>
-  <string name="permission_bluetooth_denied_body">لقد رفضت الوصول إلى الأجهزة القريبة، ولكن براير يحتاج إلى هذا الإذن لاستخدام البلوتوث.\n\nيُرجى التفكير في منح حق الوصول.</string>
+  <string name="permission_bluetooth_body">لاستخدام اتصال البلوتوث، يحتاج KLIQ إلى إذن للعثور على الأجهزة القريبة والاتصال بها.</string>
+  <string name="permission_bluetooth_denied_body">لقد رفضت الوصول إلى الأجهزة القريبة، ولكن KLIQ يحتاج إلى هذا الإذن لاستخدام البلوتوث.\n\nيُرجى التفكير في منح حق الوصول.</string>
   <string name="qr_code">رمز QR</string>
   <string name="show_qr_code_fullscreen">اظهار رمز QR بوضع ملء الشاشة</string>
   <!--App Locking-->
-  <string name="lock_unlock">فك قفل Briar (براير)</string>
-  <string name="lock_unlock_verbose">ادخال رمز، نمط أو كلمة سر جهازك لإلغاء قفل Briar (براير)</string>
+  <string name="lock_unlock">فك قفل KLIQ</string>
+  <string name="lock_unlock_verbose">ادخال رمز، نمط أو كلمة سر جهازك لإلغاء قفل KLIQ</string>
   <string name="lock_unlock_fingerprint_description">لمس حساس البصمة ببصمتك المسجلة للإستمرار</string>
   <string name="lock_unlock_password">استخدام كلمة السر</string>
-  <string name="lock_is_locked">Briar (براير) مقفل</string>
+  <string name="lock_is_locked">KLIQ مقفل</string>
   <string name="lock_tap_to_unlock">الرجاء اللمس لفك القفل</string>
   <!--Connections Screen-->
-  <string name="transports_help_text">يمكن ل Briar التواصل مع جهات الاتصال عن طريق الانترنت, شكبة ال Wi-Fi أو البلوتوث.n\n\كل وسائل الاتصال عن طريق الانترنت تمر عبر شبكة تور من أجل الخصوصية.n\n\إذا كان من الممكن الوصول إلى شبكة إتصال بعدة طرق فإن Briar سوف يستعملهم جميعاً بالتوازي.</string>
+  <string name="transports_help_text">يستطيع KLIQ الاتصال بجهات اتصالك عبر الإنترنت أو شبكة Wi-Fi المحلية أو البلوتوث.\n\nيمكن استخدام أكثر من وسيلة في الوقت نفسه عند توفرها.</string>
   <!--Share app offline-->
   <string name="hotspot_title">مشاركة هذا التطبيق بدون اتصال</string>
   <string name="hotspot_intro">شارك هذا التطبيق مع شخص قريب منك دون اتصال بالإنترنت باستخدام شبكة Wi-Fi بهاتفك.
-\n\nسيبدأ هاتفك في تشغيل نقطة اتصال Wi-Fi. يمكن للأشخاص القريبين الاتصال بنقطة الاتصال وتنزيل تطبيق براير من هاتفك.</string>
+\n\nسيبدأ هاتفك في تشغيل نقطة اتصال Wi-Fi. يمكن للأشخاص القريبين الاتصال بنقطة الاتصال وتنزيل تطبيق KLIQ من هاتفك.</string>
   <string name="hotspot_button_start_sharing">ابدأ نقطة الاتصال</string>
   <string name="hotspot_button_stop_sharing">إيقاف نقطة الاتصال</string>
   <string name="hotspot_progress_text_start">جارِ إعداد نقطة الاتصال…</string>
   <string name="hotspot_notification_channel_title">نقطة اتصال واي فاي</string>
-  <string name="hotspot_notification_title">جارِ مشاركة براير بدون اتصال</string>
+  <string name="hotspot_notification_title">جارِ مشاركة KLIQ بدون اتصال</string>
   <string name="hotspot_button_connected">التالي</string>
-  <string name="permission_hotspot_location_request_body">لإنشاء نقطة اتصال Wi-Fi، يحتاج براير إلى إذن للوصول إلى موقعك.\n\nلا يُخزن براير موقعك أو يشاركه مع أي شخص.</string>
-  <string name="permission_hotspot_location_request_precise_body">لإنشاء نقطة اتصال Wi-Fi، يحتاج براير إلى إذن للوصول إلى موقعك الدقيق.\n\nلا يُخزن براير موقعك أو يشاركه مع أي شخص.</string>
-  <string name="permission_hotspot_location_denied_body">لقد رفضت الوصول إلى موقعك، لكن براير يحتاج إلى هذا الإذن لإنشاء نقطة اتصال Wi-Fi.\n\nيُرجى التفكير في منح حق الوصول.</string>
-  <string name="permission_hotspot_location_denied_precise_body">لقد رفضت الوصول إلى موقعك الدقيق، لكن براير يحتاج إلى هذا الإذن لإنشاء نقطة اتصال Wi-Fi.\n\nيُرجى التفكير في منح حق الوصول.</string>
-  <string name="permission_hotspot_nearby_wifi_request_body">لإنشاء نقطة اتصال Wi-Fi، يحتاج براير إلى إذن للوصول إلى الأجهزة القريبة.</string>
-  <string name="permission_hotspot_nearby_wifi_denied_body">لقد رفضت الوصول إلى الأجهزة القريبة، لكن براير يحتاج إلى هذا الإذن لإنشاء نقطة اتصال Wi-Fi.\n\nيُرجى التفكير في منح حق الوصول.</string>
+  <string name="permission_hotspot_location_request_body">لإنشاء نقطة اتصال Wi-Fi، يحتاج KLIQ إلى إذن للوصول إلى موقعك.\n\nلا يُخزن KLIQ موقعك أو يشاركه مع أي شخص.</string>
+  <string name="permission_hotspot_location_request_precise_body">لإنشاء نقطة اتصال Wi-Fi، يحتاج KLIQ إلى إذن للوصول إلى موقعك الدقيق.\n\nلا يُخزن KLIQ موقعك أو يشاركه مع أي شخص.</string>
+  <string name="permission_hotspot_location_denied_body">لقد رفضت الوصول إلى موقعك، لكن KLIQ يحتاج إلى هذا الإذن لإنشاء نقطة اتصال Wi-Fi.\n\nيُرجى التفكير في منح حق الوصول.</string>
+  <string name="permission_hotspot_location_denied_precise_body">لقد رفضت الوصول إلى موقعك الدقيق، لكن KLIQ يحتاج إلى هذا الإذن لإنشاء نقطة اتصال Wi-Fi.\n\nيُرجى التفكير في منح حق الوصول.</string>
+  <string name="permission_hotspot_nearby_wifi_request_body">لإنشاء نقطة اتصال Wi-Fi، يحتاج KLIQ إلى إذن للوصول إلى الأجهزة القريبة.</string>
+  <string name="permission_hotspot_nearby_wifi_denied_body">لقد رفضت الوصول إلى الأجهزة القريبة، لكن KLIQ يحتاج إلى هذا الإذن لإنشاء نقطة اتصال Wi-Fi.\n\nيُرجى التفكير في منح حق الوصول.</string>
   <string name="wifi_settings_title">إعداد Wi-Fi</string>
-  <string name="wifi_settings_request_enable_body">لإنشاء نقطة اتصال Wi-Fi، يحتاج براير إلى استخدام Wi-Fi. يُرجى تفعيله.</string>
+  <string name="wifi_settings_request_enable_body">لإنشاء نقطة اتصال Wi-Fi، يحتاج KLIQ إلى استخدام Wi-Fi. يُرجى تفعيله.</string>
   <string name="hotspot_tab_manual">يدويا</string>
   <!--The placeholder to be inserted into the string 'hotspot_manual_wifi': People can connect by %s-->
   <string name="hotspot_scanning_a_qr_code">مسح ضوئي رمز QR</string>
   <!--Wi-Fi setup-->
   <!--The %s placeholder will be replaced with the translation of 'hotspot_scanning_a_qr_code'-->
-  <string name="hotspot_manual_wifi">يوفر هاتفك نقطة اتصال Wi-Fi. يمكن للأشخاص الذين يرغبون في تنزيل براير الاتصال بنقطة الاتصال عن طريق إضافتها في إعدادات Wi-Fi على أجهزتهم باستخدام التفاصيل أدناه أو من خلال %s. عندما يتصلون بنقطة الاتصال، اضغط على \"التالي\".</string>
+  <string name="hotspot_manual_wifi">يوفر هاتفك نقطة اتصال Wi-Fi. يمكن للأشخاص الذين يرغبون في تنزيل KLIQ الاتصال بنقطة الاتصال عن طريق إضافتها في إعدادات Wi-Fi على أجهزتهم باستخدام التفاصيل أدناه أو من خلال %s. عندما يتصلون بنقطة الاتصال، اضغط على \"التالي\".</string>
   <string name="hotspot_manual_wifi_ssid">اسم الشبكة</string>
-  <string name="hotspot_qr_wifi">يوفر هاتفك نقطة اتصال Wi-Fi. يمكن للأشخاص الذين يرغبون في تنزيل براير الاتصال بنقطة الاتصال عن طريق مسح رمز QR هذا. عندما يتصلون بنقطة الاتصال، اضغط على \"التالي\".</string>
+  <string name="hotspot_qr_wifi">يوفر هاتفك نقطة اتصال Wi-Fi. يمكن للأشخاص الذين يرغبون في تنزيل KLIQ الاتصال بنقطة الاتصال عن طريق مسح رمز QR هذا. عندما يتصلون بنقطة الاتصال، اضغط على \"التالي\".</string>
   <string name="hotspot_no_peers_connected">لا توجد أجهزة متصلة</string>
   <plurals name="hotspot_peers_connected">
     <item quantity="zero">%s اجهزة متصلة</item>
@@ -857,13 +855,13 @@
   </plurals>
   <!--Download link-->
   <!--The %s placeholder will be replaced with the translation of 'hotspot_scanning_a_qr_code'-->
-  <string name="hotspot_manual_site">يوفر هاتفك نقطة اتصال Wi-Fi. يمكن للأشخاص المتصلين بنقطة الاتصال تنزيل براير عن طريق كتابة الرابط التالي في متصفح الويب أو%s.</string>
+  <string name="hotspot_manual_site">يوفر هاتفك نقطة اتصال Wi-Fi. يمكن للأشخاص المتصلين بنقطة الاتصال تنزيل KLIQ عن طريق كتابة الرابط التالي في متصفح الويب أو%s.</string>
   <string name="hotspot_manual_site_address">عنوان (URL)</string>
-  <string name="hotspot_qr_site">يوفر هاتفك نقطة اتصال Wi-Fi. يمكن للأشخاص المتصلين بنقطة الاتصال تنزيل براير عن طريق مسح رمز QR هذا.</string>
+  <string name="hotspot_qr_site">يوفر هاتفك نقطة اتصال Wi-Fi. يمكن للأشخاص المتصلين بنقطة الاتصال تنزيل KLIQ عن طريق مسح رمز QR هذا.</string>
   <!--e.g. Download Briar 1.2.20-->
-  <string name="website_download_title_1">نزّل براير %s</string>
-  <string name="website_download_intro_1">قام أحد الأشخاص القريبين بمشاركة براير معك.</string>
-  <string name="website_download_button">نزّل براير</string>
+  <string name="website_download_title_1">نزّل KLIQ %s</string>
+  <string name="website_download_intro_1">قام أحد الأشخاص القريبين بمشاركة KLIQ معك.</string>
+  <string name="website_download_button">نزّل KLIQ</string>
   <string name="website_download_outro">بعد اكتمال التنزيل، افتح الملف الذي نزلته و ثبته.</string>
   <string name="website_troubleshooting_title">تحرّي المشكلات</string>
   <string name="website_troubleshooting_1">إذا لم تتمكن من تنزيل التطبيق، فجربه باستخدام تطبيق متصفح ويب مختلف.</string>
@@ -872,14 +870,14 @@
   <string name="hotspot_help_wifi_title">مشاكل في الاتصال بشبكة Wi-Fi:</string>
   <string name="hotspot_help_wifi_1">حاول تعطيل شبكة Wi-Fi وإعادة تفعيلهل على كلا الهاتفين ثم حاول مرة أخرى.</string>
   <string name="hotspot_help_wifi_2">إذا اشتكى هاتفك من عدم اتصال شبكة Wi-Fi بالإنترنت، فأخبره أنك تريد البقاء على اتصال على أي حال.</string>
-  <string name="hotspot_help_wifi_3">أعِد تشغيل الهاتف الذي يقوم بتشغيل نقطة اتصال Wi-Fi، ثم شغيل براير وحاول المشاركة مرة أخرى.</string>
+  <string name="hotspot_help_wifi_3">أعِد تشغيل الهاتف الذي يقوم بتشغيل نقطة اتصال Wi-Fi، ثم شغيل KLIQ وحاول المشاركة مرة أخرى.</string>
   <string name="hotspot_help_site_title">مشاكل زيارة الموقع المحلي:</string>
   <string name="hotspot_help_site_1">تأكد من أنك أدخلت العنوان تمامًا كما هو موضح. خطأ صغير يمكن أن يؤدي إلى الفشل.</string>
   <string name="hotspot_help_site_2">تأكد من أن هاتفك لا يزال متصلاً بشبكة Wi-Fi الصحيحة (انظر أعلاه) عند محاولة الوصول إلى الموقع.</string>
   <string name="hotspot_help_site_3">إذا كان لديك تطبيق جدار حماية (firewall)، فتأكد من أنه لا يمنع الوصول.</string>
-  <string name="hotspot_help_site_4">إذا كان بإمكانك زيارة الموقع، ولكن لا يمكنك تنزيل تطبيق براير، فجرب ذلك باستخدام تطبيق متصفح ويب مختلف.</string>
+  <string name="hotspot_help_site_4">إذا كان بإمكانك زيارة الموقع، ولكن لا يمكنك تنزيل تطبيق KLIQ، فجرب ذلك باستخدام تطبيق متصفح ويب مختلف.</string>
   <string name="hotspot_help_fallback_title">لا شيء يعمل؟</string>
-  <string name="hotspot_help_fallback_intro">يمكنك محاولة حفظ التطبيق كملف apk. لمشاركته بطريقة أخرى. بمجرد نقل الملف إلى الجهاز الآخر، يمكن استخدامه لتثبيت براير.
+  <string name="hotspot_help_fallback_intro">يمكنك محاولة حفظ التطبيق كملف apk. لمشاركته بطريقة أخرى. بمجرد نقل الملف إلى الجهاز الآخر، يمكن استخدامه لتثبيت KLIQ.
 \n\nنصيحة: للمشاركة عبر البلوتوث، قد تحتاج إلى إعادة تسمية الملف لينتهي بـ .zip أولاً.</string>
   <string name="hotspot_help_fallback_button">حفظ التطبيق</string>
   <!--error handling-->
@@ -889,18 +887,18 @@
   <string name="hotspot_error_start_callback_failed_unknown">فشلت نقطة الاتصال في البدء بسبب خطأ غير معروف، السبب %d</string>
   <string name="hotspot_error_start_callback_no_group_info">فشل بدء تشغيل نقطة الاتصال: لا توجد معلومات المجموعة</string>
   <string name="hotspot_error_web_server_start">خطأ في بدء خادم الويب</string>
-  <string name="hotspot_error_web_server_serve">حدث خطأ أثناء عرض موقع الويب.\n\nيُرجى إرسال التعليقات (مع بيانات مجهولة المصدر) عبر تطبيق براير إذا استمرت المشكلة.</string>
+  <string name="hotspot_error_web_server_serve">حدث خطأ أثناء عرض موقع الويب.\n\nيُرجى إرسال التعليقات (مع بيانات مجهولة المصدر) عبر تطبيق KLIQ إذا استمرت المشكلة.</string>
   <string name="hotspot_flag_test">تحذير: ثُبّت هذا التطبيق مع Android Studio ولا يمكن تثبيته على جهاز آخر.</string>
   <string name="hotspot_error_framework_busy">غير قادر على بدء نقطة الاتصال.\n\nإذا كانت لديك نقطة اتصال أخرى قيد التشغيل أو كنت تشارك اتصال الإنترنت الخاص بك عبر Wi-Fi، فحاول إيقاف ذلك وحاول مرة أخرى بعد ذلك.</string>
   <!--Transfer Data via Removable Drives-->
   <string name="removable_drive_menu_title">قم بالتوصيل عبر محرك أقراص قابل للإزالة</string>
-  <string name="removable_drive_intro">إذا لم تتمكن من الاتصال بجهة اتصالك عبر الإنترنت أو Wi-Fi أو Bluetooth، فيمكن لـبراير أيضًا نقل الرسائل على محرك أقراص قابل للإزالة مثل محرك أقراص USB أو بطاقة SD.</string>
-  <string name="removable_drive_explanation">إذا لم تتمكن من الاتصال بجهة اتصالك عبر الإنترنت أو Wi-Fi أو البلوتوث، فيمكن لـبراير أيضًا نقل الرسائل على محرك أقراص قابل للإزالة مثل محرك أقراص USB أو بطاقة SD.\n\nعند استخدام الزر \"إرسال البيانات\" ، سيتم كتابة أي بيانات تنتظر إرسالها إلى جهة الاتصال على محرك الأقراص القابل للإزالة. يتضمن ذلك الرسائل الخاصة والمرفقات والمدونات والمنتديات والمجموعات الخاصة.\n\nسيتم تعمية كل شيء قبل كتابته على محرك الأقراص القابل للإزالة.\n\nعندما تتلقى جهة اتصالك محرك الأقراص القابل للإزالة، يمكنهم استخدام الزر \"استلام البيانات\" لاستيراد الرسائل إلى براير.</string>
+  <string name="removable_drive_intro">إذا لم تتمكن من الاتصال بجهة اتصالك عبر الإنترنت أو Wi-Fi أو Bluetooth، فيمكن لـKLIQ أيضًا نقل الرسائل على محرك أقراص قابل للإزالة مثل محرك أقراص USB أو بطاقة SD.</string>
+  <string name="removable_drive_explanation">إذا لم تتمكن من الاتصال بجهة اتصالك عبر الإنترنت أو Wi-Fi أو البلوتوث، فيمكن لـKLIQ أيضًا نقل الرسائل على محرك أقراص قابل للإزالة مثل محرك أقراص USB أو بطاقة SD.\n\nعند استخدام الزر \"إرسال البيانات\" ، سيتم كتابة أي بيانات تنتظر إرسالها إلى جهة الاتصال على محرك الأقراص القابل للإزالة. يتضمن ذلك الرسائل الخاصة والمرفقات والمدونات والمنتديات والمجموعات الخاصة.\n\nسيتم تعمية كل شيء قبل كتابته على محرك الأقراص القابل للإزالة.\n\nعندما تتلقى جهة اتصالك محرك الأقراص القابل للإزالة، يمكنهم استخدام الزر \"استلام البيانات\" لاستيراد الرسائل إلى KLIQ.</string>
   <string name="removable_drive_title_send">إرسال البيانات</string>
   <string name="removable_drive_title_receive">استلام البيانات</string>
   <string name="removable_drive_send_intro">انقر على الزر أدناه لإنشاء ملف جديد يحتوي على الرسائل مُعمَّى. يمكنك اختيار المكان الذي سيُحفظ الملف فيه.\n\nإذا كنت تريد حفظ الملف على محرك أقراص قابل للإزالة، فأدخل محرك الأقراص الآن</string>
   <string name="removable_drive_send_no_data">لا توجد حاليًا أية رسائل في انتظار إرسالها إلى جهة الاتصال هذه.</string>
-  <string name="removable_drive_send_not_supported">تستخدم جهة الاتصال هذه إصدارًا قديمًا من براير أو جهازًا قديمًا لا يدعم هذه الميزة.</string>
+  <string name="removable_drive_send_not_supported">تستخدم جهة الاتصال هذه إصدارًا قديمًا من KLIQ أو جهازًا قديمًا لا يدعم هذه الميزة.</string>
   <string name="removable_drive_send_button">اختر ملفًا للتصدير</string>
   <string name="removable_drive_ongoing">يُرجى الانتظار حتى تكتمل المهمة الجارية</string>
   <string name="removable_drive_receive_intro">انقر فوق الزر أدناه لاختيار الملف الذي أرسلته جهة الاتصال إليك.\n\nإذا كان الملف موجودًا على محرك أقراص قابل للإزالة، فأدخل محرك الأقراص الآن.</string>
@@ -910,9 +908,9 @@
   <string name="removable_drive_success_receive_title">نجح الاستيراد</string>
   <string name="removable_drive_success_receive_text">اُستلمت كافة الرسائل مُعمَّى الموجودة في هذا الملف.</string>
   <string name="removable_drive_error_send_title">حدث خطأ أثناء تصدير البيانات</string>
-  <string name="removable_drive_error_send_text">حدث خطأ أثناء كتابة البيانات إلى الملف.\n\nإذا كنت تستخدم محرك أقراص قابل للإزالة، فتأكد من إدخاله بشكل صحيح وحاول مرة أخرى.\n\nإذا استمر الخطأ، فيُرجى إرسال ملاحظات لإعلام فريق براير بشأن المشكلة.</string>
+  <string name="removable_drive_error_send_text">حدث خطأ أثناء كتابة البيانات إلى الملف.\n\nإذا كنت تستخدم محرك أقراص قابل للإزالة، فتأكد من إدخاله بشكل صحيح وحاول مرة أخرى.\n\nإذا استمر الخطأ، فيُرجى إرسال ملاحظات لإعلام فريق KLIQ بشأن المشكلة.</string>
   <string name="removable_drive_error_receive_title">حدث خطأ أثناء استيراد البيانات</string>
-  <string name="removable_drive_error_receive_text">الملف المحدد لا يحتوي على أي شيء يمكن أن يتعرف عليه براير.\n\nيُرجى التحقق من أنك اخترت الملف الصحيح.\n\nإذا قامت جهة اتصالك بإنشاء الملف منذ أكثر من 28 يومًا، فلن يتمكن براير من التعرف عليه.</string>
+  <string name="removable_drive_error_receive_text">الملف المحدد لا يحتوي على أي شيء يمكن أن يتعرف عليه KLIQ.\n\nيُرجى التحقق من أنك اخترت الملف الصحيح.\n\nإذا قامت جهة اتصالك بإنشاء الملف منذ أكثر من 28 يومًا، فلن يتمكن KLIQ من التعرف عليه.</string>
   <!--Screenshots-->
   <!--This is a name to be used in screenshots. Feel free to change it to a local name.-->
   <string name="screenshot_alice">آليس</string>
@@ -923,7 +921,8 @@
   <!--This is a message to be used in screenshots. Please use the same translation for Bob!-->
   <string name="screenshot_message_1">مرحبا بوب! </string>
   <!--This is a message to be used in screenshots. Please use the same translation for Alice!-->
-  <string name="screenshot_message_2">مرحبا أليس! شكراً لأنّك أخبرتني عن Briar (براير) !</string>
+  <string name="screenshot_message_2">مرحبا أليس! شكراً لأنّك أخبرتني عن KLIQ !</string>
   <!--This is a message to be used in screenshots.-->
   <string name="screenshot_message_3">أهلاً وسهلاً، أتمنى أن يعجبك 😀</string>
+    <string name="kliq_mailbox_unavailable">ربط صندوق بريد جديد غير متاح في هذا الإصدار. لا يزال بإمكانك تبادل الرسائل عند اتصال الجهازين ببعضهما.</string>
 </resources>
