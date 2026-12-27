@@ -29,10 +29,10 @@ jobs:
           cache: gradle
 
       - name: Build KLIQ debug APK and release AAB
-        run: ./gradlew --no-daemon :briar-android:assembleOfficialDebug :briar-android:bundleOfficialRelease
+        run: ./gradlew --no-daemon --warning-mode all :briar-android:assembleOfficialDebug :briar-android:bundleOfficialRelease
 
       - name: Run API/core tests
-        run: ./gradlew --no-daemon :bramble-api:test :bramble-core:test
+        run: ./gradlew --no-daemon --warning-mode all :bramble-api:test :bramble-core:test
 
       - name: Package KLIQ outputs and source
         run: |
