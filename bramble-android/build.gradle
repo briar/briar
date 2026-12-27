@@ -1,16 +1,15 @@
 apply plugin: 'com.android.library'
 
 android {
-	compileSdkVersion 37
-	buildToolsVersion '37.0.0'
-	packagingOptions {
+	compileSdk 37
+	packaging {
 		jniLibs {
 			keepDebugSymbols += ['**/*.so']
 		}
 	}
 
 	defaultConfig {
-		minSdkVersion 21
+		minSdk 21
 		consumerProguardFiles 'proguard-rules.txt'
 
 		testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -21,7 +20,7 @@ android {
 		sourceCompatibility JavaVersion.VERSION_1_8
 		targetCompatibility JavaVersion.VERSION_1_8
 	}
-	namespace 'org.briarproject.bramble'
+	namespace = 'org.briarproject.bramble'
 	lint {
 		warning 'LintError', 'InvalidPackage', 'MissingPermission', 'InlinedApi', 'ObsoleteSdkInt', 'Override', 'NewApi', 'UnusedAttribute'
 		targetSdk 37
@@ -32,7 +31,10 @@ android {
 }
 
 configurations {
-	tor
+	 tor {
+		canBeConsumed = false
+		canBeResolved = true
+	}
 }
 
 dependencies {
@@ -47,19 +49,19 @@ dependencies {
 	implementation project(':bramble-core')
 
 	implementation 'androidx.annotation:annotation:1.11.0'
-	implementation "org.briarproject:onionwrapper-android:$onionwrapper_version"
+	implementation "org.briarproject:onionwrapper-android:${rootProject.ext.onionwrapper_version}"
 
-	tor "org.briarproject:tor-android:$tor_version"
-	tor "org.briarproject:lyrebird-android:$lyrebird_version"
+	tor "org.briarproject:tor-android:${rootProject.ext.tor_version}"
+	tor "org.briarproject:lyrebird-android:${rootProject.ext.lyrebird_version}"
 
-	annotationProcessor "com.google.dagger:dagger-compiler:$dagger_version"
+	annotationProcessor "com.google.dagger:dagger-compiler:${rootProject.ext.dagger_version}"
 
 	compileOnly 'javax.annotation:jsr250-api:1.0'
 
 	testImplementation project(path: ':bramble-api', configuration: 'testOutput')
 
-	testImplementation "junit:junit:$junit_version"
-	testImplementation "org.jmock:jmock:$jmock_version"
+	testImplementation "junit:junit:${rootProject.ext.junit_version}"
+	testImplementation "org.jmock:jmock:${rootProject.ext.jmock_version}"
 	testImplementation "org.jmock:jmock-junit4:$jmock_version"
 	testImplementation "org.jmock:jmock-imposters:$jmock_version"
 }
