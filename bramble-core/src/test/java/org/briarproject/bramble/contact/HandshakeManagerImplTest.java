@@ -161,6 +161,8 @@ public class HandshakeManagerImplTest extends BrambleMockTestCase {
 	private void testHandshakeWithPeerVersion_0_0(boolean alice)
 			throws Exception {
 		expectPrepareForHandshake(alice);
+		expectSendNetworkId();
+		expectReceiveNetworkId();
 		expectSendMinorVersion();
 		expectSendKey();
 		// Remote peer does not send minor version, so use old key derivation
@@ -194,6 +196,8 @@ public class HandshakeManagerImplTest extends BrambleMockTestCase {
 	private void testProofOfOwnershipNotVerified(boolean alice)
 			throws Exception {
 		expectPrepareForHandshake(alice);
+		expectSendNetworkId();
+		expectReceiveNetworkId();
 		expectSendMinorVersion();
 		expectSendKey();
 		expectReceiveMinorVersion();
