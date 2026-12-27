@@ -102,3 +102,11 @@ This document records the selected direction. It does not claim that the indepen
 - The Android manifest now points to the KLIQ-specific `app.kliq.lite.KliqApplicationImpl` entry point, which currently subclasses the upstream application implementation to preserve the existing lifecycle while separation proceeds.
 - The CI packaging step is being corrected to include the source archive and to give output files KLIQ-specific names.
 - The KLIQ identity derivation, peer discovery, handshake, message framing, and authenticated network boundary are not yet implemented. A successful build is not evidence of independent network interoperability or security.
+
+
+## Progress log — KLIQ network boundary
+
+- Added a KLIQ-only network discriminator record (`app.kliq.protocol/v1`) as the first record exchanged by the contact handshake. A stock Briar handshake begins with a different record type and is rejected by the KLIQ handshake reader.
+- Added unit-test cases for rejecting the legacy Briar handshake sequence and a mismatched network identifier; the updated handshake test suite must pass in CI before this change is treated as verified.
+- This is an initial compatibility barrier, **not yet a complete security boundary**: the network identifier is not yet cryptographically bound into the handshake key derivation, and a deliberately modified peer could imitate the marker. Domain-separated KLIQ identity and handshake derivation, plus independent security review, remain required.
+- Contact exchange, transport framing, synchronization, message formats, and peer discovery are still derived from Briar. KLIQ is therefore not yet a fully independent protocol implementation.
