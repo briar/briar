@@ -108,5 +108,13 @@ This document records the selected direction. It does not claim that the indepen
 
 - Added a KLIQ-only network discriminator record (`app.kliq.protocol/v1`) as the first record exchanged by the contact handshake. A stock Briar handshake begins with a different record type and is rejected by the KLIQ handshake reader.
 - Added unit-test cases for rejecting the legacy Briar handshake sequence and a mismatched network identifier; the updated handshake test suite must pass in CI before this change is treated as verified.
-- This is an initial compatibility barrier, **not yet a complete security boundary**: the network identifier is not yet cryptographically bound into the handshake key derivation, and a deliberately modified peer could imitate the marker. Domain-separated KLIQ identity and handshake derivation, plus independent security review, remain required.
+- Added KLIQ-specific domain-separation labels for author-ID derivation, handshake master-key derivation, and Alice/Bob ownership proofs. A stock Briar client that bypassed the visible marker would still derive different proof keys and fail authentication.
+- This is a meaningful network-isolation foundation, **not a completed security audit**. The handshake construction and all cryptographic composition still require independent review before production use.
 - Contact exchange, transport framing, synchronization, message formats, and peer discovery are still derived from Briar. KLIQ is therefore not yet a fully independent protocol implementation.
+
+
+## Progress log — identity domain separation
+
+- Changed the author-ID hash label to `app.kliq.protocol/identity/AUTHOR_ID/v1`.
+- Changed both handshake master-key derivation labels and both ownership-proof MAC labels to the KLIQ protocol namespace.
+- Added focused unit tests that assert identity and handshake labels remain inside the KLIQ domain. These tests are included in the API/core CI test tasks.
