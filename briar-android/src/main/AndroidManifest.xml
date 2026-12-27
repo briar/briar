@@ -12,6 +12,9 @@
 		android:name="android.hardware.touchscreen"
 		android:required="false" />
 
+	<!-- Cellular classification can use the active network subtype. -->
+	<uses-permission android:name="android.permission.READ_PHONE_STATE" tools:node="remove" />
+	<uses-feature android:name="android.hardware.microphone" android:required="false" />
 	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 	<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 	<uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
@@ -79,27 +82,6 @@
 		<service
 			android:name="app.kliq.lite.android.NotificationCleanupService"
 			android:exported="false" />
-
-		<activity
-			android:name="app.kliq.lite.android.reporting.CrashReportActivity"
-			android:excludeFromRecents="true"
-			android:exported="false"
-			android:finishOnTaskLaunch="true"
-			android:label="@string/crash_report_title"
-			android:launchMode="singleInstance"
-			android:process=":kliq_error_handler"
-			android:windowSoftInputMode="adjustResize|stateHidden" />
-
-		<activity
-			android:name="app.kliq.lite.android.reporting.FeedbackActivity"
-			android:exported="false"
-			android:label="@string/feedback_title"
-			android:parentActivityName="app.kliq.lite.android.settings.SettingsActivity"
-			android:windowSoftInputMode="adjustResize|stateHidden">
-			<meta-data
-				android:name="android.support.PARENT_ACTIVITY"
-				android:value="app.kliq.lite.android.settings.SettingsActivity" />
-		</activity>
 
 		<activity
 			android:name="app.kliq.lite.android.splash.ExpiredActivity"

@@ -2,7 +2,16 @@
 	<string name="kliq_credits">Credits and notices</string>
 	<string name="kliq_notice">Independent modification of Briar and Bramble. Copyright © 2011–2014 Sublime Software Ltd and respective contributors. GPL v3 or later, without warranty. Includes Guardian Project trusted intents (LGPL 2.1). Design: KLIO. Not an official Briar release.</string>
 	<string name="kliq_privacy">Privacy notes (development build)</string>
-	<string name="kliq_privacy_body">Your account and history use private app storage. Sharing messages transfers data to peers. Network transports may expose connection metadata. Report uploads are disabled. This is not a production privacy policy.</string>
+	<string name="kliq_privacy_body">On this device\nYour account, keys and message history use private app storage. Android app backup is disabled. Clearing app storage or uninstalling can permanently remove your account and history.\n\nSharing and connections\nRecipients may keep copies. Removing local data does not erase their copies or files you saved elsewhere. Nearby connections can reveal a device or network address. Tor does not cover Bluetooth, local Wi-Fi or external browser links.\n\nPermissions\nThe microphone records voice messages when you tap it. Temporary audio files use the app cache. The camera scans QR codes. Nearby device and, on older Android versions, location permissions support discovery. Notifications can appear on the lock screen. Review permissions and notification previews in Android settings.\n\nDiagnostics\nKLIQ crash report uploads are disabled. Android may handle crashes according to your system settings. This development notice is not a published privacy policy.</string>
 	<string name="kliq_no_reports">Report upload is disabled in KLIQ.</string>
-	<string name="kliq_version">KLIQ version: %s</string>
+	<string name="kliq_version">KLIQ %1$s · %2$s</string>
+	<string name="kliq_voice_record">Record a voice message</string>
+	<string name="kliq_voice_send">Stop and send recording</string>
+	<string name="kliq_voice_unavailable">Voice recording is unavailable</string>
+	<string name="kliq_voice_permission">Allow microphone access, then tap the microphone again</string>
+	<string name="kliq_voice_start_error">Unable to start voice recording</string>
+	<string name="kliq_voice_attach_error">Voice attachment failed</string>
+	<string name="kliq_voice_stop_error">Unable to finish voice recording</string>
+	<string name="kliq_voice_active">Recording… Tap again to send</string>
+	<string name="kliq_voice_changed">The deletion timer changed. Recording discarded. Record again to send.</string>
 </resources>

@@ -19,10 +19,8 @@ import org.briarproject.bramble.BrambleAppComponent;
 import org.briarproject.bramble.BrambleCoreEagerSingletons;
 import org.briarproject.briar.BriarCoreEagerSingletons;
 import app.kliq.lite.R;
-import app.kliq.lite.android.logging.CachingLogHandler;
 import app.kliq.lite.android.util.UiUtils;
 
-import java.lang.Thread.UncaughtExceptionHandler;
 import java.util.logging.Handler;
 import java.util.logging.Logger;
 
@@ -63,9 +61,7 @@ public class BriarApplicationImpl extends Application
 		if (IS_DEBUG_BUILD) enableStrictMode();
 
 		applicationComponent = createApplicationComponent();
-		UncaughtExceptionHandler exceptionHandler =
-				applicationComponent.exceptionHandler();
-		Thread.setDefaultUncaughtExceptionHandler(exceptionHandler);
+		// Leave Android's crash handler in place. KLIQ has no report service.
 
 		Logger rootLogger = getLogger("");
 		Handler[] handlers = rootLogger.getHandlers();
@@ -78,8 +74,6 @@ public class BriarApplicationImpl extends Application
 			// Restore the default handlers after the level raising handler
 			for (Handler handler : handlers) rootLogger.addHandler(handler);
 		}
-		CachingLogHandler logHandler = applicationComponent.logHandler();
-		rootLogger.addHandler(logHandler);
 		rootLogger.setLevel(IS_DEBUG_BUILD ? FINE : INFO);
 
 		LOG.info("Created");

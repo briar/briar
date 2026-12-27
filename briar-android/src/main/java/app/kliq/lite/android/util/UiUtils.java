@@ -36,7 +36,6 @@ import org.briarproject.bramble.api.identity.Author;
 import org.briarproject.bramble.api.system.AndroidExecutor;
 import org.briarproject.bramble.util.StringUtils;
 import app.kliq.lite.R;
-import app.kliq.lite.android.reporting.FeedbackActivity;
 import app.kliq.lite.android.view.ArticleMovementMethod;
 import app.kliq.lite.api.android.MemoryStats;
 import org.briarproject.nullsafety.MethodsNotNullByDefault;
@@ -384,16 +383,6 @@ public class UiUtils {
 		if (SDK_INT < 28) return false;
 		FingerprintManagerCompat fm = FingerprintManagerCompat.from(ctx);
 		return fm.hasEnrolledFingerprints() && fm.isHardwareDetected();
-	}
-
-	public static void triggerFeedback(Context ctx) {
-		triggerFeedback(ctx, null);
-	}
-
-	public static void triggerFeedback(Context ctx,
-			@Nullable String initialComment) {
-		startDevReportActivity(ctx, FeedbackActivity.class, null, null, null,
-				initialComment);
 	}
 
 	public static void startDevReportActivity(Context ctx,

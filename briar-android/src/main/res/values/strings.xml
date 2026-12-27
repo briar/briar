@@ -553,7 +553,7 @@
 	<string name="bluetooth_setting">Connect to contacts via Bluetooth</string>
 	<string name="wifi_setting">Connect to contacts on the same Wi-Fi network</string>
 	<string name="tor_enable_title">Connect to contacts via the Internet</string>
-	<string name="tor_enable_summary">All connections go through the Tor network for privacy</string>
+	<string name="tor_enable_summary">Use Tor for Internet messaging, not local connections</string>
 	<string name="tor_network_setting">Connection method for Tor network</string>
 	<string name="tor_network_setting_automatic">Automatic based on location</string>
 	<string name="tor_network_setting_without_bridges">Use Tor network without bridges</string>
@@ -820,7 +820,7 @@
 	<string name="lock_tap_to_unlock">Tap to unlock</string>
 
 	<!-- Connections Screen -->
-	<string name="transports_help_text">KLIQ can connect to your contacts via the Internet, Wi-Fi or Bluetooth.\n\nAll Internet connections go through the Tor network for privacy.\n\nIf a contact can be reached by multiple methods, KLIQ uses them in parallel.</string>
+	<string name="transports_help_text">KLIQ can use Tor, local Wi-Fi and Bluetooth. More than one connection can be active at a time. Local connections do not pass through Tor.</string>
 
 	<!-- Share app offline -->
 	<string name="hotspot_title">Share this app offline</string>

@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.TextView;
 
 import app.kliq.lite.R;
@@ -16,9 +15,6 @@ import javax.inject.Inject;
 
 import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
-
-import static app.kliq.lite.android.util.UiUtils.triggerFeedback;
-
 
 @MethodsNotNullByDefault
 @ParametersNotNullByDefault
@@ -70,9 +66,6 @@ public class HotspotErrorFragment extends BaseFragment {
 		TextView msg = v.findViewById(R.id.errorMessageDetail);
 		msg.setText(errorMessage);
 
-		Button feedbackButton = v.findViewById(R.id.feedbackButton);
-		feedbackButton.setOnClickListener(
-				button -> triggerFeedback(requireContext(), errorMessage));
+		v.findViewById(R.id.feedbackButton).setVisibility(View.GONE);
 	}
-
 }

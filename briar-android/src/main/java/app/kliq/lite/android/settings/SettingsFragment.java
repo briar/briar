@@ -30,7 +30,6 @@ import static java.util.Objects.requireNonNull;
 import static app.kliq.lite.android.AppModule.getAndroidComponent;
 import static app.kliq.lite.android.TestingConstants.IS_DEBUG_BUILD;
 import static app.kliq.lite.android.util.UiUtils.launchActivityToOpenFile;
-import static app.kliq.lite.android.util.UiUtils.triggerFeedback;
 import static app.kliq.lite.android.util.UiUtils.tryToStartActivity;
 
 @MethodsNotNullByDefault
@@ -105,10 +104,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
 		});
 		Preference prefFeedback =
 				requireNonNull(findPreference(PREF_KEY_FEEDBACK));
-		prefFeedback.setOnPreferenceClickListener(preference -> {
-			triggerFeedback(requireContext());
-			return true;
-		});
+		prefFeedback.setVisible(false);
 
 		Preference explode = requireNonNull(findPreference(PREF_KEY_EXPLODE));
 		if (IS_DEBUG_BUILD) {

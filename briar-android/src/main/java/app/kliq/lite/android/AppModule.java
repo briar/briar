@@ -8,8 +8,6 @@ import android.os.StrictMode;
 import com.vanniktech.emoji.RecentEmoji;
 
 import org.briarproject.bramble.api.FeatureFlags;
-import org.briarproject.bramble.api.FormatException;
-import org.briarproject.bramble.api.crypto.CryptoComponent;
 import org.briarproject.bramble.api.crypto.KeyStrengthener;
 import org.briarproject.bramble.api.crypto.PublicKey;
 import org.briarproject.bramble.api.db.DatabaseConfig;
@@ -32,7 +30,6 @@ import org.briarproject.bramble.plugin.file.MailboxPluginFactory;
 import org.briarproject.bramble.plugin.tcp.AndroidLanTcpPluginFactory;
 import org.briarproject.bramble.plugin.tor.AndroidTorPluginFactory;
 import org.briarproject.bramble.util.AndroidUtils;
-import org.briarproject.bramble.util.StringUtils;
 import app.kliq.lite.android.account.DozeHelperModule;
 import app.kliq.lite.android.account.LockManagerImpl;
 import app.kliq.lite.android.account.SetupModule;
@@ -64,7 +61,6 @@ import org.briarproject.briar.api.test.TestAvatarCreator;
 import org.briarproject.nullsafety.NotNullByDefault;
 
 import java.io.File;
-import java.security.GeneralSecurityException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -83,7 +79,6 @@ import static java.util.Collections.singletonList;
 import static java.util.Collections.singletonMap;
 import static org.briarproject.bramble.api.plugin.TorConstants.DEFAULT_CONTROL_PORT;
 import static org.briarproject.bramble.api.plugin.TorConstants.DEFAULT_SOCKS_PORT;
-import static org.briarproject.bramble.api.reporting.ReportingConstants.DEV_PUBLIC_KEY_HEX;
 import static app.kliq.lite.android.TestingConstants.IS_DEBUG_BUILD;
 
 @Module(includes = {
@@ -240,18 +235,13 @@ public class AppModule {
 
 	@Provides
 	@Singleton
-	DevConfig provideDevConfig(Application app, CryptoComponent crypto) {
+	DevConfig provideDevConfig(Application app) {
 		@NotNullByDefault
 		DevConfig devConfig = new DevConfig() {
 
 			@Override
 			public PublicKey getDevPublicKey() {
-				try {
-					return crypto.getMessageKeyParser().parsePublicKey(
-							StringUtils.fromHexString(DEV_PUBLIC_KEY_HEX));
-				} catch (GeneralSecurityException | FormatException e) {
-					throw new RuntimeException(e);
-				}
+				throw new IllegalStateException("Reporting disabled");
 			}
 
 			@Override

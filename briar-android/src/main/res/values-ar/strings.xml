@@ -571,7 +571,7 @@
   <string name="bluetooth_setting">ربط جهات الاتصال عن طريق بلوتوث</string>
   <string name="wifi_setting">ربط جهات الاتصال عن طريق نفس شبكة الواي فاي</string>
   <string name="tor_enable_title">ربط شبكات الاتصال عن طريق الانترنت</string>
-  <string name="tor_enable_summary">كل جهات الاتصال تمر عبر شبكة تور من أجل الخصوصية</string>
+  <string name="tor_enable_summary">استخدام تور للمراسلة عبر الإنترنت دون الاتصالات المحلية</string>
   <string name="tor_network_setting">وسيلة الاتصال لشبكة تور</string>
   <string name="tor_network_setting_automatic">تلقائيًا حسب الموقع</string>
   <string name="tor_network_setting_without_bridges">استخدام شبكة تور بدون جسور</string>
@@ -817,7 +817,7 @@
   <string name="lock_is_locked">KLIQ مقفل</string>
   <string name="lock_tap_to_unlock">الرجاء اللمس لفك القفل</string>
   <!--Connections Screen-->
-  <string name="transports_help_text">يستطيع KLIQ الاتصال بجهات اتصالك عبر الإنترنت أو شبكة Wi-Fi المحلية أو البلوتوث.\n\nيمكن استخدام أكثر من وسيلة في الوقت نفسه عند توفرها.</string>
+  <string name="transports_help_text">يمكن استخدام تور وواي فاي المحلية والبلوتوث بالتوازي. لا تمر الاتصالات المحلية عبر تور.</string>
   <!--Share app offline-->
   <string name="hotspot_title">مشاركة هذا التطبيق بدون اتصال</string>
   <string name="hotspot_intro">شارك هذا التطبيق مع شخص قريب منك دون اتصال بالإنترنت باستخدام شبكة Wi-Fi بهاتفك.

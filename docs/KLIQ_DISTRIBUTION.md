@@ -47,3 +47,17 @@ loopback TCP sockets on both running and synchronized fixed clocks, including
 an attachment event, disconnect, queued Arabic reply and reconnect. Contacts
 are preconfigured with a test secret. This is not pairing, radio, LAN, Tor,
 Mailbox, Android device or upgrade coverage.
+
+## 0.1.3 (4) — local test candidate
+
+Crash and feedback activities are removed from the manifest and the report
+service is disabled. Phone-state permission is removed. Microphone access is
+optional and requested for recording. A second tap stops and submits the voice
+message. Leaving the conversation while recording cancels capture. Temporary
+recordings use private cache; verify interruption, rotation, permission denial
+and playback on Android before release. Do not promise secure erasure.
+
+Compare `:briar-android:kliqRuntimeInventory` output against
+`KLIQ_RUNTIME_0.1.3.txt`; see `KLIQ_DEPENDENCY_LICENSES.md` for review items.
+An unsigned bundle is not a Play upload. Verify the merged release manifest
+with `python3 docs/check_kliq_manifest.py path/to/AndroidManifest.xml`.

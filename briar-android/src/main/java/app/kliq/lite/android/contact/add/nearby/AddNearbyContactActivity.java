@@ -192,14 +192,14 @@ public class AddNearbyContactActivity extends BriarActivity
 		String title = getString(R.string.qr_code_invalid);
 		String msg = getString(R.string.mailbox_qr_code_for_contact);
 		showNextFragment(
-				AddNearbyContactErrorFragment.newInstance(title, msg, false));
+				AddNearbyContactErrorFragment.newInstance(title, msg));
 	}
 
 	private void onWrongQrCodeType() {
 		String title = getString(R.string.qr_code_invalid);
 		String msg = getString(R.string.qr_code_format_unknown);
 		showNextFragment(
-				AddNearbyContactErrorFragment.newInstance(title, msg, false));
+				AddNearbyContactErrorFragment.newInstance(title, msg));
 	}
 
 	private void onWrongQrCodeVersion(boolean qrCodeTooOld) {
@@ -208,7 +208,7 @@ public class AddNearbyContactActivity extends BriarActivity
 		if (qrCodeTooOld) msg = getString(R.string.qr_code_too_old_1);
 		else msg = getString(R.string.qr_code_too_new_1);
 		showNextFragment(
-				AddNearbyContactErrorFragment.newInstance(title, msg, false));
+				AddNearbyContactErrorFragment.newInstance(title, msg));
 	}
 
 	private void showErrorFragment() {

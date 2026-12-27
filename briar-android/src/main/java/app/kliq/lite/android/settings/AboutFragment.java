@@ -55,7 +55,8 @@ public class AboutFragment extends Fragment {
 		requireActivity().setTitle(R.string.about_title);
 		briarVersion = requireActivity().findViewById(R.id.BriarVersion);
 		briarVersion.setText(
-				getString(R.string.kliq_version, BuildConfig.VERSION_NAME));
+				getString(R.string.kliq_version, BuildConfig.VERSION_NAME,
+						BuildConfig.GitHash));
 		torVersion = requireActivity().findViewById(R.id.TorVersion);
 		torVersion.setText(
 				getString(R.string.tor_version, BuildConfig.TorVersion));

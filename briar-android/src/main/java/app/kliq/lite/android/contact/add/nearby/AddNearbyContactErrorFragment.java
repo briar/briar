@@ -11,7 +11,6 @@ import android.widget.TextView;
 import app.kliq.lite.R;
 import app.kliq.lite.android.activity.ActivityComponent;
 import app.kliq.lite.android.fragment.BaseFragment;
-import app.kliq.lite.android.util.UiUtils;
 import org.briarproject.nullsafety.MethodsNotNullByDefault;
 import org.briarproject.nullsafety.ParametersNotNullByDefault;
 
@@ -24,7 +23,6 @@ import androidx.lifecycle.ViewModelProvider;
 import static android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP;
 import static android.view.View.GONE;
 import static app.kliq.lite.android.util.UiUtils.hideViewOnSmallScreen;
-import static app.kliq.lite.android.util.UiUtils.onSingleLinkClick;
 
 @MethodsNotNullByDefault
 @ParametersNotNullByDefault
@@ -34,7 +32,6 @@ public class AddNearbyContactErrorFragment extends BaseFragment {
 			AddNearbyContactErrorFragment.class.getName();
 	private static final String ARG_TITLE = "title";
 	private static final String ARG_ERROR_MSG = "message";
-	private static final String ARG_FEEDBACK = "feedback";
 
 	@Inject
 	ViewModelProvider.Factory viewModelFactory;
@@ -42,12 +39,11 @@ public class AddNearbyContactErrorFragment extends BaseFragment {
 	private AddNearbyContactViewModel viewModel;
 
 	public static AddNearbyContactErrorFragment newInstance(String title,
-			String errorMessage, boolean feedback) {
+			String errorMessage) {
 		AddNearbyContactErrorFragment f = new AddNearbyContactErrorFragment();
 		Bundle args = new Bundle();
 		args.putString(ARG_TITLE, title);
 		args.putString(ARG_ERROR_MSG, errorMessage);
-		args.putBoolean(ARG_FEEDBACK, feedback);
 		f.setArguments(args);
 		return f;
 	}
@@ -73,12 +69,10 @@ public class AddNearbyContactErrorFragment extends BaseFragment {
 				container, false);
 
 		String title = null, errorMessage = null;
-		boolean feedback = true;
 		Bundle args = getArguments();
 		if (args != null) {
 			title = args.getString(ARG_TITLE);
 			errorMessage = args.getString(ARG_ERROR_MSG);
-			feedback = args.getBoolean(ARG_FEEDBACK, true);
 		}
 
 		if (title != null) {
@@ -91,13 +85,7 @@ public class AddNearbyContactErrorFragment extends BaseFragment {
 			messageView.setText(errorMessage);
 		}
 
-		TextView sendFeedback = v.findViewById(R.id.sendFeedback);
-		if (feedback) {
-			// make feedback link clickable
-			onSingleLinkClick(sendFeedback, this::triggerFeedback);
-		} else {
-			sendFeedback.setVisibility(GONE);
-		}
+		v.findViewById(R.id.sendFeedback).setVisibility(GONE);
 
 		// buttons
 		Button tryAgain = v.findViewById(R.id.tryAgainButton);
@@ -128,9 +116,5 @@ public class AddNearbyContactErrorFragment extends BaseFragment {
 		hideViewOnSmallScreen(requireView().findViewById(R.id.errorIcon));
 	}
 
-	private void triggerFeedback() {
-		UiUtils.triggerFeedback(requireContext());
-		finish();
-	}
 
 }

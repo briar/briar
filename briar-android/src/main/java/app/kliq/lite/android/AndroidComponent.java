@@ -41,7 +41,6 @@ import app.kliq.lite.android.hotspot.FallbackFragment;
 import app.kliq.lite.android.hotspot.HotspotIntroFragment;
 import app.kliq.lite.android.hotspot.ManualHotspotFragment;
 import app.kliq.lite.android.hotspot.QrHotspotFragment;
-import app.kliq.lite.android.logging.CachingLogHandler;
 import app.kliq.lite.android.login.SignInReminderReceiver;
 import app.kliq.lite.android.mailbox.ErrorFragment;
 import app.kliq.lite.android.mailbox.ErrorWizardFragment;
@@ -206,10 +205,6 @@ public interface AndroidComponent
 	FeatureFlags featureFlags();
 
 	AndroidWakeLockManager wakeLockManager();
-
-	CachingLogHandler logHandler();
-
-	Thread.UncaughtExceptionHandler exceptionHandler();
 
 	AutoDeleteManager autoDeleteManager();
 

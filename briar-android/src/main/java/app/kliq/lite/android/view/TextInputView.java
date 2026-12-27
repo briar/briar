@@ -72,8 +72,10 @@ public class TextInputView extends LinearLayout {
 	public void setOnVoiceClickListener(@Nullable OnClickListener listener) { voiceButton.setOnClickListener(listener); }
 	public void setVoiceRecording(boolean recording) {
 		voiceButton.setImageResource(recording ? android.R.drawable.ic_media_pause : android.R.drawable.ic_btn_speak_now);
-		voiceButton.setContentDescription(recording ? "Stop voice recording" : "Record voice message");
+		voiceButton.setContentDescription(getContext().getString(recording ?
+				R.string.kliq_voice_send : R.string.kliq_voice_record));
 	}
+	public void showVoiceButton() { voiceButton.setVisibility(VISIBLE); }
 	public void setVoiceEnabled(boolean enabled) { voiceButton.setEnabled(enabled); }
 	@Override public void setEnabled(boolean enabled) { throw new RuntimeException("Use controllers to enable/disable"); }
 	public void setReady(boolean ready) { requireNonNull(textSendController).setReady(ready); }

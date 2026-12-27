@@ -30,8 +30,8 @@ android {
 	defaultConfig {
 		minSdk 21
 		targetSdk 37
-		versionCode 3
-		versionName "0.1.2"
+		versionCode 4
+		versionName "0.1.3"
 		applicationId "app.kliq.lite"
 		buildConfigField "String", "TorVersion", "\"${rootProject.ext.tor_version}\""
 
@@ -258,4 +258,26 @@ def verifyTranslations = tasks.register("verifyTranslations") {
 project.evaluationDependsOn(project.getRootProject().findProject("bramble-android").getPath())
 tasks.named("preBuild").configure {
 	dependsOn(verifyTranslations)
+}
+
+// Record selected external runtime components, not the buildscript classpath.
+tasks.register('kliqRuntimeInventory') {
+	def output = layout.buildDirectory.file('reports/kliq/runtime.txt')
+	doLast {
+		def graphs = [configurations.officialReleaseRuntimeClasspath,
+			project(':bramble-android').configurations.tor].collect { it.incoming.resolutionResult }
+		graphs.each { graph ->
+		graph.allDependencies.each { dep ->
+			if (dep instanceof org.gradle.api.artifacts.result.UnresolvedDependencyResult)
+				throw new GradleException("Unresolved: ${dep.requested}", dep.failure)
+		}
+		}
+		def modules = graphs.collectMany { it.allComponents }.collect { it.id }
+			.findAll { it instanceof org.gradle.api.artifacts.component.ModuleComponentIdentifier }
+			.collect { it.displayName }.unique().sort()
+		if (!modules) throw new GradleException('Empty release graph')
+		def report = output.get().asFile
+		report.parentFile.mkdirs()
+		report.setText(modules.join('\n') + '\n', 'UTF-8')
+	}
 }

@@ -166,6 +166,11 @@ class AndroidNetworkManager implements NetworkManager, Service {
 					return CellularNetworkType.NONE;
 			}
 			if (telephonyManager == null) return CellularNetworkType.UNKNOWN;
+			// Avoid privileged network type queries without phone permission.
+			if (SDK_INT >= 23 && app.checkSelfPermission(
+					android.Manifest.permission.READ_PHONE_STATE) !=
+					android.content.pm.PackageManager.PERMISSION_GRANTED)
+				return CellularNetworkType.UNKNOWN;
 			int type = SDK_INT >= 24 ? telephonyManager.getDataNetworkType()
 					: telephonyManager.getNetworkType();
 			return mapTelephonyType(type);
