@@ -46,3 +46,5 @@ task jarTest(type: Jar, dependsOn: testClasses) {
 artifacts {
 	testOutput jarTest
 }
+// TEMP debug
+test { testLogging { exceptionFormat 'full'; showStackTraces true; showStandardStreams true } }
