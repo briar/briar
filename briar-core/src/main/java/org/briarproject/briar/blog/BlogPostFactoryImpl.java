@@ -99,6 +99,8 @@ class BlogPostFactoryImpl implements BlogPostFactory {
 
 		// Serialise the message
 		String text = body.getString(1);
+		// Wrapped posts cannot carry the original media dependencies.
+		if (MediaManifest.parse(text) != null) throw new FormatException();
 		byte[] signature = body.getRaw(2);
 		BdfList message = BdfList.of(WRAPPED_POST.getInt(), descriptor,
 				timestamp, text, signature);

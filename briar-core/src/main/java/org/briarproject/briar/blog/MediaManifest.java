@@ -10,6 +10,7 @@ import javax.annotation.Nullable;
 
 // The ordinary post signature authenticates the ordered message IDs and caption.
 final class MediaManifest {
+	static final String KEY_MEDIA = "hasMedia";
 	static final String LABEL = "org.briarproject.briar.blog/MEDIA_PART/1";
 	static final int PART = 24 * 1024, LIMIT = 2 * 1024 * 1024;
 	static final int COUNT = (LIMIT + PART - 1) / PART;

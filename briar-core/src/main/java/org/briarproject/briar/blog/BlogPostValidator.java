@@ -141,8 +141,9 @@ class BlogPostValidator extends BdfMessageValidator {
 		meta.put(KEY_AUTHOR, clientHelper.toList(a));
 		meta.put(KEY_RSS_FEED, b.isRssFeed());
 		MediaManifest media = MediaManifest.parse(text);
-		return media == null ? new BdfMessageContext(meta) :
-				new BdfMessageContext(meta, media.ids);
+		if (media == null) return new BdfMessageContext(meta);
+		meta.put(MediaManifest.KEY_MEDIA, true);
+		return new BdfMessageContext(meta, media.ids);
 	}
 
 	private BdfMessageContext validateComment(Message m, Group g, BdfList body)

@@ -118,9 +118,10 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 		GroupId groupId = m.getGroupId();
 		MessageType type = getMessageType(meta);
 
-		if (type == POST) {
-			MediaManifest manifest = MediaManifest.parse(list.getString(1));
-			if (manifest != null) readParts(txn, m, manifest, false);
+		if (type == POST && meta.getBoolean(MediaManifest.KEY_MEDIA, false)) {
+			MediaManifest media = manifest(list);
+			if (media == null) throw new FormatException();
+			readParts(txn, m, media, false);
 		}
 		if (type == POST || type == COMMENT) {
 			BlogPostHeader h =
@@ -420,8 +421,6 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 
 		BdfDictionary meta = new BdfDictionary();
 		MessageType type = header.getType();
-		if (type == POST && MediaManifest.parse(body.getString(1)) != null)
-			throw new FormatException();
 		if (type == POST) {
 			// Wrap post
 			Group group = db.getGroup(txn, header.getGroupId());
