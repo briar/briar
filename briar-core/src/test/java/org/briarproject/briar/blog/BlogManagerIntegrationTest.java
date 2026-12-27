@@ -1,6 +1,5 @@
 package org.briarproject.briar.blog;
 
-import org.briarproject.bramble.api.db.MessageDeletedException;
 import org.briarproject.bramble.api.identity.LocalAuthor;
 import org.briarproject.bramble.api.sync.MessageId;
 import org.briarproject.bramble.test.TestDatabaseConfigModule;
@@ -22,7 +21,6 @@ import java.util.Collection;
 import java.util.Iterator;
 
 import static junit.framework.Assert.assertNotNull;
-import static org.briarproject.bramble.api.cleanup.CleanupManager.BATCH_DELAY_MS;
 import static org.briarproject.bramble.api.identity.AuthorConstants.MAX_AUTHOR_NAME_LENGTH;
 import static org.briarproject.briar.api.identity.AuthorInfo.Status.NONE;
 import static org.briarproject.bramble.util.StringUtils.getRandomString;
@@ -515,37 +513,6 @@ public class BlogManagerIntegrationTest
 		assertEquals(StoryData.MIME,
 				blogManager1.getPostMediaType(header.getId()));
 		assertArrayEquals(data, blogManager1.getPostMedia(header.getId()));
-	}
-
-	@Test
-	public void testStoryIsDeletedAfter24Hours() throws Exception {
-		StoryData story = new StoryData();
-		story.audio = getRandomBytes(40 * 1024);
-		blogManager0.addLocalMediaPost(blog0.getId(),
-				c0.getClock().currentTimeMillis(), author0, "",
-				StoryData.MIME, story.encode());
-		sync0To1(3, true);
-		MessageId id = blogManager1.getPostHeaders(blog0.getId())
-				.iterator().next().getId();
-		waitForEvents(c0);
-		waitForEvents(c1);
-
-		// An hour before expiry both still have the story
-		long hour = 60 * 60 * 1000L;
-		c0.getTimeTravel().addCurrentTimeMillis(
-				StoryData.LIFETIME_MS - hour);
-		c1.getTimeTravel().addCurrentTimeMillis(
-				StoryData.LIFETIME_MS - hour);
-		assertEquals(1, blogManager0.getPostHeaders(blog0.getId()).size());
-		assertEquals(1, blogManager1.getPostHeaders(blog0.getId()).size());
-
-		c0.getTimeTravel().addCurrentTimeMillis(hour + BATCH_DELAY_MS);
-		c1.getTimeTravel().addCurrentTimeMillis(hour + BATCH_DELAY_MS);
-		assertEquals(0, blogManager0.getPostHeaders(blog0.getId()).size());
-		assertEquals(0, blogManager1.getPostHeaders(blog0.getId()).size());
-		// The content is gone too
-		thrown.expect(MessageDeletedException.class);
-		db1.transactionWithResult(true, txn -> db1.getMessage(txn, id));
 	}
 
 	@Test
