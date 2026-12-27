@@ -6,7 +6,8 @@ public enum MessageType {
 	COMMENT(1),
 	WRAPPED_POST(2),
 	WRAPPED_COMMENT(3),
-	MEDIA_PART(4);
+	MEDIA_PART(4),
+	WRAPPED_MEDIA_PART(5);
 
 	int value;
 
@@ -26,6 +27,8 @@ public enum MessageType {
 				return WRAPPED_COMMENT;
 			case 4:
 				return MEDIA_PART;
+			case 5:
+				return WRAPPED_MEDIA_PART;
 			default:
 				throw new IllegalArgumentException();
 		}

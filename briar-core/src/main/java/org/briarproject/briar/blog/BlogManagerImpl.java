@@ -65,6 +65,7 @@ import static org.briarproject.briar.api.blog.BlogConstants.KEY_TYPE;
 import static org.briarproject.briar.api.blog.MessageType.COMMENT;
 import static org.briarproject.briar.api.blog.MessageType.POST;
 import static org.briarproject.briar.api.blog.MessageType.WRAPPED_COMMENT;
+import static org.briarproject.briar.api.blog.MessageType.WRAPPED_MEDIA_PART;
 import static org.briarproject.briar.api.blog.MessageType.WRAPPED_POST;
 import static org.briarproject.briar.api.identity.AuthorInfo.Status.NONE;
 
@@ -118,7 +119,8 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 		GroupId groupId = m.getGroupId();
 		MessageType type = getMessageType(meta);
 
-		if (type == POST && meta.getBoolean(MediaManifest.KEY_MEDIA, false)) {
+		if ((type == POST || type == WRAPPED_POST) &&
+				meta.getBoolean(MediaManifest.KEY_MEDIA, false)) {
 			MediaManifest media = manifest(list);
 			if (media == null) throw new FormatException();
 			readParts(txn, m, media, false);
@@ -246,10 +248,7 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 		try {
 			if (!getBlog(txn, group).getAuthor().equals(author)) throw new FormatException();
 			for (Message part : parts) {
-				BdfDictionary meta = new BdfDictionary();
-				meta.put(KEY_TYPE, type);
-				meta.put(KEY_READ, true);
-				clientHelper.addLocalMessage(txn, part, meta, true, false);
+				addLocalMediaPart(txn, part, MessageType.MEDIA_PART);
 			}
 			addLocalPost(txn, post);
 			db.commitTransaction(txn);
@@ -258,8 +257,26 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 		}
 	}
 
-	@Nullable private MediaManifest manifest(BdfList body) throws FormatException {
-		return body.getInt(0) == POST.getInt() ? MediaManifest.parse(body.getString(1)) : null;
+	private void addLocalMediaPart(Transaction txn, Message part,
+			MessageType type) throws DbException, FormatException {
+		BdfDictionary meta = new BdfDictionary();
+		meta.put(KEY_TYPE, type.getInt());
+		meta.put(KEY_READ, true);
+		clientHelper.addLocalMessage(txn, part, meta, true, false);
+	}
+
+	private boolean hasCaption(BdfList body) {
+		return body.size() > 1 && body.get(1) instanceof String;
+	}
+
+	@Nullable
+	private MediaManifest manifest(BdfList body) throws FormatException {
+		int type = body.getInt(0);
+		if (type == POST.getInt())
+			return MediaManifest.parse(body.getString(1));
+		if (type == WRAPPED_POST.getInt())
+			return MediaManifest.parse(body.getString(3));
+		return null;
 	}
 
 	@Override @Nullable
@@ -289,15 +306,31 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 
 	private byte[] readParts(Transaction txn, Message post, MediaManifest m,
 			boolean collect) throws DbException, FormatException {
+		BdfList postBody = clientHelper.toList(post, true);
+		boolean wrapped = postBody.getInt(0) == WRAPPED_POST.getInt();
+		// A wrapped post lists the IDs of the copied parts in this group
+		BdfList wrappedIds = wrapped ? postBody.getList(4) : null;
+		long timestamp = wrapped ? postBody.getLong(2) : post.getTimestamp();
+		MessageType partType =
+				wrapped ? WRAPPED_MEDIA_PART : MessageType.MEDIA_PART;
+		int indexField = wrapped ? 2 : 1;
 		java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
 		for (int i = 0; i < m.ids.size(); i++) {
-			Message part = clientHelper.getMessage(txn, m.ids.get(i));
+			MessageId id = wrappedIds == null ?
+					m.ids.get(i) : new MessageId(wrappedIds.getRaw(i));
+			Message part = clientHelper.getMessage(txn, id);
 			if (!part.getGroupId().equals(post.getGroupId()) ||
-					part.getTimestamp() != post.getTimestamp()) throw new FormatException();
+					part.getTimestamp() != timestamp)
+				throw new FormatException();
 			BdfList body = clientHelper.toList(part, true);
-			if (body.getInt(0) != MessageType.MEDIA_PART.getInt() ||
-					body.getInt(1) != i) throw new FormatException();
-			byte[] bytes = body.getRaw(2);
+			if (body.getInt(0) != partType.getInt() ||
+					body.getInt(indexField) != i) throw new FormatException();
+			// The copy must be of the part named by the signed manifest
+			if (wrapped && !m.ids.get(i).equals(new MessageId(clientHelper
+					.getMessageMetadataAsDictionary(txn, id)
+					.getRaw(KEY_ORIGINAL_MSG_ID, m.ids.get(i).getBytes()))))
+				throw new FormatException();
+			byte[] bytes = body.getRaw(indexField + 1);
 			if (bytes.length == 0 || bytes.length > MediaManifest.PART ||
 					i * MediaManifest.PART + bytes.length > MediaManifest.LIMIT ||
 					(i + 1 < m.ids.size() && bytes.length != MediaManifest.PART))
@@ -428,8 +461,23 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 			// Wrap post
 			Group group = db.getGroup(txn, header.getGroupId());
 			byte[] descriptor = group.getDescriptor();
-			wrappedMessage = blogPostFactory.wrapPost(groupId, descriptor,
-					timestamp, body);
+			MediaManifest media = hasCaption(body) ?
+					MediaManifest.parse(body.getString(1)) : null;
+			if (media == null) {
+				wrappedMessage = blogPostFactory.wrapPost(groupId, descriptor,
+						timestamp, body);
+			} else {
+				List<MessageId> partIds = new ArrayList<>();
+				for (MessageId id : media.ids) {
+					Message part = blogPostFactory.wrapMediaPart(groupId,
+							descriptor, timestamp,
+							clientHelper.getMessageAsList(txn, id));
+					addLocalMediaPart(txn, part, WRAPPED_MEDIA_PART);
+					partIds.add(part.getId());
+				}
+				wrappedMessage = blogPostFactory.wrapMediaPost(groupId,
+						descriptor, timestamp, body, partIds);
+			}
 			meta.put(KEY_TYPE, WRAPPED_POST.getInt());
 			meta.put(KEY_RSS_FEED, header.isRssFeed());
 		} else if (type == COMMENT) {
@@ -451,7 +499,24 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 			meta.put(KEY_PARENT_MSG_ID, parentCurrentId);
 		} else if (type == WRAPPED_POST) {
 			// Re-wrap wrapped post without adding another wrapping layer
-			wrappedMessage = blogPostFactory.rewrapWrappedPost(groupId, body);
+			if (body.size() < 5) {
+				wrappedMessage =
+						blogPostFactory.rewrapWrappedPost(groupId, body);
+			} else {
+				List<MessageId> partIds = new ArrayList<>();
+				BdfList oldIds = body.getList(4);
+				for (int i = 0; i < oldIds.size(); i++) {
+					MessageId id = new MessageId(oldIds.getRaw(i));
+					Message part = blogPostFactory.rewrapWrappedMediaPart(
+							groupId, clientHelper.getMessage(txn, id)
+									.getTimestamp(),
+							clientHelper.getMessageAsList(txn, id));
+					addLocalMediaPart(txn, part, WRAPPED_MEDIA_PART);
+					partIds.add(part.getId());
+				}
+				wrappedMessage = blogPostFactory.rewrapWrappedMediaPost(
+						groupId, body, partIds);
+			}
 			meta.put(KEY_TYPE, WRAPPED_POST.getInt());
 			meta.put(KEY_RSS_FEED, header.isRssFeed());
 		} else if (type == WRAPPED_COMMENT) {
@@ -592,8 +657,10 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 			return media == null ? text : media.caption;
 		} else if (type == WRAPPED_POST) {
 			// Type, copied group descriptor, copied timestamp, copied text,
-			// copied signature
-			return message.getString(3);
+			// copied signature, optional media part IDs
+			String text = message.getString(3);
+			MediaManifest media = MediaManifest.parse(text);
+			return media == null ? text : media.caption;
 		} else {
 			throw new FormatException();
 		}

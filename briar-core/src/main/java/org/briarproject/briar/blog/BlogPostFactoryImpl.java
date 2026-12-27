@@ -15,6 +15,7 @@ import org.briarproject.briar.api.blog.MessageType;
 import org.briarproject.nullsafety.NotNullByDefault;
 
 import java.security.GeneralSecurityException;
+import java.util.List;
 
 import javax.annotation.Nullable;
 import javax.annotation.concurrent.Immutable;
@@ -23,8 +24,10 @@ import javax.inject.Inject;
 import static org.briarproject.briar.api.blog.BlogConstants.MAX_BLOG_COMMENT_TEXT_LENGTH;
 import static org.briarproject.briar.api.blog.BlogConstants.MAX_BLOG_POST_TEXT_LENGTH;
 import static org.briarproject.briar.api.blog.MessageType.COMMENT;
+import static org.briarproject.briar.api.blog.MessageType.MEDIA_PART;
 import static org.briarproject.briar.api.blog.MessageType.POST;
 import static org.briarproject.briar.api.blog.MessageType.WRAPPED_COMMENT;
+import static org.briarproject.briar.api.blog.MessageType.WRAPPED_MEDIA_PART;
 import static org.briarproject.briar.api.blog.MessageType.WRAPPED_POST;
 
 @Immutable
@@ -124,6 +127,65 @@ class BlogPostFactoryImpl implements BlogPostFactory {
 				timestamp, text, signature);
 		return clientHelper
 				.createMessage(groupId, clock.currentTimeMillis(), message);
+	}
+
+	@Override
+	public Message wrapMediaPost(GroupId groupId, byte[] descriptor,
+			long timestamp, BdfList body, List<MessageId> partIds)
+			throws FormatException {
+
+		if (getType(body) != POST)
+			throw new IllegalArgumentException("Needs to wrap a POST");
+
+		BdfList message = BdfList.of(WRAPPED_POST.getInt(), descriptor,
+				timestamp, body.getString(1), body.getRaw(2),
+				toList(partIds));
+		return clientHelper
+				.createMessage(groupId, clock.currentTimeMillis(), message);
+	}
+
+	@Override
+	public Message rewrapWrappedMediaPost(GroupId groupId, BdfList body,
+			List<MessageId> partIds) throws FormatException {
+
+		if (getType(body) != WRAPPED_POST)
+			throw new IllegalArgumentException("Needs to wrap a WRAPPED_POST");
+
+		BdfList message = BdfList.of(WRAPPED_POST.getInt(), body.getRaw(1),
+				body.getLong(2), body.getString(3), body.getRaw(4),
+				toList(partIds));
+		return clientHelper
+				.createMessage(groupId, clock.currentTimeMillis(), message);
+	}
+
+	@Override
+	public Message wrapMediaPart(GroupId groupId, byte[] descriptor,
+			long timestamp, BdfList body) throws FormatException {
+
+		if (getType(body) != MEDIA_PART)
+			throw new IllegalArgumentException("Needs to wrap a MEDIA_PART");
+
+		// Type, copied group descriptor, index, bytes, copied signature
+		BdfList message = BdfList.of(WRAPPED_MEDIA_PART.getInt(), descriptor,
+				body.getInt(1), body.getRaw(2), body.getRaw(3));
+		return clientHelper.createMessage(groupId, timestamp, message);
+	}
+
+	@Override
+	public Message rewrapWrappedMediaPart(GroupId groupId, long timestamp,
+			BdfList body) throws FormatException {
+
+		if (getType(body) != WRAPPED_MEDIA_PART) {
+			throw new IllegalArgumentException(
+					"Needs to wrap a WRAPPED_MEDIA_PART");
+		}
+		return clientHelper.createMessage(groupId, timestamp, body);
+	}
+
+	private BdfList toList(List<MessageId> ids) {
+		BdfList list = new BdfList();
+		list.addAll(ids);
+		return list;
 	}
 
 	@Override
