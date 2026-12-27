@@ -25,24 +25,24 @@ interface HandshakeConstants {
 	 */
 	@Deprecated
 	String MASTER_KEY_LABEL_0_0 =
-			"org.briarproject.bramble.handshake/MASTER_KEY";
+			"app.kliq.protocol/handshake/MASTER_KEY_0_0";
 
 	/**
 	 * Label for deriving the master key when using the v0.1 key derivation
 	 * method.
 	 */
 	String MASTER_KEY_LABEL_0_1 =
-			"org.briarproject.bramble.handshake/MASTER_KEY_0_1";
+			"app.kliq.protocol/handshake/MASTER_KEY_0_1";
 
 	/**
 	 * Label for deriving Alice's proof of ownership from the master key.
 	 */
-	String ALICE_PROOF_LABEL = "org.briarproject.bramble.handshake/ALICE_PROOF";
+	String ALICE_PROOF_LABEL = "app.kliq.protocol/handshake/ALICE_PROOF";
 
 	/**
 	 * Label for deriving Bob's proof of ownership from the master key.
 	 */
-	String BOB_PROOF_LABEL = "org.briarproject.bramble.handshake/BOB_PROOF";
+	String BOB_PROOF_LABEL = "app.kliq.protocol/handshake/BOB_PROOF";
 
 	/**
 	 * The length of the proof of ownership in bytes.
