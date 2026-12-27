@@ -43,16 +43,16 @@ android {
 	}
 
 	buildFeatures {
-		buildConfig true
+		buildConfig = true
 	}
 
 	buildTypes {
 		debug {
 			applicationIdSuffix ".debug"
 			//noinspection NotShrinkingResources
-			shrinkResources false
+			shrinkResources = false
 			minifyEnabled false
-			crunchPngs false
+			crunchPngs = false
 			proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.txt'
 			testProguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.txt', 'proguard-test.txt'
 		}
@@ -64,13 +64,13 @@ android {
 		}
 		release {
 			//noinspection NotShrinkingResources
-			shrinkResources false
+			shrinkResources = false
 			minifyEnabled true
-			crunchPngs false
+			crunchPngs = false
 			proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.txt'
 		}
 	}
-	testBuildType "debugTest"
+	testBuildType = "debugTest"
 	sourceSets {
 		debugTest {
 			java.srcDirs += ['src/debug/java']
@@ -95,7 +95,7 @@ android {
 	}
 
 	testOptions {
-		execution 'ANDROIDX_TEST_ORCHESTRATOR'
+		execution = 'ANDROIDX_TEST_ORCHESTRATOR'
 		unitTests {
 			includeAndroidResources = true
 		}
