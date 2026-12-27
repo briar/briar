@@ -248,7 +248,7 @@
   <string name="duplicate_link_dialog_text_1">Веќе имате контакт на чекање со овој линк: %s</string>
   <string name="duplicate_link_dialog_text_1_contact">Веќе имате контакт со овој линк: %s</string>
   <!--This is a question asking whether two nicknames refer to the same person-->
-  <string name="duplicate_link_dialog_text_2">Дали %s и %s е истата личност?</string>
+  <string name="duplicate_link_dialog_text_2">Дали %1$s и %2$s е истата личност?</string>
   <!--This is a button for answering that two nicknames do indeed refer to the same person. This
 	string will be used in a dialog button, so if the translation of this string is longer than 20
 	characters, please use "Yes" instead, and use "No" for the "Different Person" button-->
@@ -257,7 +257,7 @@
 	will be used in a dialog button, so if the translation of this string longer than 20 characters,
 	please use "No" instead, and use "Yes" for the "Same Person" button-->
   <string name="different_person_button">Различна личност</string>
-  <string name="duplicate_link_dialog_text_3">%sи %s ти го испратија истиот линк.\n\nЕден од нив можеби се обидува да открие кои се твоите контакти.\n\nНе им кажувајте дека сте добиле ист линк од некој друг.</string>
+  <string name="duplicate_link_dialog_text_3">%1$sи %2$s ти го испратија истиот линк.\n\nЕден од нив можеби се обидува да открие кои се твоите контакти.\n\nНе им кажувајте дека сте добиле ист линк од некој друг.</string>
   <string name="pending_contact_updated_toast">Контактот на чекање е ажуриран</string>
   <!--Introductions-->
   <string name="introduction_onboarding_title">Запознај ги твоите контакти</string>
