@@ -201,7 +201,7 @@ dependencies {
 	androidTestScreenshotImplementation 'androidx.test.uiautomator:uiautomator:2.4.0'
 }
 
-task verifyTranslations {
+def verifyTranslations = tasks.register("verifyTranslations") {
 	doLast {
 		def file = project.file("src/main/res/values/arrays.xml")
 		def arrays = new XmlParser().parse(file)
@@ -241,6 +241,6 @@ task verifyTranslations {
 
 // Force evaluation of bramble-android before briar-android
 project.evaluationDependsOn(project.getRootProject().findProject("bramble-android").getPath())
-project.afterEvaluate {
-	preBuild.dependsOn.add(verifyTranslations)
+tasks.named("preBuild").configure {
+	dependsOn(verifyTranslations)
 }
