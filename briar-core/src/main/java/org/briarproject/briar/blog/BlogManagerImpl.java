@@ -309,7 +309,7 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 		BdfList postBody = clientHelper.toList(post, true);
 		boolean wrapped = postBody.getInt(0) == WRAPPED_POST.getInt();
 		// A wrapped post lists the IDs of the copied parts in this group
-		BdfList wrappedIds = wrapped ? postBody.getList(4) : null;
+		BdfList wrappedIds = wrapped ? postBody.getList(5) : null;
 		long timestamp = wrapped ? postBody.getLong(2) : post.getTimestamp();
 		MessageType partType =
 				wrapped ? WRAPPED_MEDIA_PART : MessageType.MEDIA_PART;
@@ -499,12 +499,12 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 			meta.put(KEY_PARENT_MSG_ID, parentCurrentId);
 		} else if (type == WRAPPED_POST) {
 			// Re-wrap wrapped post without adding another wrapping layer
-			if (body.size() < 5) {
+			if (body.size() < 6) {
 				wrappedMessage =
 						blogPostFactory.rewrapWrappedPost(groupId, body);
 			} else {
 				List<MessageId> partIds = new ArrayList<>();
-				BdfList oldIds = body.getList(4);
+				BdfList oldIds = body.getList(5);
 				for (int i = 0; i < oldIds.size(); i++) {
 					MessageId id = new MessageId(oldIds.getRaw(i));
 					Message part = blogPostFactory.rewrapWrappedMediaPart(
