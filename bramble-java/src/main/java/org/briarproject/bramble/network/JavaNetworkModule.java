@@ -8,6 +8,7 @@ import javax.inject.Singleton;
 
 import dagger.Module;
 import dagger.Provides;
+import dagger.multibindings.IntoSet;
 
 @Module
 public class JavaNetworkModule {
@@ -15,6 +16,12 @@ public class JavaNetworkModule {
 	public static class EagerSingletons {
 		@Inject
 		NetworkManager networkManager;
+	}
+
+	@Provides
+	@IntoSet
+	static NetworkManager contributeNetworkManager(NetworkManager manager) {
+		return manager;
 	}
 
 	@Provides

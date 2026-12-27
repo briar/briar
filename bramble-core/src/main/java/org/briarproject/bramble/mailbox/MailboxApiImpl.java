@@ -35,6 +35,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Set;
 
 import javax.inject.Inject;
 
@@ -70,7 +71,7 @@ class MailboxApiImpl implements MailboxApi {
 
 	MailboxApiImpl(WeakSingletonProvider<OkHttpClient> provider,
 			UrlConverter converter) {
-		this(provider, converter, () -> new NetworkStatus(true, false, false));
+		this(provider, converter, java.util.Collections.<NetworkManager>emptySet());
 	}
 
 	int chunkSize() {
@@ -78,6 +79,13 @@ class MailboxApiImpl implements MailboxApi {
 	}
 
 	@Inject
+	MailboxApiImpl(WeakSingletonProvider<OkHttpClient> provider,
+			UrlConverter converter, Set<NetworkManager> managers) {
+		this(provider, converter, managers.isEmpty()
+				? () -> new NetworkStatus(true, false, false)
+				: managers.iterator().next());
+	}
+
 	MailboxApiImpl(WeakSingletonProvider<OkHttpClient> httpClientProvider,
 			UrlConverter urlConverter, NetworkManager network) {
 		this.network = network;
