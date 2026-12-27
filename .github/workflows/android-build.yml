@@ -29,7 +29,13 @@ jobs:
           cache: gradle
 
       - name: Build KLIQ debug APK and release AAB
-        run: ./gradlew --no-daemon --warning-mode all :briar-android:assembleOfficialDebug :briar-android:bundleOfficialRelease
+        run: ./gradlew --no-daemon --warning-mode all --stacktrace :briar-android:assembleOfficialDebug :briar-android:bundleOfficialRelease
+
+      - name: Diagnose legacy AndroidX migration dependencies
+        if: always()
+        run: |
+          ./gradlew --no-daemon --warning-mode all :briar-android:dependencyInsight --dependency com.android.support --configuration officialDebugRuntimeClasspath || true
+          ./gradlew --no-daemon --warning-mode all :briar-android:dependencyInsight --dependency android.arch --configuration officialDebugRuntimeClasspath || true
 
       - name: Run API/core tests
         run: ./gradlew --no-daemon --warning-mode all :bramble-api:test :bramble-core:test
