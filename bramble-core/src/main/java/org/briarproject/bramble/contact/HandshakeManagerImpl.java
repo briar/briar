@@ -27,6 +27,7 @@ import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.security.GeneralSecurityException;
+import java.util.Arrays;
 import java.util.List;
 
 import javax.annotation.concurrent.Immutable;
@@ -35,12 +36,15 @@ import javax.inject.Inject;
 import static java.util.Arrays.asList;
 import static java.util.Collections.singletonList;
 import static org.briarproject.bramble.api.crypto.CryptoConstants.MAX_AGREEMENT_PUBLIC_KEY_BYTES;
+import static org.briarproject.bramble.contact.HandshakeConstants.KLIQ_NETWORK_ID;
 import static org.briarproject.bramble.contact.HandshakeConstants.PROOF_BYTES;
 import static org.briarproject.bramble.contact.HandshakeConstants.PROTOCOL_MAJOR_VERSION;
 import static org.briarproject.bramble.contact.HandshakeConstants.PROTOCOL_MINOR_VERSION;
 import static org.briarproject.bramble.contact.HandshakeRecordTypes.RECORD_TYPE_EPHEMERAL_PUBLIC_KEY;
 import static org.briarproject.bramble.contact.HandshakeRecordTypes.RECORD_TYPE_MINOR_VERSION;
+import static org.briarproject.bramble.contact.HandshakeRecordTypes.RECORD_TYPE_NETWORK_ID;
 import static org.briarproject.bramble.contact.HandshakeRecordTypes.RECORD_TYPE_PROOF_OF_OWNERSHIP;
+import static org.briarproject.bramble.util.StringUtils.toUtf8;
 import static org.briarproject.bramble.util.ValidationUtils.checkLength;
 
 @Immutable
@@ -55,7 +59,8 @@ class HandshakeManagerImpl implements HandshakeManager {
 	private static boolean isKnownRecordType(byte type) {
 		return type == RECORD_TYPE_EPHEMERAL_PUBLIC_KEY ||
 				type == RECORD_TYPE_PROOF_OF_OWNERSHIP ||
-				type == RECORD_TYPE_MINOR_VERSION;
+				type == RECORD_TYPE_MINOR_VERSION ||
+				type == RECORD_TYPE_NETWORK_ID;
 	}
 
 	private final TransactionManager db;
@@ -101,6 +106,10 @@ class HandshakeManagerImpl implements HandshakeManager {
 				.createRecordWriter(out.getOutputStream());
 		KeyPair ourEphemeralKeyPair =
 				handshakeCrypto.generateEphemeralKeyPair();
+		// Exchange the KLIQ network discriminator before any other
+		// handshake records. Legacy Briar peers do not send this record.
+		sendNetworkId(recordWriter);
+		receiveNetworkId(recordReader);
 		Pair<Byte, PublicKey> theirMinorVersionAndKey;
 		if (alice) {
 			sendMinorVersion(recordWriter);
@@ -202,6 +211,18 @@ class HandshakeManagerImpl implements HandshakeManager {
 		byte[] key = rec.getPayload();
 		checkLength(key, 1, MAX_AGREEMENT_PUBLIC_KEY_BYTES);
 		return new AgreementPublicKey(key);
+	}
+
+	private void sendNetworkId(RecordWriter w) throws IOException {
+		w.writeRecord(new Record(PROTOCOL_MAJOR_VERSION,
+				RECORD_TYPE_NETWORK_ID, toUtf8(KLIQ_NETWORK_ID)));
+		w.flush();
+	}
+
+	private void receiveNetworkId(RecordReader r) throws IOException {
+		Record rec = readRecord(r, singletonList(RECORD_TYPE_NETWORK_ID));
+		if (!Arrays.equals(toUtf8(KLIQ_NETWORK_ID), rec.getPayload()))
+			throw new FormatException();
 	}
 
 	private void sendProof(RecordWriter w, byte[] proof) throws IOException {
