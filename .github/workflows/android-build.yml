@@ -8,6 +8,10 @@ on:
       - 'kliq/**'
   pull_request:
 
+concurrency:
+  group: kliq-android-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
