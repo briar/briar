@@ -27,9 +27,9 @@ android {
 	defaultConfig {
 		minSdkVersion 21
 		targetSdkVersion 37
-		versionCode 10524
-		versionName "1.5.24"
-		applicationId "org.briarproject.briar.android"
+		versionCode 1
+		versionName "0.1.0"
+		applicationId "app.kliq.lite"
 		buildConfigField "String", "TorVersion", "\"$tor_version\""
 
 		vectorDrawables.useSupportLibrary = true
@@ -81,7 +81,7 @@ android {
 	productFlavors {
 		screenshot {
 			dimension "version"
-			applicationIdSuffix ".screenshot" // = org.briarproject.briar.android.screenshot.debug
+			applicationIdSuffix ".screenshot" // = app.kliq.lite.screenshot.debug
 			proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.txt', 'proguard-test.txt'
 		}
 		official {
