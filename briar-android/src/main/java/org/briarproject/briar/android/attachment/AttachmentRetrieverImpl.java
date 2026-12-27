@@ -18,6 +18,7 @@ import java.io.BufferedInputStream;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.Executor;
@@ -44,22 +45,21 @@ import static org.briarproject.briar.android.attachment.AttachmentItem.State.MIS
 @NotNullByDefault
 class AttachmentRetrieverImpl implements AttachmentRetriever {
 
-	private static final Logger LOG =
-			getLogger(AttachmentRetrieverImpl.class.getName());
+	private static final String VOICE_MIME_TYPE = "audio/mp4";
+	private static final String VOICE_EXTENSION = "m4a";
+	private static final Logger LOG = getLogger(AttachmentRetrieverImpl.class.getName());
 
-	@DatabaseExecutor
-	private final Executor dbExecutor;
+	@DatabaseExecutor private final Executor dbExecutor;
 	private final AttachmentReader attachmentReader;
 	private final ImageHelper imageHelper;
 	private final ImageSizeCalculator imageSizeCalculator;
 	private final int defaultSize;
 	private final int minWidth, maxWidth;
 	private final int minHeight, maxHeight;
-
-	private final ConcurrentMap<MessageId, MutableLiveData<AttachmentItem>>
-			itemsWithSize = new ConcurrentHashMap<>();
-	private final ConcurrentMap<MessageId, MutableLiveData<AttachmentItem>>
-			itemsWithoutSize = new ConcurrentHashMap<>();
+	private final ConcurrentMap<MessageId, MutableLiveData<AttachmentItem>> itemsWithSize =
+			new ConcurrentHashMap<>();
+	private final ConcurrentMap<MessageId, MutableLiveData<AttachmentItem>> itemsWithoutSize =
+			new ConcurrentHashMap<>();
 
 	@Inject
 	AttachmentRetrieverImpl(@DatabaseExecutor Executor dbExecutor,
@@ -78,59 +78,32 @@ class AttachmentRetrieverImpl implements AttachmentRetriever {
 
 	@Override
 	@DatabaseExecutor
-	public Attachment getMessageAttachment(AttachmentHeader h)
-			throws DbException {
+	public Attachment getMessageAttachment(AttachmentHeader h) throws DbException {
 		return attachmentReader.getAttachment(h);
 	}
 
 	@Override
-	public List<LiveData<AttachmentItem>> getAttachmentItems(
-			PrivateMessageHeader messageHeader) {
+	public List<LiveData<AttachmentItem>> getAttachmentItems(PrivateMessageHeader messageHeader) {
 		List<AttachmentHeader> headers = messageHeader.getAttachmentHeaders();
 		List<LiveData<AttachmentItem>> items = new ArrayList<>(headers.size());
-		boolean needsSize = headers.size() == 1;
-		List<String> supported = asList(getSupportedImageContentTypes());
+		boolean needsSize = headers.size() == 1 && isImageContentType(headers.get(0).getContentType());
 		for (AttachmentHeader h : headers) {
-			// Fail early if we don't support the content type
-			if (!supported.contains(h.getContentType())) {
-				if (LOG.isLoggable(INFO)) {
-					LOG.info("Unsupported content type " + h.getContentType());
-				}
-				AttachmentItem item = new AttachmentItem(h, "", ERROR);
-				items.add(new MutableLiveData<>(item));
+			if (!isSupportedContentType(h.getContentType())) {
+				if (LOG.isLoggable(INFO)) LOG.info("Unsupported content type " + h.getContentType());
+				items.add(new MutableLiveData<>(new AttachmentItem(h, "", ERROR)));
 				continue;
 			}
-			// try cache for existing item live data
-			MutableLiveData<AttachmentItem> liveData =
-					itemsWithSize.get(h.getMessageId());
-			if (!needsSize && liveData == null) {
-				// check cache for items that don't need the size
-				liveData = itemsWithoutSize.get(h.getMessageId());
-			}
-
-			// create new live data with LOADING item if cache miss
+			MutableLiveData<AttachmentItem> liveData = itemsWithSize.get(h.getMessageId());
+			if (!needsSize && liveData == null) liveData = itemsWithoutSize.get(h.getMessageId());
 			if (liveData == null) {
-				AttachmentItem item = new AttachmentItem(h,
-						defaultSize, defaultSize, LOADING);
-				liveData = new MutableLiveData<>(item);
-				// add new LiveData to cache, checking for concurrent updates
+				liveData = new MutableLiveData<>(new AttachmentItem(h, defaultSize, defaultSize, LOADING));
 				MutableLiveData<AttachmentItem> oldLiveData;
-				if (needsSize) {
-					oldLiveData = itemsWithSize.putIfAbsent(h.getMessageId(),
-							liveData);
-				} else {
-					oldLiveData = itemsWithoutSize.putIfAbsent(h.getMessageId(),
-							liveData);
-				}
+				if (needsSize) oldLiveData = itemsWithSize.putIfAbsent(h.getMessageId(), liveData);
+				else oldLiveData = itemsWithoutSize.putIfAbsent(h.getMessageId(), liveData);
 				if (oldLiveData == null) {
-					// kick-off loading of attachment, will post to live data
 					MutableLiveData<AttachmentItem> finalLiveData = liveData;
-					dbExecutor.execute(() ->
-							loadAttachmentItem(h, needsSize, finalLiveData));
-				} else {
-					// Concurrent cache update - use the existing live data
-					liveData = oldLiveData;
-				}
+					dbExecutor.execute(() -> loadAttachmentItem(h, needsSize, finalLiveData));
+				} else liveData = oldLiveData;
 			}
 			items.add(liveData);
 		}
@@ -141,15 +114,10 @@ class AttachmentRetrieverImpl implements AttachmentRetriever {
 	@DatabaseExecutor
 	public void cacheAttachmentItemWithSize(MessageId conversationMessageId,
 			AttachmentHeader h) throws DbException {
-		// If a live data is already cached we don't need to do anything
 		if (itemsWithSize.containsKey(h.getMessageId())) return;
 		try {
 			Attachment a = attachmentReader.getAttachment(h);
-			AttachmentItem item = createAttachmentItem(a, true);
-			MutableLiveData<AttachmentItem> liveData =
-					new MutableLiveData<>(item);
-			// If a live data was concurrently cached, don't replace it
-			itemsWithSize.putIfAbsent(h.getMessageId(), liveData);
+			itemsWithSize.putIfAbsent(h.getMessageId(), new MutableLiveData<>(createAttachmentItem(a, true)));
 		} catch (NoSuchMessageException e) {
 			LOG.info("Attachment not received yet");
 		}
@@ -158,36 +126,23 @@ class AttachmentRetrieverImpl implements AttachmentRetriever {
 	@Override
 	@DatabaseExecutor
 	public void loadAttachmentItem(MessageId attachmentId) {
-		// try to find LiveData for attachment in both caches
-		MutableLiveData<AttachmentItem> liveData;
+		MutableLiveData<AttachmentItem> liveData = itemsWithSize.get(attachmentId);
 		boolean needsSize = true;
-		liveData = itemsWithSize.get(attachmentId);
 		if (liveData == null) {
 			needsSize = false;
 			liveData = itemsWithoutSize.get(attachmentId);
 		}
-
-		// If no LiveData for the attachment exists,
-		// its message did not yet arrive and we can ignore it for now.
 		if (liveData == null) return;
-
-		// actually load the attachment item
 		AttachmentHeader h = requireNonNull(liveData.getValue()).getHeader();
 		loadAttachmentItem(h, needsSize, liveData);
 	}
 
-	/**
-	 * Loads an {@link AttachmentItem} from the database
-	 * and notifies the given {@link LiveData}.
-	 */
 	@DatabaseExecutor
 	private void loadAttachmentItem(AttachmentHeader h, boolean needsSize,
 			MutableLiveData<AttachmentItem> liveData) {
-		Attachment a;
 		AttachmentItem item;
 		try {
-			a = attachmentReader.getAttachment(h);
-			item = createAttachmentItem(a, needsSize);
+			item = createAttachmentItem(attachmentReader.getAttachment(h), needsSize);
 		} catch (NoSuchMessageException e) {
 			LOG.info("Attachment not received yet");
 			item = new AttachmentItem(h, defaultSize, defaultSize, MISSING);
@@ -199,54 +154,48 @@ class AttachmentRetrieverImpl implements AttachmentRetriever {
 	}
 
 	@Override
-	public AttachmentItem createAttachmentItem(Attachment a,
-			boolean needsSize) {
-		AttachmentItem item;
+	public AttachmentItem createAttachmentItem(Attachment a, boolean needsSize) {
 		AttachmentHeader h = a.getHeader();
+		if (isVoiceContentType(h.getContentType())) {
+			return new AttachmentItem(h, defaultSize, defaultSize, VOICE_EXTENSION,
+					defaultSize, defaultSize, AVAILABLE);
+		}
 		if (needsSize) {
 			InputStream is = new BufferedInputStream(a.getStream());
 			Size size = imageSizeCalculator.getSize(is, h.getContentType());
 			tryToClose(is, LOG, WARNING);
-			item = createAttachmentItem(h, size);
-		} else {
-			String extension =
-					imageHelper.getExtensionFromMimeType(h.getContentType());
-			State state = AVAILABLE;
-			if (extension == null) {
-				extension = "";
-				state = ERROR;
-			}
-			item = new AttachmentItem(h, extension, state);
+			return createAttachmentItem(h, size);
 		}
-		return item;
+		String extension = imageHelper.getExtensionFromMimeType(h.getContentType());
+		State state = extension == null ? ERROR : AVAILABLE;
+		if (extension == null) extension = "";
+		return new AttachmentItem(h, extension, state);
+	}
+
+	private boolean isSupportedContentType(String mimeType) {
+		return isImageContentType(mimeType) || isVoiceContentType(mimeType);
+	}
+
+	private boolean isVoiceContentType(String mimeType) {
+		return VOICE_MIME_TYPE.equals(mimeType)
+				|| "audio/x-m4a".equals(mimeType)
+				|| (mimeType != null && mimeType.toLowerCase(Locale.ROOT).startsWith("audio/"));
+	}
+
+	private boolean isImageContentType(String mimeType) {
+		return asList(getSupportedImageContentTypes()).contains(mimeType);
 	}
 
 	private AttachmentItem createAttachmentItem(AttachmentHeader h, Size size) {
-		// calculate thumbnail size
-		Size thumbnailSize =
-				new Size(defaultSize, defaultSize, size.getMimeType());
-		if (!size.hasError()) {
-			thumbnailSize =
-					getThumbnailSize(size.getWidth(), size.getHeight(),
-							size.getMimeType());
-		}
-		// get file extension
-		String extension =
-				imageHelper.getExtensionFromMimeType(size.getMimeType());
+		Size thumbnailSize = new Size(defaultSize, defaultSize, size.getMimeType());
+		if (!size.hasError()) thumbnailSize = getThumbnailSize(size.getWidth(), size.getHeight(), size.getMimeType());
+		String extension = imageHelper.getExtensionFromMimeType(size.getMimeType());
 		boolean hasError = extension == null || size.hasError();
-		if (!h.getContentType().equals(size.getMimeType())) {
-			if (LOG.isLoggable(WARNING)) {
-				LOG.warning("Header has different mime type (" +
-						h.getContentType() + ") than image (" +
-						size.getMimeType() + ").");
-			}
-			hasError = true;
-		}
+		if (!h.getContentType().equals(size.getMimeType())) hasError = true;
 		if (extension == null) extension = "";
 		State state = hasError ? ERROR : AVAILABLE;
-		return new AttachmentItem(h, size.getWidth(), size.getHeight(),
-				extension, thumbnailSize.getWidth(), thumbnailSize.getHeight(),
-				state);
+		return new AttachmentItem(h, size.getWidth(), size.getHeight(), extension,
+				thumbnailSize.getWidth(), thumbnailSize.getHeight(), state);
 	}
 
 	private Size getThumbnailSize(int width, int height, String mimeType) {

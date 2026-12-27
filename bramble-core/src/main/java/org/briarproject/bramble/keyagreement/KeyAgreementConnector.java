@@ -135,9 +135,8 @@ class KeyAgreementConnector {
 			}
 		}
 
-		// TODO: If we don't have any transports in common with the peer,
-		//  warn the user and give up (#1224)
-
+		// An incoming listener can still succeed without an outgoing route.
+		// The chooser returns immediately if neither direction is possible.
 		if (!transports.isEmpty()) {
 			byte[] commitment = remotePayload.getCommitment();
 			connectionChooser.submit(new ReadableTask(new ConnectorTask(

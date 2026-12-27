@@ -1,0 +1,6 @@
+<resources>
+	<dimen name="message_bubble_voice_width">232dp</dimen>
+	<dimen name="message_bubble_voice_height">56dp</dimen>
+	<string name="voice_message">Voice message</string>
+	<string name="play_voice_message">Play voice message</string>
+</resources>

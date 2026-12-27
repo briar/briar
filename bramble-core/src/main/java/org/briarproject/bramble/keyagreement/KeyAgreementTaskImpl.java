@@ -44,7 +44,6 @@ class KeyAgreementTaskImpl extends Thread implements KeyAgreementTask,
 	private final PayloadEncoder payloadEncoder;
 	private final KeyPair localKeyPair;
 	private final KeyAgreementConnector connector;
-
 	private Payload localPayload;
 	private Payload remotePayload;
 
@@ -98,36 +97,30 @@ class KeyAgreementTaskImpl extends Thread implements KeyAgreementTask,
 	public void run() {
 		boolean alice = localPayload.compareTo(remotePayload) < 0;
 
-		// Open connection to remote device
 		KeyAgreementTransport transport =
 				connector.connect(remotePayload, alice);
 		if (transport == null) {
 			LOG.warning("Key agreement failed. Transport was null.");
-			// Notify caller that the connection failed
 			eventBus.broadcast(new KeyAgreementFailedEvent());
 			return;
 		}
 
-		// Run BQP protocol over the connection
 		LOG.info("Starting BQP protocol");
 		KeyAgreementProtocol protocol = new KeyAgreementProtocol(this, crypto,
 				keyAgreementCrypto, payloadEncoder, transport, remotePayload,
-				localPayload, localKeyPair, alice);
+				localPayload, localKeyPair, alice, true);
 		try {
 			SecretKey masterKey = protocol.perform();
 			KeyAgreementResult result =
 					new KeyAgreementResult(masterKey, transport.getConnection(),
 							transport.getTransportId(), alice);
 			LOG.info("Finished BQP protocol");
-			// Broadcast result to caller
 			eventBus.broadcast(new KeyAgreementFinishedEvent(result));
 		} catch (AbortException e) {
 			logException(LOG, WARNING, e);
-			// Notify caller that the protocol was aborted
 			eventBus.broadcast(new KeyAgreementAbortedEvent(e.receivedAbort));
 		} catch (IOException e) {
 			logException(LOG, WARNING, e);
-			// Notify caller that the connection failed
 			eventBus.broadcast(new KeyAgreementFailedEvent());
 		}
 	}
@@ -139,10 +132,6 @@ class KeyAgreementTaskImpl extends Thread implements KeyAgreementTask,
 
 	@Override
 	public void initialRecordReceived() {
-		// We send this here instead of when we create the protocol, so that
-		// if device A makes a connection after getting device B's payload and
-		// starts its protocol, device A's UI doesn't change to prevent device B
-		// from getting device A's payload.
 		eventBus.broadcast(new KeyAgreementStartedEvent());
 	}
 }
