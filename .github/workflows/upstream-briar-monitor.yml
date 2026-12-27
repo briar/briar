@@ -1,6 +1,9 @@
 name: Monitor Briar upstream improvements
 
 on:
+  push:
+    branches:
+      - 'kliq/**'
   schedule:
     - cron: "17 3 * * 1"
   workflow_dispatch:
@@ -142,8 +145,7 @@ jobs:
             const duplicate = existing.data.find(i => i.body && i.body.includes(marker));
             if (!duplicate) {
               await github.rest.issues.create({
-                owner, repo, title, body,
-                labels: ['upstream-review']
+                owner, repo, title, body
               });
             } else {
               core.notice(`Review issue already exists: #${duplicate.number}`);
