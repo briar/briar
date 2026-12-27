@@ -74,6 +74,14 @@ final class BlogMedia {
 						width * height > 4096 * 2160) throw new IOException();
 				Bitmap frame = retriever.getFrameAtTime(0);
 				if (frame == null) throw new IOException();
+				// A full-size frame can use over 30 MB of memory
+				float scale = Math.min(1f,
+						1280f / Math.max(frame.getWidth(), frame.getHeight()));
+				if (scale < 1f) {
+					frame = Bitmap.createScaledBitmap(frame,
+							Math.max(1, (int) (frame.getWidth() * scale)),
+							Math.max(1, (int) (frame.getHeight() * scale)), true);
+				}
 				return new BlogMedia(uri, "video/mp4", data, frame);
 			} finally {
 				retriever.release();
@@ -223,9 +231,19 @@ final class BlogMedia {
 			mp.start();
 		});
 		surface.getHolder().addCallback(new SurfaceHolder.Callback() {
+			private boolean preparing;
 			@Override public void surfaceCreated(SurfaceHolder holder) {
-				player.setDisplay(holder);
-				player.prepareAsync();
+				// The surface can be recreated, or arrive after the player
+				// was released. Neither must crash the app.
+				try {
+					player.setDisplay(holder);
+					if (!preparing) {
+						preparing = true;
+						player.prepareAsync();
+					}
+				} catch (RuntimeException e) {
+					dialog.dismiss();
+				}
 			}
 			@Override public void surfaceChanged(SurfaceHolder h, int f, int w, int height) {}
 			@Override public void surfaceDestroyed(SurfaceHolder holder) {
