@@ -5,6 +5,7 @@ on:
     branches:
       - master
       - 'feature/**'
+      - 'kliq/**'
   pull_request:
 
 jobs:
@@ -23,19 +24,20 @@ jobs:
           java-version: '17'
           cache: gradle
 
-      - name: Build Briar debug APK
-        run: ./gradlew --no-daemon :briar-android:assembleOfficialDebug
+      - name: Build KLIQ debug APK
+        run: ./gradlew --no-daemon :briar-android:assembleOfficialDebug :briar-android:bundleOfficialRelease
 
       - name: Run API/core tests
         run: ./gradlew --no-daemon :bramble-api:test :bramble-core:test
 
       - name: Package source
-        run: git archive --format=zip --output=briar-modified-source.zip HEAD
+        run: git archive --format=zip --output=kliq-source.zip HEAD
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: briar-modified-build
+          name: kliq-android-build
           path: |
             briar-modified-source.zip
             briar-android/build/outputs/apk/**/*.apk
+            briar-android/build/outputs/bundle/**/*.aab
