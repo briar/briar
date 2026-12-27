@@ -1,0 +1,1 @@
+Add contacts via KLIQ links, exchange messages and resume syncing after reconnecting. Use KLIQ invitations, not Briar links. This modified version of Briar is not an official Briar release.

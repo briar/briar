@@ -1,6 +1,7 @@
 apply plugin: 'com.android.library'
 
 android {
+	buildToolsVersion "37.0.0"
 	compileSdk 37
 	packaging {
 		jniLibs {

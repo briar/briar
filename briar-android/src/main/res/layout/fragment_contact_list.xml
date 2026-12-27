@@ -4,11 +4,11 @@
 	android:layout_width="match_parent"
 	android:layout_height="match_parent">
 
-	<org.briarproject.briar.android.view.BriarRecyclerView
+	<app.kliq.lite.android.view.BriarRecyclerView
 		android:id="@+id/list"
 		android:layout_width="match_parent"
 		android:layout_height="match_parent"
-		app:layout_behavior="org.briarproject.briar.android.view.SnackbarAwareBehavior"
+		app:layout_behavior="app.kliq.lite.android.view.SnackbarAwareBehavior"
 		app:scrollToEnd="false" />
 
 	<com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -18,7 +18,7 @@
 		android:layout_gravity="bottom|end"
 		android:layout_margin="16dp"
 		android:contentDescription="@string/add_contact_button"
-		app:srcCompat="@drawable/ic_action_add"
+		app:srcCompat="@drawable/ic_add_white"
 		app:rippleColor="@android:color/transparent" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,2 +1,2 @@
-json_key_file(ENV["BRIAR_GOOGLE_PLAY_JSON_KEY_FILE"])
-package_name("org.briarproject.briar.android")
+json_key_file(ENV["KLIQ_GOOGLE_PLAY_JSON_KEY_FILE"])
+package_name("app.kliq.lite")

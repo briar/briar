@@ -4,19 +4,22 @@ import groovy.xml.XmlParser
 apply plugin: 'com.android.application'
 
 def getStdout = { command, defaultValue ->
-	def stdout = new ByteArrayOutputStream()
 	try {
-		exec {
-			commandLine = command
-			standardOutput = stdout
-		}
-		return stdout.toString().trim()
+		return providers.exec { commandLine(command) }.standardOutput.asText.get().trim()
 	} catch (Exception ignored) {
 		return defaultValue
 	}
 }
 
+def upload = ['STORE_FILE', 'STORE_PASSWORD', 'KEY_ALIAS', 'KEY_PASSWORD'].collectEntries {
+	[(it): System.getenv("KLIQ_" + it)]
+}
+if (upload.values().any() && !upload.values().every()) {
+	throw new GradleException('Incomplete KLIQ upload signing configuration')
+}
+
 android {
+	buildToolsVersion "37.0.0"
 	compileSdk 37
 	packaging {
 		jniLibs {
@@ -38,12 +41,23 @@ android {
 		def now = (long) (System.currentTimeMillis() / 1000)
 		buildConfigField "Long", "BuildTimestamp",
 			"${getStdout(['git', 'log', '-n', '1', '--format=%ct'], now)}000L"
-		testInstrumentationRunner 'org.briarproject.briar.android.BriarTestRunner'
+		testInstrumentationRunner 'app.kliq.lite.android.BriarTestRunner'
 		testInstrumentationRunnerArguments disableAnalytics: 'true'
 	}
 
 	buildFeatures {
 		buildConfig = true
+	}
+
+	if (upload.values().every()) {
+		signingConfigs {
+			kliqUpload {
+				storeFile file(upload.STORE_FILE)
+				storePassword upload.STORE_PASSWORD
+				keyAlias upload.KEY_ALIAS
+				keyPassword upload.KEY_PASSWORD
+			}
+		}
 	}
 
 	buildTypes {
@@ -63,6 +77,7 @@ android {
 			matchingFallbacks = ['debug']
 		}
 		release {
+			if (upload.values().every()) signingConfig signingConfigs.kliqUpload
 			//noinspection NotShrinkingResources
 			shrinkResources = false
 			minifyEnabled true
@@ -100,7 +115,7 @@ android {
 			includeAndroidResources = true
 		}
 	}
-	namespace = 'org.briarproject.briar'
+	namespace = 'app.kliq.lite'
 	lint {
 		warning 'MissingTranslation', 'MissingDefaultResource', 'ImpliedQuantity', 'ExtraTranslation', 'InvalidPackage'
 	}

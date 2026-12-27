@@ -7,7 +7,7 @@
 
 	<include layout="@layout/toolbar" />
 
-	<org.briarproject.briar.android.view.BriarRecyclerView
+	<app.kliq.lite.android.view.BriarRecyclerView
 		android:id="@+id/list"
 		android:layout_width="match_parent"
 		android:layout_height="match_parent"

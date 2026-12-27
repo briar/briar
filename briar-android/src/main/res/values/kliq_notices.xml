@@ -1,0 +1,8 @@
+<resources>
+	<string name="kliq_credits">Credits and notices</string>
+	<string name="kliq_notice">Independent modification of Briar and Bramble. Copyright © 2011–2014 Sublime Software Ltd and respective contributors. GPL v3 or later, without warranty. Includes Guardian Project trusted intents (LGPL 2.1). Design: KLIO. Not an official Briar release.</string>
+	<string name="kliq_privacy">Privacy notes (development build)</string>
+	<string name="kliq_privacy_body">Your account and history use private app storage. Sharing messages transfers data to peers. Network transports may expose connection metadata. Report uploads are disabled. This is not a production privacy policy.</string>
+	<string name="kliq_no_reports">Report upload is disabled in KLIQ.</string>
+	<string name="kliq_version">KLIQ version: %s</string>
+</resources>

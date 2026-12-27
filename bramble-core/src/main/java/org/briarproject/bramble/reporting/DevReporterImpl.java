@@ -59,6 +59,7 @@ class DevReporterImpl implements DevReporter, EventListener {
 
 	private Socket connectToDevelopers() throws IOException {
 		String onion = devConfig.getDevOnionAddress();
+		if (onion.isEmpty()) throw new IOException("Reporting disabled");
 		Socket s = null;
 		try {
 			s = torSocketFactory.createSocket(onion, 80);

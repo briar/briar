@@ -1,3 +1,9 @@
+# KLIQ Lite App — development branch
+
+Modified Briar client, not an official release. See [KLIQ distribution and credits](docs/KLIQ_DISTRIBUTION.md) and [architecture](docs/KLIQ_PROTOCOL_ARCHITECTURE.md). Downloads and policies below refer to upstream Briar, not KLIQ.
+
+---
+
 # Briar
 
 Briar is a messaging app designed for activists, journalists, and anyone else who needs a safe, easy and robust way to communicate.

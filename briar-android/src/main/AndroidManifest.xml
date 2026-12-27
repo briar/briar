@@ -59,7 +59,7 @@
 		tools:ignore="GoogleAppIndexingWarning,UnusedAttribute">
 
 		<receiver
-			android:name="org.briarproject.briar.android.login.SignInReminderReceiver"
+			android:name="app.kliq.lite.android.login.SignInReminderReceiver"
 			android:exported="false">
 			<intent-filter>
 				<action android:name="android.intent.action.BOOT_COMPLETED" />
@@ -68,20 +68,20 @@
 		</receiver>
 
 		<service
-			android:name="org.briarproject.briar.android.BriarService"
+			android:name="app.kliq.lite.android.BriarService"
 			android:exported="false"
 			android:foregroundServiceType="connectedDevice">
 			<intent-filter>
-				<action android:name="org.briarproject.briar.android.BriarService" />
+				<action android:name="app.kliq.lite.android.BriarService" />
 			</intent-filter>
 		</service>
 
 		<service
-			android:name="org.briarproject.briar.android.NotificationCleanupService"
+			android:name="app.kliq.lite.android.NotificationCleanupService"
 			android:exported="false" />
 
 		<activity
-			android:name="org.briarproject.briar.android.reporting.CrashReportActivity"
+			android:name="app.kliq.lite.android.reporting.CrashReportActivity"
 			android:excludeFromRecents="true"
 			android:exported="false"
 			android:finishOnTaskLaunch="true"
@@ -91,30 +91,30 @@
 			android:windowSoftInputMode="adjustResize|stateHidden" />
 
 		<activity
-			android:name="org.briarproject.briar.android.reporting.FeedbackActivity"
+			android:name="app.kliq.lite.android.reporting.FeedbackActivity"
 			android:exported="false"
 			android:label="@string/feedback_title"
-			android:parentActivityName="org.briarproject.briar.android.settings.SettingsActivity"
+			android:parentActivityName="app.kliq.lite.android.settings.SettingsActivity"
 			android:windowSoftInputMode="adjustResize|stateHidden">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.settings.SettingsActivity" />
+				android:value="app.kliq.lite.android.settings.SettingsActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.splash.ExpiredActivity"
+			android:name="app.kliq.lite.android.splash.ExpiredActivity"
 			android:exported="false" />
 
 		<activity
-			android:name="org.briarproject.briar.android.login.StartupActivity"
+			android:name="app.kliq.lite.android.login.StartupActivity"
 			android:exported="false" />
 
 		<activity
-			android:name="org.briarproject.briar.android.account.SetupActivity"
+			android:name="app.kliq.lite.android.account.SetupActivity"
 			android:exported="false" />
 
 		<activity
-			android:name="org.briarproject.briar.android.splash.SplashScreenActivity"
+			android:name="app.kliq.lite.android.splash.SplashScreenActivity"
 			android:exported="true">
 			<intent-filter>
 				<action android:name="android.intent.action.MAIN" />
@@ -124,7 +124,7 @@
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.navdrawer.NavDrawerActivity"
+			android:name="app.kliq.lite.android.navdrawer.NavDrawerActivity"
 			android:exported="true"
 			android:launchMode="singleTask">
 			<intent-filter android:label="@string/add_contact_remotely_title_case">
@@ -143,229 +143,229 @@
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.conversation.ConversationActivity"
+			android:name="app.kliq.lite.android.conversation.ConversationActivity"
 			android:exported="false"
-			android:parentActivityName="org.briarproject.briar.android.navdrawer.NavDrawerActivity"
+			android:parentActivityName="app.kliq.lite.android.navdrawer.NavDrawerActivity"
 			android:windowSoftInputMode="adjustResize|stateUnchanged">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.navdrawer.NavDrawerActivity" />
+				android:value="app.kliq.lite.android.navdrawer.NavDrawerActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.conversation.VoiceActivity"
+			android:name="app.kliq.lite.android.conversation.VoiceActivity"
 			android:exported="false" />
 
 		<activity
-			android:name=".android.conversation.ImageActivity"
+			android:name="app.kliq.lite.android.conversation.ImageActivity"
 			android:exported="false"
-			android:parentActivityName="org.briarproject.briar.android.conversation.ConversationActivity"
+			android:parentActivityName="app.kliq.lite.android.conversation.ConversationActivity"
 			android:theme="@style/BriarTheme.ActionBarOverlay">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.conversation.ConversationActivity" />
+				android:value="app.kliq.lite.android.conversation.ConversationActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.privategroup.creation.CreateGroupActivity"
+			android:name="app.kliq.lite.android.privategroup.creation.CreateGroupActivity"
 			android:exported="false"
 			android:label="@string/groups_create_group_title"
-			android:parentActivityName="org.briarproject.briar.android.navdrawer.NavDrawerActivity"
+			android:parentActivityName="app.kliq.lite.android.navdrawer.NavDrawerActivity"
 			android:windowSoftInputMode="adjustResize|stateAlwaysVisible">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.navdrawer.NavDrawerActivity" />
+				android:value="app.kliq.lite.android.navdrawer.NavDrawerActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.privategroup.conversation.GroupActivity"
+			android:name="app.kliq.lite.android.privategroup.conversation.GroupActivity"
 			android:exported="false"
-			android:parentActivityName="org.briarproject.briar.android.navdrawer.NavDrawerActivity"
+			android:parentActivityName="app.kliq.lite.android.navdrawer.NavDrawerActivity"
 			android:windowSoftInputMode="adjustResize|stateHidden">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.navdrawer.NavDrawerActivity" />
+				android:value="app.kliq.lite.android.navdrawer.NavDrawerActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.privategroup.invitation.GroupInvitationActivity"
+			android:name="app.kliq.lite.android.privategroup.invitation.GroupInvitationActivity"
 			android:exported="false"
 			android:label="@string/groups_invitations_title"
-			android:parentActivityName="org.briarproject.briar.android.navdrawer.NavDrawerActivity">
+			android:parentActivityName="app.kliq.lite.android.navdrawer.NavDrawerActivity">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.navdrawer.NavDrawerActivity" />
+				android:value="app.kliq.lite.android.navdrawer.NavDrawerActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.privategroup.memberlist.GroupMemberListActivity"
+			android:name="app.kliq.lite.android.privategroup.memberlist.GroupMemberListActivity"
 			android:exported="false"
 			android:label="@string/groups_member_list"
-			android:parentActivityName="org.briarproject.briar.android.privategroup.conversation.GroupActivity">
+			android:parentActivityName="app.kliq.lite.android.privategroup.conversation.GroupActivity">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.privategroup.conversation.GroupActivity" />
+				android:value="app.kliq.lite.android.privategroup.conversation.GroupActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.privategroup.reveal.RevealContactsActivity"
+			android:name="app.kliq.lite.android.privategroup.reveal.RevealContactsActivity"
 			android:exported="false"
 			android:label="@string/groups_reveal_contacts"
-			android:parentActivityName="org.briarproject.briar.android.privategroup.conversation.GroupActivity">
+			android:parentActivityName="app.kliq.lite.android.privategroup.conversation.GroupActivity">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.privategroup.conversation.GroupActivity" />
+				android:value="app.kliq.lite.android.privategroup.conversation.GroupActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.privategroup.creation.GroupInviteActivity"
+			android:name="app.kliq.lite.android.privategroup.creation.GroupInviteActivity"
 			android:exported="false"
 			android:label="@string/groups_invite_members"
-			android:parentActivityName="org.briarproject.briar.android.privategroup.conversation.GroupActivity"
+			android:parentActivityName="app.kliq.lite.android.privategroup.conversation.GroupActivity"
 			android:windowSoftInputMode="adjustResize|stateHidden">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.privategroup.conversation.GroupActivity" />
+				android:value="app.kliq.lite.android.privategroup.conversation.GroupActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.sharing.ForumInvitationActivity"
+			android:name="app.kliq.lite.android.sharing.ForumInvitationActivity"
 			android:exported="false"
 			android:label="@string/forum_invitations_title"
-			android:parentActivityName="org.briarproject.briar.android.navdrawer.NavDrawerActivity">
+			android:parentActivityName="app.kliq.lite.android.navdrawer.NavDrawerActivity">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.navdrawer.NavDrawerActivity" />
+				android:value="app.kliq.lite.android.navdrawer.NavDrawerActivity" />
 		</activity>
 
 		<!-- FIXME This activity is currently not being used at all -->
 		<activity
-			android:name="org.briarproject.briar.android.sharing.BlogInvitationActivity"
+			android:name="app.kliq.lite.android.sharing.BlogInvitationActivity"
 			android:exported="false"
 			android:label="@string/blogs_sharing_invitations_title"
-			android:parentActivityName="org.briarproject.briar.android.conversation.ConversationActivity">
+			android:parentActivityName="app.kliq.lite.android.conversation.ConversationActivity">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.conversation.ConversationActivity" />
+				android:value="app.kliq.lite.android.conversation.ConversationActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.forum.CreateForumActivity"
+			android:name="app.kliq.lite.android.forum.CreateForumActivity"
 			android:exported="false"
 			android:label="@string/create_forum_title"
-			android:parentActivityName="org.briarproject.briar.android.navdrawer.NavDrawerActivity"
+			android:parentActivityName="app.kliq.lite.android.navdrawer.NavDrawerActivity"
 			android:windowSoftInputMode="adjustResize|stateAlwaysVisible">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.navdrawer.NavDrawerActivity" />
+				android:value="app.kliq.lite.android.navdrawer.NavDrawerActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.forum.ForumActivity"
+			android:name="app.kliq.lite.android.forum.ForumActivity"
 			android:exported="false"
-			android:parentActivityName="org.briarproject.briar.android.navdrawer.NavDrawerActivity"
+			android:parentActivityName="app.kliq.lite.android.navdrawer.NavDrawerActivity"
 			android:windowSoftInputMode="adjustResize|stateHidden">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.navdrawer.NavDrawerActivity" />
+				android:value="app.kliq.lite.android.navdrawer.NavDrawerActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.sharing.ShareForumActivity"
+			android:name="app.kliq.lite.android.sharing.ShareForumActivity"
 			android:exported="false"
 			android:label="@string/activity_share_toolbar_header"
-			android:parentActivityName="org.briarproject.briar.android.forum.ForumActivity"
+			android:parentActivityName="app.kliq.lite.android.forum.ForumActivity"
 			android:windowSoftInputMode="adjustResize|stateHidden">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.forum.ForumActivity" />
+				android:value="app.kliq.lite.android.forum.ForumActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.sharing.ShareBlogActivity"
+			android:name="app.kliq.lite.android.sharing.ShareBlogActivity"
 			android:exported="false"
 			android:label="@string/activity_share_toolbar_header"
-			android:parentActivityName="org.briarproject.briar.android.blog.BlogActivity"
+			android:parentActivityName="app.kliq.lite.android.blog.BlogActivity"
 			android:windowSoftInputMode="adjustResize|stateHidden">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.blog.BlogActivity" />
+				android:value="app.kliq.lite.android.blog.BlogActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.sharing.ForumSharingStatusActivity"
+			android:name="app.kliq.lite.android.sharing.ForumSharingStatusActivity"
 			android:exported="false"
 			android:label="@string/sharing_status"
-			android:parentActivityName="org.briarproject.briar.android.forum.ForumActivity">
+			android:parentActivityName="app.kliq.lite.android.forum.ForumActivity">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.forum.ForumActivity" />
+				android:value="app.kliq.lite.android.forum.ForumActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.sharing.BlogSharingStatusActivity"
+			android:name="app.kliq.lite.android.sharing.BlogSharingStatusActivity"
 			android:exported="false"
 			android:label="@string/sharing_status"
-			android:parentActivityName="org.briarproject.briar.android.blog.BlogActivity">
+			android:parentActivityName="app.kliq.lite.android.blog.BlogActivity">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.blog.BlogActivity" />
+				android:value="app.kliq.lite.android.blog.BlogActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.blog.BlogActivity"
+			android:name="app.kliq.lite.android.blog.BlogActivity"
 			android:exported="false"
-			android:parentActivityName="org.briarproject.briar.android.navdrawer.NavDrawerActivity">
+			android:parentActivityName="app.kliq.lite.android.navdrawer.NavDrawerActivity">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.navdrawer.NavDrawerActivity" />
+				android:value="app.kliq.lite.android.navdrawer.NavDrawerActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.blog.WriteBlogPostActivity"
+			android:name="app.kliq.lite.android.blog.WriteBlogPostActivity"
 			android:exported="false"
 			android:label="@string/blogs_write_blog_post"
-			android:parentActivityName="org.briarproject.briar.android.blog.BlogActivity"
+			android:parentActivityName="app.kliq.lite.android.blog.BlogActivity"
 			android:windowSoftInputMode="adjustResize|stateAlwaysVisible">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.blog.BlogActivity" />
+				android:value="app.kliq.lite.android.blog.BlogActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.blog.ReblogActivity"
+			android:name="app.kliq.lite.android.blog.ReblogActivity"
 			android:exported="false"
 			android:label="@string/blogs_reblog_button"
-			android:parentActivityName="org.briarproject.briar.android.blog.BlogActivity"
+			android:parentActivityName="app.kliq.lite.android.blog.BlogActivity"
 			android:windowSoftInputMode="adjustResize|stateHidden">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.blog.BlogActivity" />
+				android:value="app.kliq.lite.android.blog.BlogActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.contact.add.nearby.AddNearbyContactActivity"
+			android:name="app.kliq.lite.android.contact.add.nearby.AddNearbyContactActivity"
 			android:exported="false"
 			android:label="@string/add_contact_title"
-			android:parentActivityName="org.briarproject.briar.android.navdrawer.NavDrawerActivity">
+			android:parentActivityName="app.kliq.lite.android.navdrawer.NavDrawerActivity">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.navdrawer.NavDrawerActivity" />
+				android:value="app.kliq.lite.android.navdrawer.NavDrawerActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.introduction.IntroductionActivity"
+			android:name="app.kliq.lite.android.introduction.IntroductionActivity"
 			android:exported="false"
 			android:label="@string/introduction_activity_title"
-			android:parentActivityName="org.briarproject.briar.android.conversation.ConversationActivity"
+			android:parentActivityName="app.kliq.lite.android.conversation.ConversationActivity"
 			android:windowSoftInputMode="adjustResize|stateHidden">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.conversation.ConversationActivity" />
+				android:value="app.kliq.lite.android.conversation.ConversationActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.StartupFailureActivity"
+			android:name="app.kliq.lite.android.StartupFailureActivity"
 			android:excludeFromRecents="true"
 			android:exported="false"
 			android:finishOnTaskLaunch="true"
@@ -375,14 +375,14 @@
 			android:windowSoftInputMode="adjustResize|stateHidden" />
 
 		<activity
-			android:name="org.briarproject.briar.android.settings.SettingsActivity"
+			android:name="app.kliq.lite.android.settings.SettingsActivity"
 			android:exported="false"
 			android:label="@string/settings_button"
-			android:parentActivityName="org.briarproject.briar.android.navdrawer.NavDrawerActivity"
+			android:parentActivityName="app.kliq.lite.android.navdrawer.NavDrawerActivity"
 			android:permission="android.permission.READ_NETWORK_USAGE_HISTORY">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.navdrawer.NavDrawerActivity" />
+				android:value="app.kliq.lite.android.navdrawer.NavDrawerActivity" />
 			<intent-filter>
 				<action android:name="android.intent.action.MANAGE_NETWORK_USAGE" />
 				<category android:name="android.intent.category.DEFAULT" />
@@ -390,48 +390,48 @@
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.navdrawer.TransportsActivity"
+			android:name="app.kliq.lite.android.navdrawer.TransportsActivity"
 			android:exported="false"
 			android:label="@string/network_settings_title"
-			android:parentActivityName="org.briarproject.briar.android.navdrawer.NavDrawerActivity">
+			android:parentActivityName="app.kliq.lite.android.navdrawer.NavDrawerActivity">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.navdrawer.NavDrawerActivity" />
+				android:value="app.kliq.lite.android.navdrawer.NavDrawerActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.login.ChangePasswordActivity"
+			android:name="app.kliq.lite.android.login.ChangePasswordActivity"
 			android:exported="false"
 			android:label="@string/change_password"
-			android:parentActivityName="org.briarproject.briar.android.settings.SettingsActivity"
+			android:parentActivityName="app.kliq.lite.android.settings.SettingsActivity"
 			android:windowSoftInputMode="adjustResize|stateAlwaysVisible">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.settings.SettingsActivity" />
+				android:value="app.kliq.lite.android.settings.SettingsActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.test.TestDataActivity"
+			android:name="app.kliq.lite.android.test.TestDataActivity"
 			android:exported="false"
 			android:label="Create test data"
-			android:parentActivityName="org.briarproject.briar.android.settings.SettingsActivity">
+			android:parentActivityName="app.kliq.lite.android.settings.SettingsActivity">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.settings.SettingsActivity" />
+				android:value="app.kliq.lite.android.settings.SettingsActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.panic.PanicPreferencesActivity"
+			android:name="app.kliq.lite.android.panic.PanicPreferencesActivity"
 			android:exported="false"
 			android:label="@string/panic_setting"
-			android:parentActivityName="org.briarproject.briar.android.settings.SettingsActivity">
+			android:parentActivityName="app.kliq.lite.android.settings.SettingsActivity">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.settings.SettingsActivity" />
+				android:value="app.kliq.lite.android.settings.SettingsActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.panic.PanicResponderActivity"
+			android:name="app.kliq.lite.android.panic.PanicResponderActivity"
 			android:exported="true"
 			android:noHistory="true"
 			android:theme="@style/TranslucentTheme">
@@ -443,76 +443,76 @@
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.logout.ExitActivity"
+			android:name="app.kliq.lite.android.logout.ExitActivity"
 			android:exported="false"
 			android:theme="@android:style/Theme.NoDisplay" />
 
 		<activity
-			android:name=".android.logout.HideUiActivity"
+			android:name="app.kliq.lite.android.logout.HideUiActivity"
 			android:exported="false"
 			android:theme="@android:style/Theme.NoDisplay" />
 
 		<activity
-			android:name=".android.account.UnlockActivity"
+			android:name="app.kliq.lite.android.account.UnlockActivity"
 			android:exported="false"
 			android:label="@string/lock_unlock"
 			android:launchMode="singleTask" />
 
 		<activity
-			android:name=".android.contact.add.remote.AddContactActivity"
+			android:name="app.kliq.lite.android.contact.add.remote.AddContactActivity"
 			android:exported="false"
 			android:label="@string/add_contact_remotely_title_case"
 			android:windowSoftInputMode="adjustResize|stateHidden" />
 
 		<activity
-			android:name="org.briarproject.briar.android.blog.RssFeedActivity"
+			android:name="app.kliq.lite.android.blog.RssFeedActivity"
 			android:exported="false"
 			android:label="@string/blogs_rss_feeds"
-			android:parentActivityName="org.briarproject.briar.android.navdrawer.NavDrawerActivity"
+			android:parentActivityName="app.kliq.lite.android.navdrawer.NavDrawerActivity"
 			android:windowSoftInputMode="adjustResize">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.navdrawer.NavDrawerActivity" />
+				android:value="app.kliq.lite.android.navdrawer.NavDrawerActivity" />
 		</activity>
 
 		<activity
-			android:name="org.briarproject.briar.android.removabledrive.RemovableDriveActivity"
+			android:name="app.kliq.lite.android.removabledrive.RemovableDriveActivity"
 			android:exported="false"
 			android:label="@string/removable_drive_menu_title"
-			android:parentActivityName="org.briarproject.briar.android.conversation.ConversationActivity">
+			android:parentActivityName="app.kliq.lite.android.conversation.ConversationActivity">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.conversation.ConversationActivity" />
+				android:value="app.kliq.lite.android.conversation.ConversationActivity" />
 		</activity>
 
 		<activity
-			android:name=".android.contact.add.remote.PendingContactListActivity"
+			android:name="app.kliq.lite.android.contact.add.remote.PendingContactListActivity"
 			android:exported="false"
 			android:label="@string/pending_contact_requests" />
 
 		<activity
-			android:name=".android.hotspot.HotspotActivity"
+			android:name="app.kliq.lite.android.hotspot.HotspotActivity"
 			android:exported="false"
 			android:label="@string/hotspot_title" />
 
 		<activity
-			android:name=".android.contact.connect.ConnectViaBluetoothActivity"
+			android:name="app.kliq.lite.android.contact.connect.ConnectViaBluetoothActivity"
 			android:exported="false"
 			android:label="@string/connect_via_bluetooth_title"
-			android:parentActivityName="org.briarproject.briar.android.conversation.ConversationActivity">
+			android:parentActivityName="app.kliq.lite.android.conversation.ConversationActivity">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.conversation.ConversationActivity" />
+				android:value="app.kliq.lite.android.conversation.ConversationActivity" />
 		</activity>
 
 		<activity
-			android:name=".android.mailbox.MailboxActivity"
+			android:name="app.kliq.lite.android.mailbox.MailboxActivity"
 			android:exported="false"
 			android:label="@string/mailbox_settings_title"
-			android:parentActivityName="org.briarproject.briar.android.settings.SettingsActivity">
+			android:parentActivityName="app.kliq.lite.android.settings.SettingsActivity">
 			<meta-data
 				android:name="android.support.PARENT_ACTIVITY"
-				android:value="org.briarproject.briar.android.settings.SettingsActivity" />
+				android:value="app.kliq.lite.android.settings.SettingsActivity" />
 		</activity>
 
 	</application>

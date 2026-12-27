@@ -28,6 +28,9 @@ jobs:
           java-version: '17'
           cache: gradle
 
+      - name: Install Android SDK 37
+        run: sdkmanager "platforms;android-37.0" "build-tools;37.0.0"
+
       - name: Build KLIQ debug APK and release AAB
         run: ./gradlew --no-daemon --warning-mode all --stacktrace :briar-android:assembleOfficialDebug :briar-android:bundleOfficialRelease
 
@@ -38,13 +41,14 @@ jobs:
           ./gradlew --no-daemon --warning-mode all :briar-android:dependencyInsight --dependency android.arch --configuration officialDebugRuntimeClasspath || true
 
       - name: Run API/core tests
-        run: ./gradlew --no-daemon --warning-mode all :bramble-api:test :bramble-core:test
+        if: ${{ !cancelled() }}
+        run: ./gradlew --no-daemon --warning-mode all --continue :bramble-api:test :bramble-core:test :briar-api:test :briar-core:test
 
       - name: Package KLIQ outputs and source
         run: |
           mkdir -p dist
           cp briar-android/build/outputs/apk/official/debug/briar-android-official-debug.apk dist/kliq-lite-debug.apk
-          cp briar-android/build/outputs/bundle/officialRelease/briar-android-official-release.aab dist/kliq-lite-release.aab
+          cp briar-android/build/outputs/bundle/officialRelease/briar-android-official-release.aab dist/kliq-lite-release-unsigned.aab
           git archive --format=zip --output=dist/kliq-source.zip HEAD
 
       - name: Upload KLIQ build artifacts

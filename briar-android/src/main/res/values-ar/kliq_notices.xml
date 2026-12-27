@@ -1,0 +1,8 @@
+<resources>
+	<string name="kliq_credits">المساهمون وإشعارات الترخيص</string>
+	<string name="kliq_notice">نسخة مستقلة معدلة من Briar وBramble. حقوق النشر © 2011–2014 لشركة Sublime Software Ltd وللمساهمين كلٌ حسب مساهمته. الترخيص GPL الإصدار 3 أو أحدث، بلا ضمان. تتضمن مكوّن Guardian Project بموجب LGPL 2.1. التصميم: KLIO. ليست إصدارًا رسميًا من Briar.</string>
+	<string name="kliq_privacy">ملاحظات الخصوصية للنسخة التجريبية</string>
+	<string name="kliq_privacy_body">يحفظ التطبيق الحساب والسجل في مساحة خاصة. تنقل المشاركة البيانات إلى الأقران وقد تكشف وسائل النقل بيانات وصفية للاتصال. رفع التقارير معطل. هذه ليست سياسة خصوصية للإصدار العام.</string>
+	<string name="kliq_no_reports">رفع التقارير معطل في KLIQ.</string>
+	<string name="kliq_version">إصدار KLIQ: %s</string>
+</resources>

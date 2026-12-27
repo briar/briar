@@ -130,7 +130,7 @@
 				app:layout_constraintEnd_toEndOf="parent"
 				app:layout_constraintStart_toStartOf="parent"
 				app:layout_constraintTop_toBottomOf="@+id/yourLinkIcon"
-				tools:text="briar://scnsdflamslkfjgluoblmksdfbwevlewajfdlkjewwhqliafskfjhskdjhvoieiv" />
+				tools:text="kliq://scnsdflamslkfjgluoblmksdfbwevlewajfdlkjewwhqliafskfjhskdjhvoieiv" />
 
 			<Button
 				android:id="@+id/copyButton"
@@ -224,7 +224,7 @@
 				app:layout_constraintTop_toBottomOf="@+id/linkInputLayout"
 				app:layout_constraintVertical_bias="0.0" />
 
-			<org.briarproject.briar.android.view.InfoView
+			<app.kliq.lite.android.view.InfoView
 				android:id="@+id/infoView"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"

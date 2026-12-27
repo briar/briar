@@ -1,6 +1,6 @@
 package app.kliq.lite;
 
-import org.briarproject.briar.android.BriarApplicationImpl;
+import app.kliq.lite.android.BriarApplicationImpl;
 
 /**
  * KLIQ Android application entry point.

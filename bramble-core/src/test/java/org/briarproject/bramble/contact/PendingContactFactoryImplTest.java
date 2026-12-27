@@ -47,8 +47,23 @@ public class PendingContactFactoryImplTest extends BrambleMockTestCase {
 	private final long timestamp = System.currentTimeMillis();
 
 	@Test(expected = FormatException.class)
+	public void rejectsBriarSchemeEvenWithCurrentPayload() throws Exception {
+		pendingContactFactory.createPendingContact("briar://" + encodeLink(), alias);
+	}
+
+	@Test(expected = UnsupportedVersionException.class)
+	public void rejectsLegacyPayloadWithoutScheme() throws Exception {
+		pendingContactFactory.createPendingContact(encodeLink(0), alias);
+	}
+
+	@Test(expected = FormatException.class)
+	public void rejectsOverlongLink() throws Exception {
+		pendingContactFactory.createPendingContact("kliq://" + encodeLink() + "a", alias);
+	}
+
+	@Test(expected = FormatException.class)
 	public void testRejectsSyntacticallyInvalidLink() throws Exception {
-		pendingContactFactory.createPendingContact("briar://potato", alias);
+		pendingContactFactory.createPendingContact("kliq://potato", alias);
 	}
 
 	@Test
@@ -81,7 +96,7 @@ public class PendingContactFactoryImplTest extends BrambleMockTestCase {
 
 	@Test
 	public void testAcceptsValidLinkWithPrefix() throws Exception {
-		testAcceptsValidLink("briar://" + encodeLink());
+		testAcceptsValidLink("kliq://" + encodeLink());
 	}
 
 	@Test
@@ -91,7 +106,7 @@ public class PendingContactFactoryImplTest extends BrambleMockTestCase {
 
 	@Test
 	public void testAcceptsValidLinkWithPrefixAndRubbish() throws Exception {
-		testAcceptsValidLink("before briar://" + encodeLink() + " after");
+		testAcceptsValidLink("before kliq://" + encodeLink() + " after");
 	}
 
 	private void testAcceptsValidLink(String link) throws Exception {
@@ -157,6 +172,7 @@ public class PendingContactFactoryImplTest extends BrambleMockTestCase {
 		}});
 
 		String link = pendingContactFactory.createHandshakeLink(publicKey);
+		assertEquals("kliq://" + encodeLink(), link);
 		PendingContact p =
 				pendingContactFactory.createPendingContact(link, alias);
 		assertArrayEquals(idBytes, p.getId().getBytes());
