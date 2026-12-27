@@ -13,7 +13,8 @@ public interface SyncConstants {
 	/**
 	 * The current version of the sync protocol.
 	 */
-	byte PROTOCOL_VERSION = 0;
+	/** KLIQ sync-record protocol version; Briar's version 0 is rejected. */
+	byte PROTOCOL_VERSION = 1;
 
 	/**
 	 * The versions of the sync protocol this peer supports.
