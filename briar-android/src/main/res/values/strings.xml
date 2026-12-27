@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
 
-	<string name="app_name" translatable="false">Briar</string>
-	<string name="app_package" translatable="false">org.briarproject.briar.android</string>
+	<string name="app_name" translatable="false">KLIQ</string>
+	<string name="app_package" translatable="false">app.kliq.lite</string>
 
 	<!-- Setup -->
-	<string name="setup_title">Welcome to Briar</string>
+	<string name="setup_title">Welcome to KLIQ</string>
 	<string name="setup_name_explanation">Your nickname will be shown next to any content you post. You can\'t change it after creating your account.</string>
 	<string name="setup_next">Next</string>
 	<string name="setup_password_intro">Choose a Password</string>
-	<string name="setup_password_explanation">Your Briar account is stored encrypted on your device, not in the cloud. If you forget your password or uninstall Briar, there\'s no way to recover your account.\n\nChoose a long password that\'s hard to guess, such as four random words, or ten random letters, numbers and symbols.</string>
-	<string name="dnkm_doze_intro">To receive messages, Briar needs to stay connected in the background.</string>
-	<string name="dnkm_doze_explanation">To receive messages, Briar needs to stay connected in the background. Please disable battery optimizations so Briar can stay connected.</string>
+	<string name="setup_password_explanation">Your KLIQ account is stored encrypted on your device, not in the cloud. If you forget your password or uninstall KLIQ, there\'s no way to recover your account.\n\nChoose a long password that\'s hard to guess, such as four random words, or ten random letters, numbers and symbols.</string>
+	<string name="dnkm_doze_intro">To receive messages, KLIQ needs to stay connected in the background.</string>
+	<string name="dnkm_doze_explanation">To receive messages, KLIQ needs to stay connected in the background. Please disable battery optimizations so KLIQ can stay connected.</string>
 	<string name="choose_nickname">Choose your nickname</string>
 	<string name="choose_password">Choose your password</string>
 	<string name="confirm_password">Confirm your password</string>
@@ -24,45 +24,45 @@
 	<string name="more_info">More Information</string>
 	<string name="don_t_ask_again">Don\'t ask again</string>
 
-	<string name="dnkm_huawei_protected_text">Please tap the button below and make sure Briar is protected in the \"Protected Apps\" screen.</string>
-	<string name="dnkm_huawei_protected_button">Protect Briar</string>
-	<string name="dnkm_huawei_protected_help">If Briar is not added to the protected apps list, it will be unable to run in the background.</string>
-	<string name="dnkm_huawei_app_launch_text">Please tap the button below, open the \"App launch\" screen and make sure Briar is set to \"Manage manually\".</string>
-	<string name="dnkm_huawei_app_launch_help">If Briar is not set to \"Manage manually\" in the \"App launch\" screen, it will not be able to run in the background.</string>
-	<string name="dnkm_xiaomi_text">To run in the background, Briar needs to be locked to the recent apps list.</string>
-	<string name="dnkm_xiaomi_button">Protect Briar</string>
-	<string name="dnkm_xiaomi_help">If Briar is not locked to the recent apps list, it will be unable to run in the background.</string>
-	<string name="dnkm_xiaomi_dialog_body_old">1. Open the recent apps list (also called the app switcher)\n\n2. Swipe down on the image of Briar to show the padlock icon\n\n3. If the padlock is not locked, tap to lock it</string>
-	<string name="dnkm_xiaomi_dialog_body_new">1. Open the recent apps list (also called the app switcher)\n\n2. If Briar has a small image of a padlock next to its name then you don\'t need to do anything\n\n3. If there\'s no padlock, press and hold the image of Briar until the padlock button appears, then tap it</string>
-	<string name="dnkm_xiaomi_lock_apps_text">Please tap the button below to open the security settings. Tap \"Boost speed\", then tap \"Lock apps\", and make sure Briar is set to \"Locked\".</string>
-	<string name="dnkm_xiaomi_lock_apps_help">If Briar is not set to \"Locked\" in the \"Lock apps\" screen, it will be unable to run in the background.</string>
-	<string name="dnkm_warning_dozed_1">Briar was unable to run in the background</string>
+	<string name="dnkm_huawei_protected_text">Please tap the button below and make sure KLIQ is protected in the \"Protected Apps\" screen.</string>
+	<string name="dnkm_huawei_protected_button">Protect KLIQ</string>
+	<string name="dnkm_huawei_protected_help">If KLIQ is not added to the protected apps list, it will be unable to run in the background.</string>
+	<string name="dnkm_huawei_app_launch_text">Please tap the button below, open the \"App launch\" screen and make sure KLIQ is set to \"Manage manually\".</string>
+	<string name="dnkm_huawei_app_launch_help">If KLIQ is not set to \"Manage manually\" in the \"App launch\" screen, it will not be able to run in the background.</string>
+	<string name="dnkm_xiaomi_text">To run in the background, KLIQ needs to be locked to the recent apps list.</string>
+	<string name="dnkm_xiaomi_button">Protect KLIQ</string>
+	<string name="dnkm_xiaomi_help">If KLIQ is not locked to the recent apps list, it will be unable to run in the background.</string>
+	<string name="dnkm_xiaomi_dialog_body_old">1. Open the recent apps list (also called the app switcher)\n\n2. Swipe down on the image of KLIQ to show the padlock icon\n\n3. If the padlock is not locked, tap to lock it</string>
+	<string name="dnkm_xiaomi_dialog_body_new">1. Open the recent apps list (also called the app switcher)\n\n2. If KLIQ has a small image of a padlock next to its name then you don\'t need to do anything\n\n3. If there\'s no padlock, press and hold the image of KLIQ until the padlock button appears, then tap it</string>
+	<string name="dnkm_xiaomi_lock_apps_text">Please tap the button below to open the security settings. Tap \"Boost speed\", then tap \"Lock apps\", and make sure KLIQ is set to \"Locked\".</string>
+	<string name="dnkm_xiaomi_lock_apps_help">If KLIQ is not set to \"Locked\" in the \"Lock apps\" screen, it will be unable to run in the background.</string>
+	<string name="dnkm_warning_dozed_1">KLIQ was unable to run in the background</string>
 
 	<!-- Login -->
 	<string name="enter_password">Password</string>
 	<string name="try_again">Wrong password, try again</string>
 	<string name="dialog_title_cannot_check_password">Cannot Check Password</string>
-	<string name="dialog_message_cannot_check_password">Briar cannot check your password. Please try rebooting your device to solve this problem.</string>
-	<string name="sign_in_title">Sign into Briar</string>
+	<string name="dialog_message_cannot_check_password">KLIQ cannot check your password. Please try rebooting your device to solve this problem.</string>
+	<string name="sign_in_title">Sign into KLIQ</string>
 	<string name="sign_in_button">Sign In</string>
 	<string name="forgotten_password">Forgot your password?</string>
 	<string name="dialog_title_lost_password">Lost Password</string>
-	<string name="dialog_message_lost_password">Your Briar account is stored encrypted on your device, not in the cloud, so we can\'t reset your password. Would you like to delete your account and start again?\n\nCaution: Your identities, contacts and messages will be permanently lost.</string>
-	<string name="startup_failed_activity_title">Briar Startup Failure</string>
-	<string name="startup_failed_clock_error">Briar was unable to start because your device\'s clock is wrong.\n\nPlease set your device\'s clock to the right time and try again.</string>
-	<string name="startup_failed_db_error">Briar was unable to open the database containing your account, your contacts and your messages.\n\nPlease upgrade to the latest version of the app and try again, or set up a new account by choosing \'I have forgotten my password\' at the password prompt.</string>
+	<string name="dialog_message_lost_password">Your KLIQ account is stored encrypted on your device, not in the cloud, so we can\'t reset your password. Would you like to delete your account and start again?\n\nCaution: Your identities, contacts and messages will be permanently lost.</string>
+	<string name="startup_failed_activity_title">KLIQ Startup Failure</string>
+	<string name="startup_failed_clock_error">KLIQ was unable to start because your device\'s clock is wrong.\n\nPlease set your device\'s clock to the right time and try again.</string>
+	<string name="startup_failed_db_error">KLIQ was unable to open the database containing your account, your contacts and your messages.\n\nPlease upgrade to the latest version of the app and try again, or set up a new account by choosing \'I have forgotten my password\' at the password prompt.</string>
 	<string name="startup_failed_data_too_old_error">Your account was created with an old version of this app and cannot be opened with this version.\n\nYou must either reinstall the old version or set up a new account by choosing \'I have forgotten my password\' at the password prompt.</string>
 	<string name="startup_failed_data_too_new_error">Your account was created with a newer version of this app and cannot be opened with this version.\n\nPlease upgrade to the latest version and try again.</string>
-	<string name="startup_failed_service_error">Briar was unable to start a required component.\n\nPlease upgrade to the latest version of the app and try again.</string>
+	<string name="startup_failed_service_error">KLIQ was unable to start a required component.\n\nPlease upgrade to the latest version of the app and try again.</string>
 	<plurals name="expiry_warning">
-		<item quantity="one">This is a test version of Briar. Your account will expire in %d day and cannot be renewed.</item>
-		<item quantity="other">This is a test version of Briar. Your account will expire in %d days and cannot be renewed.</item>
+		<item quantity="one">This is a test version of KLIQ. Your account will expire in %d day and cannot be renewed.</item>
+		<item quantity="other">This is a test version of KLIQ. Your account will expire in %d days and cannot be renewed.</item>
 	</plurals>
 	<string name="expiry_date_reached">This software has expired.\nThank you for testing!</string>
-	<string name="download_briar">To continue using Briar, please download the latest release.</string>
+	<string name="download_briar">To continue using KLIQ, please download the latest release.</string>
 	<string name="create_new_account">You will need to create a new account, but you can use the same nickname.</string>
 	<string name="download_briar_button">Download Latest Release</string>
-	<string name="old_android_expiry_date_reached">Briar no longer runs on Android 4.\nPlease install Briar on a newer device.</string>
+	<string name="old_android_expiry_date_reached">KLIQ no longer runs on Android 4.\nPlease install KLIQ on a newer device.</string>
 	<string name="old_android_delete_account">You can tap the button below to delete your account from this device.</string>
 	<string name="delete_account_button">Delete Account</string>
 	<string name="startup_open_database">Decrypting Database…</string>
@@ -80,47 +80,47 @@
 	<string name="lock_button">Lock App</string>
 	<string name="settings_button">Settings</string>
 	<string name="sign_out_button">Sign Out</string>
-	<string name="transports_onboarding_text">Tap here to control how Briar connects to your contacts.</string>
+	<string name="transports_onboarding_text">Tap here to control how KLIQ connects to your contacts.</string>
 
 	<!-- Transports: Tor -->
 	<string name="transport_tor">Internet</string>
 	<string name="tor_device_status_online_wifi">Your phone has Internet access via Wi-Fi</string>
 	<string name="tor_device_status_online_mobile">Your phone has Internet access via mobile data</string>
 	<string name="tor_device_status_offline">Your phone does not have Internet access</string>
-	<string name="tor_plugin_status_enabling">Briar is connecting to the Internet</string>
-	<string name="tor_plugin_status_active">Briar is connected to the Internet</string>
-	<string name="tor_plugin_status_inactive">Briar can\'t connect to the Internet</string>
-	<string name="tor_plugin_status_disabled">Briar is configured not to use the Internet</string>
-	<string name="tor_plugin_status_disabled_mobile_data">Briar is configured not to use mobile data</string>
-	<string name="tor_plugin_status_disabled_battery">Briar is configured not to use the Internet when running on battery</string>
-	<string name="tor_plugin_status_disabled_country_blocked">Briar is configured not to use the Internet in this country</string>
+	<string name="tor_plugin_status_enabling">KLIQ is connecting to the Internet</string>
+	<string name="tor_plugin_status_active">KLIQ is connected to the Internet</string>
+	<string name="tor_plugin_status_inactive">KLIQ can\'t connect to the Internet</string>
+	<string name="tor_plugin_status_disabled">KLIQ is configured not to use the Internet</string>
+	<string name="tor_plugin_status_disabled_mobile_data">KLIQ is configured not to use mobile data</string>
+	<string name="tor_plugin_status_disabled_battery">KLIQ is configured not to use the Internet when running on battery</string>
+	<string name="tor_plugin_status_disabled_country_blocked">KLIQ is configured not to use the Internet in this country</string>
 
 	<!-- Transports: Wi-Fi -->
 	<string name="transport_lan">Wi-Fi</string>
 	<string name="transport_lan_long">Same Wi-Fi network</string>
 	<string name="lan_device_status_on">Your phone is connected to Wi-Fi</string>
 	<string name="lan_device_status_off">Your phone is not connected to Wi-Fi</string>
-	<string name="lan_plugin_status_enabling">Briar is connecting to the Wi-Fi network</string>
-	<string name="lan_plugin_status_active">Briar is connected to the Wi-Fi network</string>
-	<string name="lan_plugin_status_inactive">Briar can\'t connect to the Wi-Fi network</string>
-	<string name="lan_plugin_status_disabled">Briar is configured not to use the Wi-Fi network</string>
+	<string name="lan_plugin_status_enabling">KLIQ is connecting to the Wi-Fi network</string>
+	<string name="lan_plugin_status_active">KLIQ is connected to the Wi-Fi network</string>
+	<string name="lan_plugin_status_inactive">KLIQ can\'t connect to the Wi-Fi network</string>
+	<string name="lan_plugin_status_disabled">KLIQ is configured not to use the Wi-Fi network</string>
 
 	<!-- Transports: Bluetooth -->
 	<string name="transport_bt">Bluetooth</string>
 	<string name="bt_device_status_on">Your phone\'s Bluetooth is turned on</string>
 	<string name="bt_device_status_off">Your phone\'s Bluetooth is turned off</string>
-	<string name="bt_plugin_status_enabling">Briar is connecting to Bluetooth</string>
-	<string name="bt_plugin_status_active">Briar is connected to Bluetooth</string>
-	<string name="bt_plugin_status_inactive">Briar can\'t connect to Bluetooth</string>
-	<string name="bt_plugin_status_disabled">Briar is configured not to use Bluetooth</string>
+	<string name="bt_plugin_status_enabling">KLIQ is connecting to Bluetooth</string>
+	<string name="bt_plugin_status_active">KLIQ is connected to Bluetooth</string>
+	<string name="bt_plugin_status_inactive">KLIQ can\'t connect to Bluetooth</string>
+	<string name="bt_plugin_status_disabled">KLIQ is configured not to use Bluetooth</string>
 
 	<!-- Notifications -->
-	<string name="reminder_notification_title">Signed out of Briar</string>
+	<string name="reminder_notification_title">Signed out of KLIQ</string>
 	<string name="reminder_notification_text">Tap to sign back in.</string>
-	<string name="reminder_notification_channel_title">Briar Sign-in Reminder</string>
+	<string name="reminder_notification_channel_title">KLIQ Sign-in Reminder</string>
 	<string name="reminder_notification_dismiss">Dismiss</string>
-	<string name="ongoing_notification_title">Signed into Briar</string>
-	<string name="ongoing_notification_text">Touch to open Briar.</string>
+	<string name="ongoing_notification_title">Signed into KLIQ</string>
+	<string name="ongoing_notification_text">Touch to open KLIQ.</string>
 	<plurals name="private_message_notification_text">
 		<item quantity="one">New private message.</item>
 		<item quantity="other">%d new private messages.</item>
@@ -231,7 +231,7 @@
 	<string name="save_image_success">Image was saved</string>
 	<string name="save_image_error">Could not save image</string>
 	<string name="dialog_title_no_image_support">Images Unavailable</string>
-	<string name="dialog_message_no_image_support">Your contact\'s Briar does not yet support image attachments. Once they upgrade you\'ll see a different icon.</string>
+	<string name="dialog_message_no_image_support">Your contact\'s KLIQ does not yet support image attachments. Once they upgrade you\'ll see a different icon.</string>
 	<string name="dialog_title_image_support">You can now send images to this contact</string>
 	<string name="dialog_message_image_support">Tap this icon to attach images.</string>
 	<string name="messaging_too_many_attachments_toast">Only the first %d images will be sent</string>
@@ -250,10 +250,10 @@
 	<string name="contact_already_exists">Contact %s already exists</string>
 	<string name="contact_already_exists_general">Contact already exists</string>
 	<string name="qr_code_invalid">The QR code is invalid</string>
-	<string name="qr_code_too_old_1">The QR code you have scanned comes from an older version of Briar.\n\nPlease ask your contact to upgrade to the latest version and then try again.</string>
-	<string name="qr_code_too_new_1">The QR code you have scanned comes from a newer version of Briar.\n\nPlease upgrade to the latest version and then try again.</string>
-	<string name="mailbox_qr_code_for_contact">The QR code you have scanned comes from Briar Mailbox.\n\nIf you want to link a Mailbox, please choose Settings > Mailbox from the Briar menu.</string>
-	<string name="qr_code_format_unknown">The QR code you have scanned is not meant for adding a Briar contact.\n\nPlease scan the QR code shown on your contact\'s screen.</string>
+	<string name="qr_code_too_old_1">The QR code you have scanned comes from an older version of KLIQ.\n\nPlease ask your contact to upgrade to the latest version and then try again.</string>
+	<string name="qr_code_too_new_1">The QR code you have scanned comes from a newer version of KLIQ.\n\nPlease upgrade to the latest version and then try again.</string>
+	<string name="mailbox_qr_code_for_contact">The QR code you have scanned comes from KLIQ Mailbox.\n\nIf you want to link a Mailbox, please choose Settings > Mailbox from the KLIQ menu.</string>
+	<string name="qr_code_format_unknown">The QR code you have scanned is not meant for adding a KLIQ contact.\n\nPlease scan the QR code shown on your contact\'s screen.</string>
 	<string name="camera_error">Camera error</string>
 	<string name="connecting_to_device">Connecting to device\u2026</string>
 	<string name="authenticating_with_device">Authenticating with device\u2026</string>
@@ -277,7 +277,7 @@
 	<string name="add_contact_choose_a_nickname">Enter a nickname</string>
 	<string name="nickname_intro">Give your contact a nickname. Only you can see it.</string>
 	<string name="your_link">Give this link to the contact you want to add</string>
-	<string name="link_clip_label">Briar link</string>
+	<string name="link_clip_label">KLIQ link</string>
 	<string name="link_copied_toast">Link copied</string>
 	<string name="adding_contact_error">There was an error adding the contact.</string>
 	<string name="pending_contact_requests_snackbar">There are pending contact requests</string>
@@ -292,7 +292,7 @@
 	<string name="own_link_error">Enter your contact\'s link, not your own</string>
 	<string name="nickname_missing">Please enter a nickname</string>
 	<string name="invalid_link">Invalid link</string>
-	<string name="unsupported_link">This link comes from a newer version of Briar. Please upgrade to the latest version and try again.</string>
+	<string name="unsupported_link">This link comes from a newer version of KLIQ. Please upgrade to the latest version and try again.</string>
 	<string name="intent_own_link">You opened your own link. Use the one of the contact you want to add!</string>
 	<string name="missing_link">Please enter a link</string>
 	<!-- This is a numeral indicating the first step in a series of screens -->
@@ -331,7 +331,7 @@
 	<!-- Introductions -->
 
 	<string name="introduction_onboarding_title">Introduce your contacts</string>
-	<string name="introduction_onboarding_text">Introduce your contacts to each other so they can connect on Briar.</string>
+	<string name="introduction_onboarding_text">Introduce your contacts to each other so they can connect on KLIQ.</string>
 	<string name="introduction_menu_item">Make Introduction</string>
 	<string name="introduction_activity_title">Select Contact</string>
 	<string name="introduction_not_possible">You already have one introduction in progress with these contacts. Please allow for this to finish first. If you or your contacts are rarely online, this can take some time.</string>
@@ -540,7 +540,7 @@
 
 	<!-- Settings Display -->
 	<string name="pref_language_title">Language &amp; region</string>
-	<string name="pref_language_changed">This setting will take effect when you restart Briar. Please sign out and restart Briar.</string>
+	<string name="pref_language_changed">This setting will take effect when you restart KLIQ. Please sign out and restart KLIQ.</string>
 	<string name="pref_language_default">System default</string>
 	<string name="display_settings_title">Display</string>
 	<string name="pref_theme_title">Theme</string>
@@ -559,7 +559,7 @@
 	<string name="tor_network_setting_without_bridges">Use Tor network without bridges</string>
 	<string name="tor_network_setting_with_bridges">Use Tor network with bridges</string>
 	<string name="tor_network_setting_never">Don\'t connect to the Internet</string>
-	<!-- How and when Briar will connect to Tor: E.g. "Don't connect to the Internet (in China)" or "Use Tor network with bridges (in Belarus)" -->
+	<!-- How and when KLIQ will connect to Tor: E.g. "Don't connect to the Internet (in China)" or "Use Tor network with bridges (in Belarus)" -->
 	<string name="tor_network_setting_summary">Automatic: %1$s (in %2$s)</string>
 	<string name="tor_mobile_data_title">Use mobile data</string>
 	<string name="tor_only_when_charging_title">Connect to the Internet only when charging</string>
@@ -568,11 +568,11 @@
 	<!-- Settings Security and Panic -->
 	<string name="security_settings_title">Security</string>
 	<string name="pref_lock_title">App lock</string>
-	<string name="pref_lock_summary">Use the device\'s screen lock to protect Briar while signed in</string>
+	<string name="pref_lock_summary">Use the device\'s screen lock to protect KLIQ while signed in</string>
 	<string name="pref_lock_disabled_summary">To use this feature, set up a screen lock for your device</string>
 	<string name="pref_lock_timeout_title">App lock inactivity timeout</string>
 	<!-- The %s placeholder is replaced with the following time spans, e.g. 5 Minutes, 1 Hour -->
-	<string name="pref_lock_timeout_summary">When not using Briar, automatically lock it after %s</string>
+	<string name="pref_lock_timeout_summary">When not using KLIQ, automatically lock it after %s</string>
 	<!-- Will be shown in a list of lock times. Should fit into the %s of "automatically lock it after %s" -->
 	<string name="pref_lock_timeout_1">1 minute</string>
 	<!-- Will be shown in a list of lock times. Should fit into the %s of "automatically lock it after %s" -->
@@ -584,7 +584,7 @@
 	<!-- Will be shown in a list of lock times. Should fit into the %s of "automatically lock it after %s" -->
 	<string name="pref_lock_timeout_60">1 hour</string>
 	<string name="pref_lock_timeout_never">Never</string>
-	<string name="pref_lock_timeout_never_summary">Never lock Briar automatically</string>
+	<string name="pref_lock_timeout_never_summary">Never lock KLIQ automatically</string>
 
 	<string name="change_password">Change password</string>
 	<string name="current_password">Current password</string>
@@ -593,7 +593,7 @@
 	<string name="password_changed">Password has been changed.</string>
 	<string name="panic_setting">Panic button setup</string>
 	<string name="panic_setting_title">Panic button</string>
-	<string name="panic_setting_hint">Configure how Briar will react when you use a panic button app</string>
+	<string name="panic_setting_hint">Configure how KLIQ will react when you use a panic button app</string>
 	<string name="panic_app_setting_title">Panic Button App</string>
 	<string name="unknown_app">an unknown app</string>
 	<string name="panic_app_setting_summary">No app has been set</string>
@@ -602,9 +602,9 @@
 	<string name="dialog_message_connect_panic_app">Are you sure that you want to allow %1$s to trigger destructive panic button actions?</string>
 	<string name="panic_setting_destructive_action">Destructive Actions</string>
 	<string name="panic_setting_signout_title">Sign Out</string>
-	<string name="panic_setting_signout_summary">Sign out of Briar if a panic button is pressed</string>
+	<string name="panic_setting_signout_summary">Sign out of KLIQ if a panic button is pressed</string>
 	<string name="purge_setting_title">Delete Account</string>
-	<string name="purge_setting_summary">Delete your Briar account if a panic button is pressed. Caution: This will permanently delete your identities, contacts and messages</string>
+	<string name="purge_setting_summary">Delete your KLIQ account if a panic button is pressed. Caution: This will permanently delete your identities, contacts and messages</string>
 
 	<!-- Settings Notifications -->
 	<string name="notification_settings_title">Notifications</string>
@@ -633,29 +633,29 @@
 	<string name="mailbox_settings_title">Mailbox</string>
 	<string name="mailbox_setup_title">Mailbox setup</string>
 	<string name="mailbox_setup_intro">A Mailbox enables your contacts to send you messages while you are offline. The Mailbox will receive your messages and store them until you come online.\n
-		\nYou can install the Briar Mailbox app on a spare device. Keep it connected to power and Wi-Fi so it\'s always online.</string>
-	<string name="mailbox_setup_download">First, install the Mailbox app on another device by searching for \"Briar Mailbox\" on Google Play or wherever you downloaded Briar.\n
-		\nThen link your Mailbox with Briar by scanning the QR code shown by the Mailbox app.</string>
+		\nYou can install the KLIQ Mailbox app on a spare device. Keep it connected to power and Wi-Fi so it\'s always online.</string>
+	<string name="mailbox_setup_download">First, install the Mailbox app on another device by searching for \"KLIQ Mailbox\" on Google Play or wherever you downloaded KLIQ.\n
+		\nThen link your Mailbox with KLIQ by scanning the QR code shown by the Mailbox app.</string>
 	<string name="mailbox_setup_download_link">Share Download Link</string>
 	<string name="mailbox_setup_button_scan">Scan Mailbox QR code</string>
 	<string name="permission_camera_qr_denied_body">You have denied access to the camera, but scanning a QR code requires using the camera.\n\nPlease consider granting access.</string>
 	<string name="mailbox_setup_connecting">Connecting to Mailbox…</string>
 	<!-- This string is shown when connecting to a Mailbox for the first time. The placeholder will be replaced with a duration, e.g. "2 minutes". -->
 	<string name="mailbox_setup_connecting_info">This may take up to %1s</string>
-	<string name="mailbox_qr_code_too_old">The QR code you have scanned comes from an older version of Briar Mailbox.\n\nPlease upgrade Briar Mailbox to the latest version and then try again.</string>
-	<string name="mailbox_qr_code_too_new">The QR code you have scanned comes from a newer version of Briar Mailbox.\n\nPlease upgrade Briar to the latest version and then try again.</string>
-	<string name="contact_qr_code_for_mailbox">The QR code you have scanned is for adding a Briar contact.\n\nIf you want to add a contact, please go to the contact list and tap the + icon.</string>
-	<string name="mailbox_setup_qr_code_wrong_description">The QR code you have scanned does not come from Briar Mailbox.\n\nPlease open the Briar Mailbox app on your Mailbox device and scan the QR code it presents.</string>
+	<string name="mailbox_qr_code_too_old">The QR code you have scanned comes from an older version of KLIQ Mailbox.\n\nPlease upgrade KLIQ Mailbox to the latest version and then try again.</string>
+	<string name="mailbox_qr_code_too_new">The QR code you have scanned comes from a newer version of KLIQ Mailbox.\n\nPlease upgrade KLIQ to the latest version and then try again.</string>
+	<string name="contact_qr_code_for_mailbox">The QR code you have scanned is for adding a KLIQ contact.\n\nIf you want to add a contact, please go to the contact list and tap the + icon.</string>
+	<string name="mailbox_setup_qr_code_wrong_description">The QR code you have scanned does not come from KLIQ Mailbox.\n\nPlease open the KLIQ Mailbox app on your Mailbox device and scan the QR code it presents.</string>
 	<string name="mailbox_setup_already_paired_title">Mailbox already linked</string>
 	<string name="mailbox_setup_already_paired_description">Unlink the Mailbox on your other device and try again.</string>
 	<string name="mailbox_setup_io_error_title">Could not connect</string>
 	<string name="mailbox_setup_io_error_description">Ensure that both devices are connected to the Internet and try again.</string>
 	<string name="mailbox_setup_assertion_error_title">Mailbox error</string>
-	<string name="mailbox_setup_assertion_error_description">Please send feedback (with anonymous data) via the Briar app if the issue persists.</string>
+	<string name="mailbox_setup_assertion_error_description">Please send feedback (with anonymous data) via the KLIQ app if the issue persists.</string>
 	<string name="mailbox_setup_camera_error_title" translatable="false">@string/camera_error</string>
 	<string name="mailbox_setup_camera_error_description">Could not access camera. Try again, maybe after rebooting device.</string>
 	<string name="mailbox_setup_paired_title">Connected</string>
-	<string name="mailbox_setup_paired_description">Your Mailbox has been successfully linked with Briar.\n
+	<string name="mailbox_setup_paired_description">Your Mailbox has been successfully linked with KLIQ.\n
 		\nKeep your Mailbox connected to power and Wi-Fi so it\'s always online.</string>
 	<string name="tor_offline_title">Offline</string>
 	<string name="tor_offline_description">Ensure that this device is online and connections to the Internet are allowed.\n
@@ -663,10 +663,10 @@
 	<string name="tor_offline_button_check">Check connection settings</string>
 	<string name="mailbox_status_title">Mailbox status</string>
 	<string name="mailbox_status_connected_title">Mailbox is running</string>
-	<string name="mailbox_status_problem_title">Briar is having trouble connecting to the Mailbox</string>
+	<string name="mailbox_status_problem_title">KLIQ is having trouble connecting to the Mailbox</string>
 	<string name="mailbox_status_failure_title">Mailbox is unavailable</string>
-	<string name="mailbox_status_app_too_old_title">Briar is too old</string>
-	<string name="mailbox_status_app_too_old_message">Update Briar to the latest version of the app and try again.</string>
+	<string name="mailbox_status_app_too_old_title">KLIQ is too old</string>
+	<string name="mailbox_status_app_too_old_message">Update KLIQ to the latest version of the app and try again.</string>
 	<string name="mailbox_status_mailbox_too_old_title">Mailbox is too old</string>
 	<string name="mailbox_status_mailbox_too_old_message">Update your Mailbox to the latest version of the app and try again.</string>
 	<string name="mailbox_status_check_button">Check Connection</string>
@@ -677,13 +677,13 @@
 	<string name="mailbox_status_unlink_button">Unlink</string>
 	<string name="mailbox_status_unlink_dialog_title">Unlink mailbox?</string>
 	<string name="mailbox_status_unlink_dialog_question">Are you sure you want to unlink your Mailbox?</string>
-	<string name="mailbox_status_unlink_dialog_warning">If you unlink your Mailbox, you won\'t be able to receive messages while Briar is offline.</string>
+	<string name="mailbox_status_unlink_dialog_warning">If you unlink your Mailbox, you won\'t be able to receive messages while KLIQ is offline.</string>
 	<string name="mailbox_status_unlink_no_wipe_title">Your Mailbox has been unlinked</string>
 	<string name="mailbox_status_unlink_no_wipe_message">Next time you have access to your Mailbox device, please open the Mailbox app and tap the \"Unlink\" button to complete the process.\n\nIf you no longer have access to your Mailbox device, don\'t worry. Your data is encrypted so it will remain secure even if you don\'t complete the process.</string>
 	<string name="mailbox_status_unlink_success">Your Mailbox has been unlinked</string>
 
-	<string name="mailbox_error_notification_channel_title">Briar Mailbox problem</string>
-	<string name="mailbox_error_notification_title">Briar Mailbox is unavailable</string>
+	<string name="mailbox_error_notification_channel_title">KLIQ Mailbox problem</string>
+	<string name="mailbox_error_notification_title">KLIQ Mailbox is unavailable</string>
 	<string name="mailbox_error_notification_text">Tap to fix problem.</string>
 	<string name="mailbox_error_wizard_button">Fix problem</string>
 	<string name="mailbox_error_wizard_title">Mailbox troubleshooting wizard</string>
@@ -699,17 +699,17 @@
 	<string name="mailbox_error_wizard_answer1_4">I see \"Device offline\"</string>
 	<string name="mailbox_error_wizard_info1_1_1">Please unlink your Mailbox using the button below, then follow the instructions on the Mailbox device to link it again.</string>
 	<string name="mailbox_error_wizard_info_1_1_2">Please unlink your Mailbox using the button below, then scan the QR code to link it again.</string>
-	<string name="mailbox_error_wizard_info1_1_3">Please use the button below to check the connection between Briar and the Mailbox.\n\n
+	<string name="mailbox_error_wizard_info1_1_3">Please use the button below to check the connection between KLIQ and the Mailbox.\n\n
 		If the connection fails again:\n
-		\u2022 Check that the Mailbox and Briar apps are updated to the latest version.\n
-		\u2022 Restart your Mailbox and Briar devices and try again.</string>
-	<string name="mailbox_error_wizard_info1_1_4">Check that the mailbox device is properly connected to the Internet.\n\nCheck that the clock on the Mailbox device shows the right time, date and timezone.\n\nCheck that the Mailbox and Briar apps are updated to the latest version.\n\nRestart your Mailbox and Briar devices and try again.</string>
+		\u2022 Check that the Mailbox and KLIQ apps are updated to the latest version.\n
+		\u2022 Restart your Mailbox and KLIQ devices and try again.</string>
+	<string name="mailbox_error_wizard_info1_1_4">Check that the mailbox device is properly connected to the Internet.\n\nCheck that the clock on the Mailbox device shows the right time, date and timezone.\n\nCheck that the Mailbox and KLIQ apps are updated to the latest version.\n\nRestart your Mailbox and KLIQ devices and try again.</string>
 	<string name="mailbox_error_wizard_info2">Please come back to this screen when you have access to the device.</string>
 	<string name="mailbox_error_wizard_info3">Please unlink your mailbox using the button below.\n\nAfter unlinking your old Mailbox, you can set up a new Mailbox at any time.</string>
 
 	<!-- About -->
 	<string name="about_title">About</string>
-	<string name="briar_version">Briar version: %s</string>
+	<string name="briar_version">KLIQ version: %s</string>
 	<string name="tor_version">Tor version: %s</string>
 	<string name="links">Links</string>
 	<string name="briar_website">\u2022 <a href="">Website</a></string>
@@ -736,7 +736,7 @@
 	<!-- Settings Actions -->
 	<string name="pref_category_actions">Actions</string>
 	<string name="share_app_link">Share download link</string>
-	<string name="share_app_link_text">Download Briar at %s</string>
+	<string name="share_app_link_text">Download KLIQ at %s</string>
 	<string name="send_feedback">Send feedback</string>
 
 	<!-- Link Warning -->
@@ -746,10 +746,10 @@
 	<string name="link_warning_open_link">Open Link</string>
 
 	<!-- Crash Reporter -->
-	<string name="crash_report_title">Briar Crash Report</string>
-	<string name="briar_crashed">Sorry, Briar has crashed</string>
+	<string name="crash_report_title">KLIQ Crash Report</string>
+	<string name="briar_crashed">Sorry, KLIQ has crashed</string>
 	<string name="not_your_fault">This is not your fault.</string>
-	<string name="please_send_report">Please help us build a better Briar by sending us a crash report.</string>
+	<string name="please_send_report">Please help us build a better KLIQ by sending us a crash report.</string>
 	<string name="report_is_encrypted">We promise that the report is encrypted and sent securely.</string>
 	<string name="feedback_title">Feedback</string>
 	<string name="describe_crash">Describe what happened (optional)</string>
@@ -774,75 +774,75 @@
 	<string name="close">Close</string>
 	<string name="dev_report_sending">Sending feedback…</string>
 	<string name="dev_report_sent">Feedback sent</string>
-	<string name="dev_report_saved">Report saved. It will be sent the next time you log into Briar.</string>
+	<string name="dev_report_saved">Report saved. It will be sent the next time you log into KLIQ.</string>
 	<string name="dev_report_error">Error: Sending report failed</string>
 
 	<!-- Sign Out -->
-	<string name="progress_title_logout">Signing out of Briar…</string>
+	<string name="progress_title_logout">Signing out of KLIQ…</string>
 
 	<!-- Screen Filters & Tapjacking -->
 	<string name="screen_filter_title">Screen overlay detected</string>
-	<string name="screen_filter_body">Another app is drawing on top of Briar. To protect your security, Briar will not respond to touches when another app is drawing on top.\n\nThe following apps might be drawing on top:\n\n%1$s</string>
-	<string name="screen_filter_body_api_30">Another app is drawing on top of Briar. To protect your security, Briar will not respond to touches when another app is drawing on top.\n\nReview apps below to find the responsible app.</string>
+	<string name="screen_filter_body">Another app is drawing on top of KLIQ. To protect your security, KLIQ will not respond to touches when another app is drawing on top.\n\nThe following apps might be drawing on top:\n\n%1$s</string>
+	<string name="screen_filter_body_api_30">Another app is drawing on top of KLIQ. To protect your security, KLIQ will not respond to touches when another app is drawing on top.\n\nReview apps below to find the responsible app.</string>
 	<string name="screen_filter_allow">Allow these apps to draw on top</string>
 	<string name="screen_filter_review_apps">Review apps</string>
 
 	<!-- Permission Requests -->
 	<string name="permission_camera_title">Camera permission</string>
-	<string name="permission_camera_request_body">To scan the QR code, Briar needs access to the camera.</string>
+	<string name="permission_camera_request_body">To scan the QR code, KLIQ needs access to the camera.</string>
 	<string name="permission_location_title">Location permission</string>
 	<string name="permission_nearby_devices_title">Nearby devices permission</string>
-	<string name="permission_location_request_body">To discover Bluetooth devices, Briar needs permission to access your location.\n\nBriar does not store your location or share it with anyone.</string>
+	<string name="permission_location_request_body">To discover Bluetooth devices, KLIQ needs permission to access your location.\n\nKLIQ does not store your location or share it with anyone.</string>
 	<string name="permission_camera_location_title">Camera and location</string>
-	<string name="permission_camera_location_request_body">To scan the QR code, Briar needs access to the camera.\n\nTo discover Bluetooth devices, Briar needs permission to access your location.\n\nBriar does not store your location or share it with anyone.</string>
+	<string name="permission_camera_location_request_body">To scan the QR code, KLIQ needs access to the camera.\n\nTo discover Bluetooth devices, KLIQ needs permission to access your location.\n\nKLIQ does not store your location or share it with anyone.</string>
 	<string name="permission_camera_bluetooth_title">Camera and nearby devices</string>
-	<string name="permission_camera_bluetooth_request_body">To scan the QR code, Briar needs access to the camera.\n\nTo discover Bluetooth devices, Briar needs permission to find and connect to nearby devices.</string>
+	<string name="permission_camera_bluetooth_request_body">To scan the QR code, KLIQ needs access to the camera.\n\nTo discover Bluetooth devices, KLIQ needs permission to find and connect to nearby devices.</string>
 	<string name="permission_camera_denied_body">You have denied access to the camera, but adding contacts requires using the camera.\n\nPlease consider granting access.</string>
-	<string name="permission_location_denied_body">You have denied access to your location, but Briar needs this permission to discover Bluetooth devices.\n\nPlease consider granting access.</string>
+	<string name="permission_location_denied_body">You have denied access to your location, but KLIQ needs this permission to discover Bluetooth devices.\n\nPlease consider granting access.</string>
 	<string name="permission_location_setting_title">Location setting</string>
 	<string name="permission_location_setting_body">Your device\'s location setting must be turned on to find other devices via Bluetooth. Please enable location to continue. You can disable it again afterwards.</string>
 	<string name="permission_location_setting_hotspot_body">Your device\'s location setting must be turned on to create a Wi-Fi hotspot. Please enable location to continue. You can disable it again afterwards.</string>
 	<string name="permission_location_setting_button">Enable location</string>
 	<string name="permission_bluetooth_title">Nearby devices permission</string>
-	<string name="permission_bluetooth_body">To use Bluetooth communication, Briar needs permission to find and connect to nearby devices.</string>
-	<string name="permission_bluetooth_denied_body">You have denied access to nearby devices, but Briar needs this permission to use Bluetooth.\n\nPlease consider granting access.</string>
+	<string name="permission_bluetooth_body">To use Bluetooth communication, KLIQ needs permission to find and connect to nearby devices.</string>
+	<string name="permission_bluetooth_denied_body">You have denied access to nearby devices, but KLIQ needs this permission to use Bluetooth.\n\nPlease consider granting access.</string>
 	<string name="permission_network_title">Nearby devices permission</string>
-	<string name="permission_network_body">To use Wi-Fi network communication, Briar needs permission to find and connect to nearby devices.</string>
-	<string name="permission_network_denied_body">You have denied access to nearby devices, but Briar needs this permission to use Wi-Fi network communication.\n\nPlease consider granting access.</string>
+	<string name="permission_network_body">To use Wi-Fi network communication, KLIQ needs permission to find and connect to nearby devices.</string>
+	<string name="permission_network_denied_body">You have denied access to nearby devices, but KLIQ needs this permission to use Wi-Fi network communication.\n\nPlease consider granting access.</string>
 
 	<string name="qr_code">QR code</string>
 	<string name="show_qr_code_fullscreen">Show QR code fullscreen</string>
 
 	<!-- App Locking -->
-	<string name="lock_unlock">Unlock Briar</string>
-	<string name="lock_unlock_verbose">Enter your device PIN, pattern or password to unlock Briar</string>
+	<string name="lock_unlock">Unlock KLIQ</string>
+	<string name="lock_unlock_verbose">Enter your device PIN, pattern or password to unlock KLIQ</string>
 	<string name="lock_unlock_fingerprint_description">Touch your fingerprint sensor with the registered finger to continue</string>
 	<string name="lock_unlock_password">Use Password</string>
-	<string name="lock_is_locked">Briar is locked</string>
+	<string name="lock_is_locked">KLIQ is locked</string>
 	<string name="lock_tap_to_unlock">Tap to unlock</string>
 
 	<!-- Connections Screen -->
-	<string name="transports_help_text">Briar can connect to your contacts via the Internet, Wi-Fi or Bluetooth.\n\nAll Internet connections go through the Tor network for privacy.\n\nIf a contact can be reached by multiple methods, Briar uses them in parallel.</string>
+	<string name="transports_help_text">KLIQ can connect to your contacts via the Internet, Wi-Fi or Bluetooth.\n\nAll Internet connections go through the Tor network for privacy.\n\nIf a contact can be reached by multiple methods, KLIQ uses them in parallel.</string>
 
 	<!-- Share app offline -->
 	<string name="hotspot_title">Share this app offline</string>
 	<string name="hotspot_intro">Share this app with someone nearby without an Internet connection by using your phone\'s Wi-Fi.
-		\n\nYour phone will start a Wi-Fi hotspot. People nearby can connect to the hotspot and download the Briar app from your phone.</string>
+		\n\nYour phone will start a Wi-Fi hotspot. People nearby can connect to the hotspot and download the KLIQ app from your phone.</string>
 	<string name="hotspot_button_start_sharing">Start hotspot</string>
 	<string name="hotspot_button_stop_sharing">Stop hotspot</string>
 	<string name="hotspot_progress_text_start">Setting up hotspot…</string>
 	<string name="hotspot_notification_channel_title">Wi-Fi hotspot</string>
-	<string name="hotspot_notification_title">Sharing Briar offline</string>
+	<string name="hotspot_notification_title">Sharing KLIQ offline</string>
 	<string name="hotspot_button_connected">Next</string>
 
-	<string name="permission_hotspot_location_request_body">To create a Wi-Fi hotspot, Briar needs permission to access your location.\n\nBriar does not store your location or share it with anyone.</string>
-	<string name="permission_hotspot_location_request_precise_body">To create a Wi-Fi hotspot, Briar needs permission to access your precise location.\n\nBriar does not store your location or share it with anyone.</string>
-	<string name="permission_hotspot_location_denied_body">You have denied access to your location, but Briar needs this permission to create a Wi-Fi hotspot.\n\nPlease consider granting access.</string>
-	<string name="permission_hotspot_location_denied_precise_body">You have denied access to your precise location, but Briar needs this permission to create a Wi-Fi hotspot.\n\nPlease consider granting access.</string>
-	<string name="permission_hotspot_nearby_wifi_request_body">To create a Wi-Fi hotspot, Briar needs permission to access nearby devices.</string>
-	<string name="permission_hotspot_nearby_wifi_denied_body">You have denied access to nearby devices, but Briar needs this permission to create a Wi-Fi hotspot.\n\nPlease consider granting access.</string>
+	<string name="permission_hotspot_location_request_body">To create a Wi-Fi hotspot, KLIQ needs permission to access your location.\n\nKLIQ does not store your location or share it with anyone.</string>
+	<string name="permission_hotspot_location_request_precise_body">To create a Wi-Fi hotspot, KLIQ needs permission to access your precise location.\n\nKLIQ does not store your location or share it with anyone.</string>
+	<string name="permission_hotspot_location_denied_body">You have denied access to your location, but KLIQ needs this permission to create a Wi-Fi hotspot.\n\nPlease consider granting access.</string>
+	<string name="permission_hotspot_location_denied_precise_body">You have denied access to your precise location, but KLIQ needs this permission to create a Wi-Fi hotspot.\n\nPlease consider granting access.</string>
+	<string name="permission_hotspot_nearby_wifi_request_body">To create a Wi-Fi hotspot, KLIQ needs permission to access nearby devices.</string>
+	<string name="permission_hotspot_nearby_wifi_denied_body">You have denied access to nearby devices, but KLIQ needs this permission to create a Wi-Fi hotspot.\n\nPlease consider granting access.</string>
 	<string name="wifi_settings_title">Wi-Fi setting</string>
-	<string name="wifi_settings_request_enable_body">To create a Wi-Fi hotspot, Briar needs to use Wi-Fi. Please enable it.</string>
+	<string name="wifi_settings_request_enable_body">To create a Wi-Fi hotspot, KLIQ needs to use Wi-Fi. Please enable it.</string>
 
 	<string name="hotspot_tab_manual">Manual</string>
 	<!-- The placeholder to be inserted into the string 'hotspot_manual_wifi': People can connect by %s -->
@@ -850,9 +850,9 @@
 
 	<!-- Wi-Fi setup -->
 	<!-- The %s placeholder will be replaced with the translation of 'hotspot_scanning_a_qr_code' -->
-	<string name="hotspot_manual_wifi">Your phone is providing a Wi-Fi hotspot. People who want to download Briar can connect to the hotspot by adding it in their device\'s Wi-Fi settings using the details below or by %s. When they have connected to the hotspot, press \'Next\'.</string>
+	<string name="hotspot_manual_wifi">Your phone is providing a Wi-Fi hotspot. People who want to download KLIQ can connect to the hotspot by adding it in their device\'s Wi-Fi settings using the details below or by %s. When they have connected to the hotspot, press \'Next\'.</string>
 	<string name="hotspot_manual_wifi_ssid">Network name</string>
-	<string name="hotspot_qr_wifi">Your phone is providing a Wi-Fi hotspot. People who want to download Briar can connect to the hotspot by scanning this QR code. When they have connected to the hotspot, press \'Next\'.</string>
+	<string name="hotspot_qr_wifi">Your phone is providing a Wi-Fi hotspot. People who want to download KLIQ can connect to the hotspot by scanning this QR code. When they have connected to the hotspot, press \'Next\'.</string>
 	<string name="hotspot_no_peers_connected">No devices connected</string>
 	<plurals name="hotspot_peers_connected">
 		<item quantity="one">%s device connected</item>
@@ -861,14 +861,14 @@
 
 	<!-- Download link -->
 	<!-- The %s placeholder will be replaced with the translation of 'hotspot_scanning_a_qr_code' -->
-	<string name="hotspot_manual_site">Your phone is providing a Wi-Fi hotspot. People who are connected to the hotspot can download Briar by typing the following link in a web browser or %s.</string>
+	<string name="hotspot_manual_site">Your phone is providing a Wi-Fi hotspot. People who are connected to the hotspot can download KLIQ by typing the following link in a web browser or %s.</string>
 	<string name="hotspot_manual_site_address">Address (URL)</string>
-	<string name="hotspot_qr_site">Your phone is providing a Wi-Fi hotspot. People who are connected to the hotspot can download Briar by scanning this QR code.</string>
+	<string name="hotspot_qr_site">Your phone is providing a Wi-Fi hotspot. People who are connected to the hotspot can download KLIQ by scanning this QR code.</string>
 
-	<!-- e.g. Download Briar 1.2.20 -->
-	<string name="website_download_title_1">Download Briar %s</string>
-	<string name="website_download_intro_1">Someone nearby shared Briar with you.</string>
-	<string name="website_download_button">Download Briar</string>
+	<!-- e.g. Download KLIQ 1.2.20 -->
+	<string name="website_download_title_1">Download KLIQ %s</string>
+	<string name="website_download_intro_1">Someone nearby shared KLIQ with you.</string>
+	<string name="website_download_button">Download KLIQ</string>
 	<string name="website_download_outro">After the download is complete, open the downloaded file and install it.</string>
 	<string name="website_troubleshooting_title">Troubleshooting</string>
 	<string name="website_troubleshooting_1">If you cannot download the app, try it with a different web browser app.</string>
@@ -878,14 +878,14 @@
 	<string name="hotspot_help_wifi_title">Problems with connecting to Wi-Fi:</string>
 	<string name="hotspot_help_wifi_1">Try disabling and re-enabling Wi-Fi on both phones and try again.</string>
 	<string name="hotspot_help_wifi_2">If your phone complains that the Wi-Fi has no Internet, tell it that you want to stay connected anyway.</string>
-	<string name="hotspot_help_wifi_3">Restart the phone which is running the Wi-Fi hotspot, then start Briar and try sharing again.</string>
+	<string name="hotspot_help_wifi_3">Restart the phone which is running the Wi-Fi hotspot, then start KLIQ and try sharing again.</string>
 	<string name="hotspot_help_site_title">Problems visiting the local website:</string>
 	<string name="hotspot_help_site_1">Double check that you entered the address exactly as shown. A small error can make it fail.</string>
 	<string name="hotspot_help_site_2">Ensure that your phone is still connected to the correct Wi-Fi (see above) when you try to access the site.</string>
 	<string name="hotspot_help_site_3">If you have a firewall app, check that it isn\'t blocking access.</string>
-	<string name="hotspot_help_site_4">If you can visit the site, but not download the Briar app, try it with a different web browser app.</string>
+	<string name="hotspot_help_site_4">If you can visit the site, but not download the KLIQ app, try it with a different web browser app.</string>
 	<string name="hotspot_help_fallback_title">Nothing works?</string>
-	<string name="hotspot_help_fallback_intro">You can try to save the app as an .apk file to share in some other way. Once the file has been transferred to the other device, it can be used to install Briar.
+	<string name="hotspot_help_fallback_intro">You can try to save the app as an .apk file to share in some other way. Once the file has been transferred to the other device, it can be used to install KLIQ.
 		\n\nTip: For sharing via Bluetooth, you might need to rename the file to end with .zip first.</string>
 	<string name="hotspot_help_fallback_button">Save app</string>
 
@@ -896,7 +896,7 @@
 	<string name="hotspot_error_start_callback_failed_unknown">Hotspot failed to start with an unknown error, reason %d</string>
 	<string name="hotspot_error_start_callback_no_group_info">Hotspot failed to start: no group info</string>
 	<string name="hotspot_error_web_server_start">Error starting web server</string>
-	<string name="hotspot_error_web_server_serve">Error presenting website.\n\nPlease send feedback (with anonymous data) via the Briar app if the issue persists.</string>
+	<string name="hotspot_error_web_server_serve">Error presenting website.\n\nPlease send feedback (with anonymous data) via the KLIQ app if the issue persists.</string>
 	<string name="hotspot_flag_test">Warning: This app was installed with Android Studio and can NOT be installed on another device.</string>
 	<string name="hotspot_error_framework_busy">Unable to start the hotspot.\n\nIf you have another hotspot running or are sharing your Internet connection via Wi-Fi, try stopping that and try again afterwards.</string>
 
@@ -904,13 +904,13 @@
 	<!-- Transfer Data via Removable Drives -->
 
 	<string name="removable_drive_menu_title">Connect via Removable Drive</string>
-	<string name="removable_drive_intro">If you can\'t connect to your contact via the Internet, Wi-Fi or Bluetooth, Briar can also transfer messages on a removable drive such as a USB stick or an SD card.</string>
-	<string name="removable_drive_explanation">If you can\'t connect to your contact via the Internet, Wi-Fi or Bluetooth, Briar can also transfer messages on a removable drive such as a USB stick or an SD card.\n\nWhen you use the \"Send Data\" button, any data that\'s waiting to be sent to the contact will be written to the removable drive. This includes private messages, attachments, blogs, forums and private groups.\n\nEverything will be encrypted before it is written to the removable drive.\n\nWhen your contact receives the removable drive, they can use the \"Receive Data\" button to import the messages into Briar.</string>
+	<string name="removable_drive_intro">If you can\'t connect to your contact via the Internet, Wi-Fi or Bluetooth, KLIQ can also transfer messages on a removable drive such as a USB stick or an SD card.</string>
+	<string name="removable_drive_explanation">If you can\'t connect to your contact via the Internet, Wi-Fi or Bluetooth, KLIQ can also transfer messages on a removable drive such as a USB stick or an SD card.\n\nWhen you use the \"Send Data\" button, any data that\'s waiting to be sent to the contact will be written to the removable drive. This includes private messages, attachments, blogs, forums and private groups.\n\nEverything will be encrypted before it is written to the removable drive.\n\nWhen your contact receives the removable drive, they can use the \"Receive Data\" button to import the messages into KLIQ.</string>
 	<string name="removable_drive_title_send">Send data</string>
 	<string name="removable_drive_title_receive">Receive data</string>
 	<string name="removable_drive_send_intro">Tap the button below to create a new file containing the encrypted messages. You can choose where the file will be saved.\n\nIf you want to save the file on a removable drive, insert the drive now.</string>
 	<string name="removable_drive_send_no_data">There are currently no messages waiting to be sent to this contact.</string>
-	<string name="removable_drive_send_not_supported">This contact is using an old version of Briar or an old device which does not support this feature.</string>
+	<string name="removable_drive_send_not_supported">This contact is using an old version of KLIQ or an old device which does not support this feature.</string>
 	<string name="removable_drive_send_button">Choose file for export</string>
 	<string name="removable_drive_ongoing">Please wait for ongoing task to complete</string>
 	<string name="removable_drive_receive_intro">Tap the button below to choose the file that your contact sent you.\n\nIf the file is on a removable drive, insert the drive now.</string>
@@ -920,9 +920,9 @@
 	<string name="removable_drive_success_receive_title">Import successful</string>
 	<string name="removable_drive_success_receive_text">All encrypted messages contained in this file have been received.</string>
 	<string name="removable_drive_error_send_title">Error exporting data</string>
-	<string name="removable_drive_error_send_text">There was an error writing data to the file.\n\nIf you are using a removable drive, ensure that it is properly inserted and try again.\n\nIf the error persists, please send feedback to let the Briar team know about the issue.</string>
+	<string name="removable_drive_error_send_text">There was an error writing data to the file.\n\nIf you are using a removable drive, ensure that it is properly inserted and try again.\n\nIf the error persists, please send feedback to let the KLIQ team know about the issue.</string>
 	<string name="removable_drive_error_receive_title">Error importing data</string>
-	<string name="removable_drive_error_receive_text">The selected file did not contain anything that Briar could recognize.\n\nPlease check that you chose the right file.\n\nIf your contact created the file more than 28 days ago, Briar will not be able to recognize it.</string>
+	<string name="removable_drive_error_receive_text">The selected file did not contain anything that KLIQ could recognize.\n\nPlease check that you chose the right file.\n\nIf your contact created the file more than 28 days ago, KLIQ will not be able to recognize it.</string>
 
 
 	<!-- Screenshots -->
@@ -936,7 +936,7 @@
 	<!-- This is a message to be used in screenshots. Please use the same translation for Bob! -->
 	<string name="screenshot_message_1">Hi Bob!</string>
 	<!-- This is a message to be used in screenshots. Please use the same translation for Alice! -->
-	<string name="screenshot_message_2">Hi Alice! Thanks for telling me about Briar!</string>
+	<string name="screenshot_message_2">Hi Alice! Thanks for telling me about KLIQ!</string>
 	<!-- This is a message to be used in screenshots. -->
 	<string name="screenshot_message_3">No problem, hope you like it 😀</string>
 
