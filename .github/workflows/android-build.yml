@@ -42,7 +42,7 @@ jobs:
           git archive --format=zip --output=dist/kliq-source.zip HEAD
 
       - name: Upload KLIQ build artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: kliq-android-build
           path: dist/
