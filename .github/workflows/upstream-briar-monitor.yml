@@ -151,15 +151,4 @@ jobs:
               core.notice(`Review issue already exists: #${duplicate.number}`);
             }
 
-            const baseline = await github.rest.repos.getContent({
-              owner, repo, path: baselinePath, ref: context.ref.replace('refs/heads/', '')
-            });
-            await github.rest.repos.createOrUpdateFileContents({
-              owner, repo, path: baselinePath,
-              message: `chore: record reviewed Briar upstream baseline ${head.slice(0, 7)}`,
-              content: Buffer.from(head + '\n').toString('base64'),
-              sha: baseline.data.sha,
-              branch: context.ref.replace('refs/heads/', '')
-            });
-
             core.notice(`Created or confirmed upstream review for ${commits.length} commits and advanced baseline to ${head}.`);
