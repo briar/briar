@@ -40,6 +40,9 @@ public interface BlogManager {
 	@Nullable byte[] getPostMedia(MessageId id) throws DbException;
 	@Nullable String getPostMediaType(MessageId id) throws DbException;
 
+	@Nullable
+	String getPostMediaType(Transaction txn, MessageId id) throws DbException;
+
 	/**
 	 * Adds the given {@link Blog}.
 	 */

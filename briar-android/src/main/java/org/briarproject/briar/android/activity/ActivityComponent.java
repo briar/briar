@@ -19,6 +19,8 @@ import org.briarproject.briar.android.blog.RssFeedImportFailedDialogFragment;
 import org.briarproject.briar.android.blog.RssFeedImportFragment;
 import org.briarproject.briar.android.blog.RssFeedManageFragment;
 import org.briarproject.briar.android.blog.WriteBlogPostActivity;
+import org.briarproject.briar.android.story.StoryComposerActivity;
+import org.briarproject.briar.android.story.StoryViewerActivity;
 import org.briarproject.briar.android.contact.ContactListFragment;
 import org.briarproject.briar.android.contact.add.nearby.AddNearbyContactActivity;
 import org.briarproject.briar.android.contact.add.nearby.AddNearbyContactErrorFragment;
@@ -124,6 +126,10 @@ public interface ActivityComponent {
 	void inject(ForumActivity activity);
 	void inject(BlogActivity activity);
 	void inject(WriteBlogPostActivity activity);
+
+	void inject(StoryComposerActivity activity);
+
+	void inject(StoryViewerActivity activity);
 	void inject(BlogFragment fragment);
 	void inject(BlogPostFragment fragment);
 	void inject(ReblogFragment fragment);

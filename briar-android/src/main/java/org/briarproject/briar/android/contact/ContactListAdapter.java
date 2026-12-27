@@ -4,9 +4,14 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import org.briarproject.bramble.api.Consumer;
+import org.briarproject.bramble.api.contact.ContactId;
 import org.briarproject.briar.R;
 import org.briarproject.nullsafety.NotNullByDefault;
 import org.briarproject.nullsafety.NullSafety;
+
+import java.util.Collections;
+import java.util.Set;
 
 import androidx.recyclerview.widget.DiffUtil.ItemCallback;
 import androidx.recyclerview.widget.ListAdapter;
@@ -17,10 +22,21 @@ public class ContactListAdapter extends
 
 	protected final OnContactClickListener<ContactListItem> listener;
 
+	private final Consumer<ContactId> storyListener;
+	private Set<ContactId> stories = Collections.emptySet();
+
 	public ContactListAdapter(
-			OnContactClickListener<ContactListItem> listener) {
+			OnContactClickListener<ContactListItem> listener,
+			Consumer<ContactId> storyListener) {
 		super(new ContactListCallback());
 		this.listener = listener;
+		this.storyListener = storyListener;
+	}
+
+	void setStories(Set<ContactId> stories) {
+		if (this.stories.equals(stories)) return;
+		this.stories = stories;
+		notifyDataSetChanged();
 	}
 
 	@NotNullByDefault
@@ -68,6 +84,10 @@ public class ContactListAdapter extends
 	@Override
 	public void onBindViewHolder(ContactListItemViewHolder viewHolder,
 			int position) {
-		viewHolder.bind(getItem(position), listener);
+		ContactListItem item = getItem(position);
+		viewHolder.bind(item, listener);
+		ContactId c = item.getContact().getId();
+		viewHolder.bindStory(stories.contains(c) ?
+				() -> storyListener.accept(c) : null);
 	}
 }

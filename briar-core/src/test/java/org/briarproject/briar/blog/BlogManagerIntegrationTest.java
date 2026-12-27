@@ -8,6 +8,7 @@ import org.briarproject.briar.api.blog.BlogCommentHeader;
 import org.briarproject.briar.api.blog.BlogManager;
 import org.briarproject.briar.api.blog.BlogPost;
 import org.briarproject.briar.api.blog.BlogPostHeader;
+import org.briarproject.briar.api.blog.StoryData;
 import org.briarproject.briar.test.BriarIntegrationTest;
 import org.briarproject.briar.test.BriarIntegrationTestComponent;
 import org.briarproject.briar.test.DaggerBriarIntegrationTestComponent;
@@ -493,6 +494,25 @@ public class BlogManagerIntegrationTest
 				assertArrayEquals(data, blogManager0.getPostMedia(root));
 			}
 		}
+	}
+
+	@Test
+	public void testStorySync() throws Exception {
+		StoryData story = new StoryData();
+		story.title = "song";
+		story.audio = getRandomBytes(40 * 1024);
+		byte[] data = story.encode();
+		blogManager0.addLocalMediaPost(blog0.getId(),
+				c0.getClock().currentTimeMillis(), author0, "",
+				StoryData.MIME, data);
+		// two media parts and the post
+		sync0To1(3, true);
+
+		BlogPostHeader header = blogManager1.getPostHeaders(blog0.getId())
+				.iterator().next();
+		assertEquals(StoryData.MIME,
+				blogManager1.getPostMediaType(header.getId()));
+		assertArrayEquals(data, blogManager1.getPostMedia(header.getId()));
 	}
 
 	@Test

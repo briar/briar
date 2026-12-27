@@ -21,6 +21,7 @@ import org.briarproject.briar.api.blog.Blog;
 import org.briarproject.briar.api.blog.BlogCommentHeader;
 import org.briarproject.briar.api.blog.BlogManager;
 import org.briarproject.briar.api.blog.BlogPostHeader;
+import org.briarproject.briar.api.blog.StoryData;
 import org.briarproject.briar.util.HtmlUtils;
 import org.briarproject.nullsafety.NotNullByDefault;
 
@@ -88,11 +89,20 @@ abstract class BaseViewModel extends DbViewModel implements EventListener {
 		List<BlogPostItem> items = new ArrayList<>(headers.size());
 		start = now();
 		for (BlogPostHeader h : headers) {
+			// Stories are shown in the story viewer, not as posts
+			if (isStory(txn, h)) continue;
 			BlogPostItem item = getItem(txn, h);
 			items.add(item);
 		}
 		logDuration(LOG, "Loading bodies", start);
 		return items;
+	}
+
+	@DatabaseExecutor
+	private boolean isStory(Transaction txn, BlogPostHeader h)
+			throws DbException {
+		return !(h instanceof BlogCommentHeader) && StoryData.MIME.equals(
+				blogManager.getPostMediaType(txn, h.getId()));
 	}
 
 	@DatabaseExecutor
@@ -155,6 +165,7 @@ abstract class BaseViewModel extends DbViewModel implements EventListener {
 
 	protected void onBlogPostAdded(BlogPostHeader header, boolean local) {
 		runOnDbThread(true, txn -> {
+			if (isStory(txn, header)) return;
 			BlogPostItem item = getItem(txn, header);
 			txn.attach(() -> onBlogPostItemAdded(item, local));
 		}, this::handleException);

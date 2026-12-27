@@ -1,5 +1,6 @@
 package org.briarproject.briar.android.contact;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -11,6 +12,9 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
 
 import org.briarproject.bramble.api.contact.ContactId;
+import org.briarproject.bramble.api.db.DatabaseExecutor;
+import org.briarproject.bramble.api.db.DbException;
+import org.briarproject.bramble.api.db.TransactionManager;
 import org.briarproject.briar.R;
 import org.briarproject.briar.android.activity.ActivityComponent;
 import org.briarproject.briar.android.contact.add.nearby.AddNearbyContactActivity;
@@ -18,10 +22,20 @@ import org.briarproject.briar.android.contact.add.remote.AddContactActivity;
 import org.briarproject.briar.android.contact.add.remote.PendingContactListActivity;
 import org.briarproject.briar.android.conversation.ConversationActivity;
 import org.briarproject.briar.android.fragment.BaseFragment;
+import org.briarproject.briar.android.story.Stories;
+import org.briarproject.briar.android.story.StoryViewerActivity;
 import org.briarproject.briar.android.util.BriarSnackbarBuilder;
 import org.briarproject.briar.android.view.BriarRecyclerView;
+import org.briarproject.briar.api.blog.BlogManager;
 import org.briarproject.nullsafety.MethodsNotNullByDefault;
 import org.briarproject.nullsafety.ParametersNotNullByDefault;
+
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.Executor;
+import java.util.logging.Logger;
 
 import javax.annotation.Nullable;
 import javax.inject.Inject;
@@ -43,11 +57,25 @@ public class ContactListFragment extends BaseFragment
 
 	public static final String TAG = ContactListFragment.class.getName();
 
+	private static final Logger LOG =
+			Logger.getLogger(ContactListFragment.class.getName());
+
 	@Inject
 	ViewModelProvider.Factory viewModelFactory;
 
+	@Inject
+	TransactionManager db;
+	@Inject
+	BlogManager blogManager;
+	@Inject
+	@DatabaseExecutor
+	Executor dbExecutor;
+
 	private ContactListViewModel viewModel;
-	private final ContactListAdapter adapter = new ContactListAdapter(this);
+	private final ContactListAdapter adapter = new ContactListAdapter(this,
+			c -> startActivity(
+					StoryViewerActivity.intent(requireContext(), c)));
+	private List<ContactListItem> contacts = Collections.emptyList();
 	private BriarRecyclerView list;
 	private FabSpeedDial speedDial;
 
@@ -101,6 +129,8 @@ public class ContactListFragment extends BaseFragment
 				.observe(getViewLifecycleOwner(), result -> {
 					result.onError(this::handleException).onSuccess(items -> {
 						adapter.submitList(items);
+						contacts = items;
+						loadStories();
 					});
 				});
 		viewModel.getHasPendingContacts()
@@ -140,6 +170,30 @@ public class ContactListFragment extends BaseFragment
 		viewModel.loadContacts();
 		viewModel.checkForPendingContacts();
 		list.startPeriodicUpdate();
+		loadStories();
+	}
+
+	private void loadStories() {
+		List<ContactListItem> items = contacts;
+		dbExecutor.execute(() -> {
+			Set<ContactId> withStory = new HashSet<>();
+			try {
+				db.transaction(true, txn -> {
+					for (ContactListItem item : items) {
+						if (!Stories.getActive(txn, blogManager,
+								item.getContact().getAuthor()).isEmpty()) {
+							withStory.add(item.getContact().getId());
+						}
+					}
+				});
+			} catch (DbException e) {
+				LOG.warning("Could not load stories: " + e);
+				return;
+			}
+			Activity activity = getActivity();
+			if (activity != null) activity.runOnUiThread(
+					() -> adapter.setStories(withStory));
+		});
 	}
 
 	@Override

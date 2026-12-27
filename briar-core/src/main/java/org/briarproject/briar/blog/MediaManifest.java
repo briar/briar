@@ -16,7 +16,7 @@ final class MediaManifest {
 	static final int COUNT = (LIMIT + PART - 1) / PART;
 	private static final String PREFIX = "<!--briar-media-v1:";
 	final List<MessageId> ids = new ArrayList<>();
-	final char kind; // 'i' image, 'v' video, 'a' audio
+	final char kind; // 'i' image, 'v' video, 'a' audio, 's' story
 	final String caption;
 
 	MediaManifest(char kind, String caption) {
@@ -37,7 +37,7 @@ final class MediaManifest {
 		if (end <= off || (end - off) % width != 0 ||
 				(end - off) / width > COUNT) throw new FormatException();
 		char kind = s.charAt(off - 1);
-		if (kind != 'v' && kind != 'i' && kind != 'a') throw new FormatException();
+		if (kind != 'v' && kind != 'i' && kind != 'a' && kind != 's') throw new FormatException();
 		MediaManifest m = new MediaManifest(kind, s.substring(end + 3));
 		HashSet<MessageId> seen = new HashSet<>();
 		for (int i = off; i < end; i += width) {

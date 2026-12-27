@@ -322,6 +322,19 @@
 		</activity>
 
 		<activity
+			android:name="org.briarproject.briar.android.story.StoryComposerActivity"
+			android:configChanges="orientation|screenSize|keyboardHidden"
+			android:exported="false"
+			android:label="@string/story_new"
+			android:windowSoftInputMode="adjustResize" />
+
+		<activity
+			android:name="org.briarproject.briar.android.story.StoryViewerActivity"
+			android:exported="false"
+			android:label="@string/story_mine"
+			android:windowSoftInputMode="adjustResize" />
+
+		<activity
 			android:name="org.briarproject.briar.android.blog.WriteBlogPostActivity"
 			android:exported="false"
 			android:label="@string/blogs_write_blog_post"

@@ -11,6 +11,7 @@ import java.util.Locale;
 import javax.annotation.Nullable;
 
 import androidx.annotation.UiThread;
+import de.hdodenhof.circleimageview.CircleImageView;
 
 import static org.briarproject.briar.android.util.UiUtils.formatDate;
 
@@ -21,10 +22,28 @@ class ContactListItemViewHolder extends ContactItemViewHolder<ContactListItem> {
 	private final TextView unread;
 	private final TextView date;
 
+	private final CircleImageView picture;
+
 	ContactListItemViewHolder(View v) {
 		super(v);
+		picture = v.findViewById(R.id.avatarView);
 		unread = v.findViewById(R.id.unreadCountView);
 		date = v.findViewById(R.id.dateView);
+	}
+
+	/** A ring marks a story, and tapping the picture opens it. */
+	void bindStory(@Nullable Runnable open) {
+		float dp = picture.getResources().getDisplayMetrics().density;
+		if (open == null) {
+			picture.setBorderWidth((int) dp);
+			picture.setBorderColor(0xff808080);
+			picture.setOnClickListener(null);
+			picture.setClickable(false);
+		} else {
+			picture.setBorderWidth((int) (3 * dp));
+			picture.setBorderColor(0xffe1306c);
+			picture.setOnClickListener(v -> open.run());
+		}
 	}
 
 	@Override

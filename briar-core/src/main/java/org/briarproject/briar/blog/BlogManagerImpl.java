@@ -29,6 +29,7 @@ import org.briarproject.briar.api.blog.BlogPost;
 import org.briarproject.briar.api.blog.BlogPostFactory;
 import org.briarproject.briar.api.blog.BlogPostHeader;
 import org.briarproject.briar.api.blog.MessageType;
+import org.briarproject.briar.api.blog.StoryData;
 import org.briarproject.briar.api.blog.event.BlogPostAddedEvent;
 import org.briarproject.briar.api.identity.AuthorInfo;
 import org.briarproject.briar.api.identity.AuthorManager;
@@ -227,7 +228,8 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 			FormatException, GeneralSecurityException {
 		if (data.length == 0 || data.length > MediaManifest.LIMIT)
 			throw new FormatException();
-		MediaManifest manifest = new MediaManifest(mime.startsWith("video/") ? 'v' :
+		MediaManifest manifest = new MediaManifest(StoryData.MIME.equals(mime) ? 's' :
+				mime.startsWith("video/") ? 'v' :
 				mime.startsWith("audio/") ? 'a' : 'i', html);
 		List<Message> parts = new ArrayList<>();
 		int type = MessageType.MEDIA_PART.getInt();
@@ -281,9 +283,17 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 
 	@Override @Nullable
 	public String getPostMediaType(MessageId id) throws DbException {
+		return db.transactionWithNullableResult(true,
+				txn -> getPostMediaType(txn, id));
+	}
+
+	@Override @Nullable
+	public String getPostMediaType(Transaction txn, MessageId id)
+			throws DbException {
 		try {
-			MediaManifest m = manifest(clientHelper.getMessageAsList(id));
+			MediaManifest m = manifest(clientHelper.getMessageAsList(txn, id));
 			if (m == null) return null;
+			if (m.kind == 's') return StoryData.MIME;
 			if (m.kind == 'v') return "video/mp4";
 			return m.kind == 'a' ? "audio/mpeg" : "image/jpeg";
 		} catch (FormatException e) {
