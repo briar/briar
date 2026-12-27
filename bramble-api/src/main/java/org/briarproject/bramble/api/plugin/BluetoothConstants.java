@@ -2,7 +2,7 @@ package org.briarproject.bramble.api.plugin;
 
 public interface BluetoothConstants {
 
-	TransportId ID = new TransportId("org.briarproject.bramble.bluetooth");
+	TransportId ID = new TransportId("app.kliq.protocol/transport/bluetooth");
 
 	int UUID_BYTES = 16;
 
