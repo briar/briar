@@ -4,6 +4,9 @@ import static org.briarproject.bramble.api.crypto.CryptoConstants.MAC_BYTES;
 
 interface HandshakeConstants {
 
+	/** KLIQ network discriminator; not a Briar-compatible value. */
+	String KLIQ_NETWORK_ID = "app.kliq.protocol/v1";
+
 	/**
 	 * The current major version of the handshake protocol.
 	 */
