@@ -74,7 +74,7 @@ Cryptographic primitives and audited libraries may be reused only after verifyin
 
 ## Current repository observations
 
-The Android module currently declares the application ID `org.briarproject.briar.android`, namespace `org.briarproject.briar`, and Briar-specific application/service classes. The identity implementation includes a Briar-specific author-ID label. These are concrete separation points, not a complete inventory.
+The Android module now declares the KLIQ application ID `app.kliq.lite` and uses a KLIQ-specific `KliqApplicationImpl` Android entry point. The generated-resource namespace and most internal Java packages still use `org.briarproject.briar`; service names, authorities, and several internal class names also remain upstream-derived. The identity implementation still uses the Briar-specific author-ID label. These are concrete separation points, not a complete inventory.
 
 The Android module currently has distinct debug and release build types. The release build type is not the same thing as a debug build; however, a separate KLIQ application identity and signing/release pipeline still need to be established and verified.
 
@@ -93,3 +93,12 @@ KLIQ is not ready for public release until all of the following are true:
 ---
 
 This document records the selected direction. It does not claim that the independent protocol, Android separation, security review, or Google Play release has already been implemented.
+
+
+## Progress log — 2026-12-27
+
+- A GitHub Actions run completed successfully for the KLIQ branch: the official debug APK build, release AAB bundle task, API/core tests, and artifact upload all passed.
+- The produced debug APK is a development build; the release AAB is not yet confirmed signed with a KLIQ-controlled Play signing key.
+- The Android manifest now points to the KLIQ-specific `app.kliq.lite.KliqApplicationImpl` entry point, which currently subclasses the upstream application implementation to preserve the existing lifecycle while separation proceeds.
+- The CI packaging step is being corrected to include the source archive and to give output files KLIQ-specific names.
+- The KLIQ identity derivation, peer discovery, handshake, message framing, and authenticated network boundary are not yet implemented. A successful build is not evidence of independent network interoperability or security.
