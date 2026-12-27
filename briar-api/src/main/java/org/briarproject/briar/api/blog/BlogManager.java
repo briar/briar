@@ -33,7 +33,7 @@ public interface BlogManager {
 	int MINOR_VERSION = 0;
 
 	void addLocalMediaPost(GroupId groupId, long timestamp, LocalAuthor author,
-			String html, boolean video, byte[] data) throws DbException,
+			String html, String mime, byte[] data) throws DbException,
 			org.briarproject.bramble.api.FormatException,
 			java.security.GeneralSecurityException;
 

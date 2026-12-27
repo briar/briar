@@ -221,11 +221,12 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 
 	@Override
 	public void addLocalMediaPost(GroupId group, long time, LocalAuthor author,
-			String html, boolean video, byte[] data) throws DbException,
+			String html, String mime, byte[] data) throws DbException,
 			FormatException, GeneralSecurityException {
 		if (data.length == 0 || data.length > MediaManifest.LIMIT)
 			throw new FormatException();
-		MediaManifest manifest = new MediaManifest(video, html);
+		MediaManifest manifest = new MediaManifest(mime.startsWith("video/") ? 'v' :
+				mime.startsWith("audio/") ? 'a' : 'i', html);
 		List<Message> parts = new ArrayList<>();
 		int type = MessageType.MEDIA_PART.getInt();
 		for (int start = 0; start < data.length; start += MediaManifest.PART) {
@@ -265,7 +266,9 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 	public String getPostMediaType(MessageId id) throws DbException {
 		try {
 			MediaManifest m = manifest(clientHelper.getMessageAsList(id));
-			return m == null ? null : m.video ? "video/mp4" : "image/jpeg";
+			if (m == null) return null;
+			if (m.kind == 'v') return "video/mp4";
+			return m.kind == 'a' ? "audio/mpeg" : "image/jpeg";
 		} catch (FormatException e) {
 			throw new DbException(e);
 		}

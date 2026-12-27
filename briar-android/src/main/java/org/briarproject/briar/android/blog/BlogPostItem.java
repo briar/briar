@@ -15,7 +15,7 @@ import androidx.annotation.NonNull;
 public class BlogPostItem implements Comparable<BlogPostItem> {
 
 	interface MediaCallback {
-		void loaded(boolean video, @Nullable byte[] bytes);
+		void loaded(@Nullable String type, @Nullable byte[] bytes);
 	}
 
 	interface MediaLoader {

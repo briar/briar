@@ -2,6 +2,8 @@ package org.briarproject.briar.android.blog;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
 import android.media.MediaMetadataRetriever;
 import android.media.MediaPlayer;
 import android.net.Uri;
@@ -22,20 +24,25 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.RandomAccessFile;
+import java.nio.ByteBuffer;
 import java.util.concurrent.ExecutionException;
 
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 
 final class BlogMedia {
 	private static final int LIMIT = 2 * 1024 * 1024;
 	final Uri uri;
 	final boolean video;
+	final String mime;
 	final byte[] data;
 	final Bitmap preview;
 
-	private BlogMedia(Uri uri, boolean video, byte[] data, Bitmap preview) {
+	private BlogMedia(Uri uri, String mime, byte[] data,
+			@Nullable Bitmap preview) {
 		this.uri = uri;
-		this.video = video;
+		this.mime = mime;
+		this.video = mime.equals("video/mp4");
 		this.data = data;
 		this.preview = preview;
 	}
@@ -67,7 +74,7 @@ final class BlogMedia {
 						width * height > 4096 * 2160) throw new IOException();
 				Bitmap frame = retriever.getFrameAtTime(0);
 				if (frame == null) throw new IOException();
-				return new BlogMedia(uri, true, data, frame);
+				return new BlogMedia(uri, "video/mp4", data, frame);
 			} finally {
 				retriever.release();
 			}
@@ -81,7 +88,7 @@ final class BlogMedia {
 			Bitmap bitmap = target.get();
 			if (!bitmap.compress(Bitmap.CompressFormat.JPEG, 80, out) ||
 					out.size() > LIMIT) throw new IOException();
-			return new BlogMedia(uri, false, out.toByteArray(),
+			return new BlogMedia(uri, "image/jpeg", out.toByteArray(),
 					bitmap.copy(Bitmap.Config.ARGB_8888, false));
 		} catch (InterruptedException e) {
 			Thread.currentThread().interrupt();
@@ -112,8 +119,65 @@ final class BlogMedia {
 		}
 	}
 
+	static final int CLIP_SECONDS = 30;
+
+	// MP3 frames are self-contained, so copying them yields a playable clip
+	static BlogMedia readAudio(Context ctx, Uri uri, int startSeconds)
+			throws IOException {
+		if (!"content".equals(uri.getScheme())) throw new IOException();
+		MediaExtractor extractor = new MediaExtractor();
+		try {
+			extractor.setDataSource(ctx, uri, null);
+			if (extractor.getTrackCount() < 1 || !"audio/mpeg".equals(extractor
+					.getTrackFormat(0).getString(MediaFormat.KEY_MIME)))
+				throw new IOException();
+			extractor.selectTrack(0);
+			long start = startSeconds * 1000000L;
+			long end = start + CLIP_SECONDS * 1000000L;
+			extractor.seekTo(start, MediaExtractor.SEEK_TO_CLOSEST_SYNC);
+			ByteBuffer buf = ByteBuffer.allocate(64 * 1024);
+			ByteArrayOutputStream out = new ByteArrayOutputStream();
+			int n;
+			while ((n = extractor.readSampleData(buf, 0)) > 0) {
+				if (extractor.getSampleTime() >= end) break;
+				if (out.size() + n > LIMIT) throw new IOException();
+				out.write(buf.array(), 0, n);
+				if (!extractor.advance()) break;
+			}
+			if (out.size() == 0) throw new IOException();
+			return new BlogMedia(uri, "audio/mpeg", out.toByteArray(), null);
+		} finally {
+			extractor.release();
+		}
+	}
+
+	static void playAudio(Context ctx, byte[] data) {
+		MediaPlayer player = new MediaPlayer();
+		try {
+			File path = File.createTempFile("clip", ".mp3", ctx.getCacheDir());
+			try (RandomAccessFile file = new RandomAccessFile(path, "rw")) {
+				if (!path.delete()) throw new IOException();
+				file.write(data);
+				player.setDataSource(file.getFD(), 0, data.length);
+			}
+			player.prepare();
+		} catch (IOException | RuntimeException e) {
+			player.release();
+			Toast.makeText(ctx, R.string.blog_unavailable, Toast.LENGTH_SHORT).show();
+			return;
+		}
+		AlertDialog dialog = new AlertDialog.Builder(ctx)
+				.setMessage(R.string.blog_playing)
+				.setPositiveButton(R.string.blog_stop, null).create();
+		dialog.setOnDismissListener(d -> player.release());
+		player.setOnCompletionListener(mp -> dialog.dismiss());
+		dialog.show();
+		player.start();
+	}
+
 	void show(Context ctx) {
-		if (video) play(ctx, data);
+		if (mime.startsWith("audio/")) playAudio(ctx, data);
+		else if (video) play(ctx, data);
 		else {
 			ImageView image = new ImageView(ctx);
 			image.setAdjustViewBounds(true);

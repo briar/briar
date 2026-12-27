@@ -16,16 +16,16 @@ final class MediaManifest {
 	static final int COUNT = (LIMIT + PART - 1) / PART;
 	private static final String PREFIX = "<!--briar-media-v1:";
 	final List<MessageId> ids = new ArrayList<>();
-	final boolean video;
+	final char kind; // 'i' image, 'v' video, 'a' audio
 	final String caption;
 
-	MediaManifest(boolean video, String caption) {
-		this.video = video;
+	MediaManifest(char kind, String caption) {
+		this.kind = kind;
 		this.caption = caption;
 	}
 
 	String encode() {
-		StringBuilder s = new StringBuilder(PREFIX).append(video ? 'v' : 'i');
+		StringBuilder s = new StringBuilder(PREFIX).append(kind);
 		for (MessageId id : ids) s.append(StringUtils.toHexString(id.getBytes()));
 		return s.append("-->").append(caption).toString();
 	}
@@ -37,8 +37,8 @@ final class MediaManifest {
 		if (end <= off || (end - off) % width != 0 ||
 				(end - off) / width > COUNT) throw new FormatException();
 		char kind = s.charAt(off - 1);
-		if (kind != 'v' && kind != 'i') throw new FormatException();
-		MediaManifest m = new MediaManifest(kind == 'v', s.substring(end + 3));
+		if (kind != 'v' && kind != 'i' && kind != 'a') throw new FormatException();
+		MediaManifest m = new MediaManifest(kind, s.substring(end + 3));
 		HashSet<MessageId> seen = new HashSet<>();
 		for (int i = off; i < end; i += width) {
 			MessageId id = new MessageId(StringUtils.fromHexString(s.substring(i, i + width)));

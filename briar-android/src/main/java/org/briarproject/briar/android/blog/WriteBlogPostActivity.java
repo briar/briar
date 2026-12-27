@@ -4,7 +4,9 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.net.Uri;
 import android.view.View;
+import android.text.InputType;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Toast;
 
@@ -79,6 +81,7 @@ public class WriteBlogPostActivity extends BriarActivity
 	private ImageView preview;
 	private View controls;
 	private BlogMedia media;
+	private int audioStart = -1;
 	private final ActivityResultLauncher<String[]> picker =
 			registerForActivityResult(new OpenDocument(), this::select);
 	private TextInputView input;
@@ -123,24 +126,37 @@ public class WriteBlogPostActivity extends BriarActivity
 		pick = findViewById(R.id.blogPick);
 		pick.setOnClickListener(v -> {
 			if (media != null) showSelection(null);
-			else picker.launch(new String[]{"image/*", "video/mp4"});
+			else picker.launch(new String[]{"image/*", "video/mp4", "audio/mpeg"});
 		});
-		if (state != null) select(state.getParcelable("mediaUri"));
+		if (state != null) {
+			audioStart = state.getInt("audioStart", -1);
+			select(state.getParcelable("mediaUri"));
+		}
 	}
 
 	@Override
 	protected void onSaveInstanceState(Bundle state) {
 		super.onSaveInstanceState(state);
-		if (media != null) state.putParcelable("mediaUri", media.uri);
+		if (media != null) {
+			state.putParcelable("mediaUri", media.uri);
+			state.putInt("audioStart", audioStart);
+		}
 	}
 
 	private void select(@Nullable Uri uri) {
 		if (uri == null) return;
+		if (audioStart < 0 &&
+				"audio/mpeg".equals(getContentResolver().getType(uri))) {
+			chooseStart(uri);
+			return;
+		}
+		int start = audioStart;
 		pick.setEnabled(false);
 		input.setReady(false);
 		io.execute(() -> {
 			try {
-				BlogMedia selected = BlogMedia.read(this, uri);
+				BlogMedia selected = start < 0 ? BlogMedia.read(this, uri)
+						: BlogMedia.readAudio(this, uri, start);
 				runOnUiThreadUnlessDestroyed(() -> {
 					showSelection(selected);
 					if (selected.video) new androidx.appcompat.app.AlertDialog.Builder(this)
@@ -156,10 +172,34 @@ public class WriteBlogPostActivity extends BriarActivity
 		});
 	}
 
+	private void chooseStart(Uri uri) {
+		EditText seconds = new EditText(this);
+		seconds.setInputType(InputType.TYPE_CLASS_NUMBER);
+		seconds.setText("0");
+		new androidx.appcompat.app.AlertDialog.Builder(this)
+				.setTitle(R.string.blog_clip_start)
+				.setView(seconds)
+				.setPositiveButton(android.R.string.ok, (d, w) -> {
+					try {
+						audioStart = Integer.parseInt(seconds.getText().toString());
+					} catch (NumberFormatException e) {
+						audioStart = 0;
+					}
+					select(uri);
+				})
+				.setNegativeButton(android.R.string.cancel, null)
+				.show();
+	}
+
 	private void showSelection(@Nullable BlogMedia selected) {
+		if (selected == null) audioStart = -1;
 		media = selected;
 		preview.setVisibility(media == null ? GONE : VISIBLE);
-		preview.setImageBitmap(media == null ? null : media.preview);
+		preview.setMinimumHeight(96);
+		preview.setMinimumWidth(96);
+		if (media != null && media.mime.startsWith("audio/"))
+			preview.setImageResource(android.R.drawable.ic_media_play);
+		else preview.setImageBitmap(media == null ? null : media.preview);
 		preview.setOnClickListener(media == null ? null : v -> media.show(this));
 		pick.setText(media == null ? R.string.blog_pick : R.string.blog_remove);
 		pick.setEnabled(true);
@@ -231,7 +271,7 @@ public class WriteBlogPostActivity extends BriarActivity
 					blogManager.addLocalPost(p);
 				} else {
 					blogManager.addLocalMediaPost(groupId, timestamp, author,
-							text, attachment.video, attachment.data);
+							text, attachment.mime, attachment.data);
 				}
 				result.postValue(SENT);
 				postPublished();

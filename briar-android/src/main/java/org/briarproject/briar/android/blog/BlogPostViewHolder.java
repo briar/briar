@@ -160,17 +160,20 @@ class BlogPostViewHolder extends RecyclerView.ViewHolder {
 		BlogPostItem.MediaLoader loader = item.loader;
 		if (loader == null) return;
 		int token = binding;
-		loader.load(false, (video, data) -> image.post(() -> {
+		loader.load(false, (type, data) -> image.post(() -> {
 			if (binding != token || !image.isAttachedToWindow()) return;
-			if (video) {
+			boolean audio = "audio/mpeg".equals(type);
+			play.setText(audio ? R.string.blog_play_music : R.string.blog_play);
+			if (audio || "video/mp4".equals(type)) {
 				play.setEnabled(true);
 				play.setVisibility(VISIBLE);
 				play.setOnClickListener(v -> {
 					play.setEnabled(false);
-					loader.load(true, (clip, bytes) -> play.post(() -> {
+					loader.load(true, (clipType, bytes) -> play.post(() -> {
 						if (binding != token || !play.isAttachedToWindow()) return;
 						play.setEnabled(true);
-						if (clip && bytes != null) BlogMedia.play(ctx, bytes);
+						if (bytes != null && audio) BlogMedia.playAudio(ctx, bytes);
+						else if (bytes != null) BlogMedia.play(ctx, bytes);
 						else Toast.makeText(ctx, R.string.blog_unavailable,
 								Toast.LENGTH_SHORT).show();
 					}));

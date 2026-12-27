@@ -121,11 +121,12 @@ abstract class BaseViewModel extends DbViewModel implements EventListener {
 				String type = blogManager.getPostMediaType(id);
 				if (type == null) return;
 				boolean video = "video/mp4".equals(type);
-				byte[] bytes = video && !play ? null : blogManager.getPostMedia(id);
-				callback.loaded(video, bytes);
+				boolean heavy = video || "audio/mpeg".equals(type);
+				byte[] bytes = heavy && !play ? null : blogManager.getPostMedia(id);
+				callback.loaded(type, bytes);
 			} catch (DbException e) {
 				logException(LOG, WARNING, e);
-				callback.loaded(false, null);
+				callback.loaded(null, null);
 			}
 		});
 	}
