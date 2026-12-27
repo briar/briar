@@ -11,7 +11,7 @@ import org.briarproject.nullsafety.NotNullByDefault;
 import org.briarproject.nullsafety.NullSafety;
 
 import java.util.Collections;
-import java.util.Set;
+import java.util.Map;
 
 import androidx.recyclerview.widget.DiffUtil.ItemCallback;
 import androidx.recyclerview.widget.ListAdapter;
@@ -23,7 +23,7 @@ public class ContactListAdapter extends
 	protected final OnContactClickListener<ContactListItem> listener;
 
 	private final Consumer<ContactId> storyListener;
-	private Set<ContactId> stories = Collections.emptySet();
+	private Map<ContactId, Boolean> stories = Collections.emptyMap();
 
 	public ContactListAdapter(
 			OnContactClickListener<ContactListItem> listener,
@@ -33,7 +33,10 @@ public class ContactListAdapter extends
 		this.storyListener = storyListener;
 	}
 
-	void setStories(Set<ContactId> stories) {
+	/**
+	 * @param stories contacts with stories, true if any is not yet viewed
+	 */
+	void setStories(Map<ContactId, Boolean> stories) {
 		if (this.stories.equals(stories)) return;
 		this.stories = stories;
 		notifyDataSetChanged();
@@ -87,7 +90,8 @@ public class ContactListAdapter extends
 		ContactListItem item = getItem(position);
 		viewHolder.bind(item, listener);
 		ContactId c = item.getContact().getId();
-		viewHolder.bindStory(stories.contains(c) ?
-				() -> storyListener.accept(c) : null);
+		Boolean unseen = stories.get(c);
+		viewHolder.bindStory(unseen == null ? null :
+				() -> storyListener.accept(c), Boolean.TRUE.equals(unseen));
 	}
 }

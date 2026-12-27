@@ -2,6 +2,7 @@ package org.briarproject.briar.blog;
 
 import org.briarproject.bramble.api.FormatException;
 import org.briarproject.bramble.api.client.BdfIncomingMessageHook;
+import org.briarproject.bramble.api.cleanup.CleanupHook;
 import org.briarproject.bramble.api.client.ClientHelper;
 import org.briarproject.bramble.api.contact.Contact;
 import org.briarproject.bramble.api.contact.ContactManager.ContactHook;
@@ -21,6 +22,7 @@ import org.briarproject.bramble.api.sync.Group;
 import org.briarproject.bramble.api.sync.GroupId;
 import org.briarproject.bramble.api.sync.Message;
 import org.briarproject.bramble.api.sync.MessageId;
+import org.briarproject.bramble.api.system.Clock;
 import org.briarproject.briar.api.blog.Blog;
 import org.briarproject.briar.api.blog.BlogCommentHeader;
 import org.briarproject.briar.api.blog.BlogFactory;
@@ -72,24 +74,27 @@ import static org.briarproject.briar.api.identity.AuthorInfo.Status.NONE;
 
 @NotNullByDefault
 class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
+		CleanupHook,
 		OpenDatabaseHook, ContactHook {
 
 	private final IdentityManager identityManager;
 	private final AuthorManager authorManager;
 	private final BlogFactory blogFactory;
 	private final BlogPostFactory blogPostFactory;
+	private final Clock clock;
 	private final List<RemoveBlogHook> removeHooks;
 
 	@Inject
 	BlogManagerImpl(DatabaseComponent db, IdentityManager identityManager,
 			AuthorManager authorManager, ClientHelper clientHelper,
 			MetadataParser metadataParser, BlogFactory blogFactory,
-			BlogPostFactory blogPostFactory) {
+			BlogPostFactory blogPostFactory, Clock clock) {
 		super(db, clientHelper, metadataParser);
 		this.identityManager = identityManager;
 		this.authorManager = authorManager;
 		this.blogFactory = blogFactory;
 		this.blogPostFactory = blogPostFactory;
+		this.clock = clock;
 		removeHooks = new CopyOnWriteArrayList<>();
 	}
 
@@ -120,11 +125,14 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 		GroupId groupId = m.getGroupId();
 		MessageType type = getMessageType(meta);
 
+		boolean story = false;
 		if ((type == POST || type == WRAPPED_POST) &&
 				meta.getBoolean(MediaManifest.KEY_MEDIA, false)) {
 			MediaManifest media = manifest(list);
 			if (media == null) throw new FormatException();
 			readParts(txn, m, media, false);
+			story = type == POST && media.kind == 's';
+			if (story) startExpiryTimer(txn, m);
 		}
 		if (type == POST || type == COMMENT) {
 			BlogPostHeader h =
@@ -145,7 +153,7 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 
 			// broadcast event about new post or comment
 			BlogPostAddedEvent event =
-					new BlogPostAddedEvent(groupId, h, false);
+					new BlogPostAddedEvent(groupId, h, false, story);
 			txn.attach(event);
 
 			// shares message and its dependencies
@@ -253,6 +261,9 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 				addLocalMediaPart(txn, part, MessageType.MEDIA_PART);
 			}
 			addLocalPost(txn, post);
+			if (manifest.kind == 's') {
+				startExpiryTimer(txn, post.getMessage());
+			}
 			db.commitTransaction(txn);
 		} finally {
 			db.endTransaction(txn);
@@ -265,6 +276,35 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 		meta.put(KEY_TYPE, type.getInt());
 		meta.put(KEY_READ, true);
 		clientHelper.addLocalMessage(txn, part, meta, true, false);
+	}
+
+	// Stories are deleted from storage when they expire
+	private void startExpiryTimer(Transaction txn, Message story)
+			throws DbException {
+		long remaining = story.getTimestamp() + StoryData.LIFETIME_MS
+				- clock.currentTimeMillis();
+		remaining = Math.max(1, Math.min(StoryData.LIFETIME_MS, remaining));
+		db.setCleanupTimerDuration(txn, story.getId(), remaining);
+		db.startCleanupTimer(txn, story.getId());
+	}
+
+	@Override
+	public void deleteMessages(Transaction txn, GroupId g,
+			Collection<MessageId> messageIds) throws DbException {
+		// Only stories have cleanup timers
+		for (MessageId id : messageIds) {
+			try {
+				MediaManifest media =
+						manifest(clientHelper.getMessageAsList(txn, id));
+				if (media == null) continue;
+				for (MessageId part : media.ids) db.deleteMessage(txn, part);
+				db.deleteMessage(txn, id);
+				// Without metadata the post no longer appears in the blog
+				db.deleteMessageMetadata(txn, id);
+			} catch (FormatException e) {
+				throw new DbException(e);
+			}
+		}
 	}
 
 	private boolean hasCaption(BdfList body) {

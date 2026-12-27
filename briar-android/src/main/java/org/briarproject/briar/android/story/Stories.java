@@ -17,6 +17,22 @@ import java.util.List;
 @NotNullByDefault
 public class Stories {
 
+	public enum Status {NONE, SEEN, NEW}
+
+	/**
+	 * Returns whether the author has stories, and any not yet viewed.
+	 */
+	public static Status getStatus(Transaction txn, BlogManager blogManager,
+			Author author) throws DbException {
+		List<MessageId> active = getActive(txn, blogManager, author);
+		if (active.isEmpty()) return Status.NONE;
+		for (BlogPostHeader h : blogManager.getPostHeaders(txn,
+				blogManager.getPersonalBlog(author).getId())) {
+			if (!h.isRead() && active.contains(h.getId())) return Status.NEW;
+		}
+		return Status.SEEN;
+	}
+
 	/**
 	 * Returns the author's stories from the last 24 hours, oldest first.
 	 */

@@ -31,8 +31,11 @@ class ContactListItemViewHolder extends ContactItemViewHolder<ContactListItem> {
 		date = v.findViewById(R.id.dateView);
 	}
 
-	/** A ring marks a story, and tapping the picture opens it. */
-	void bindStory(@Nullable Runnable open) {
+	/**
+	 * A ring marks a story, grey once viewed, and tapping the picture opens
+	 * it.
+	 */
+	void bindStory(@Nullable Runnable open, boolean unseen) {
 		float dp = picture.getResources().getDisplayMetrics().density;
 		if (open == null) {
 			picture.setBorderWidth((int) dp);
@@ -41,7 +44,7 @@ class ContactListItemViewHolder extends ContactItemViewHolder<ContactListItem> {
 			picture.setClickable(false);
 		} else {
 			picture.setBorderWidth((int) (3 * dp));
-			picture.setBorderColor(0xffe1306c);
+			picture.setBorderColor(unseen ? 0xffe1306c : 0xffb0b0b0);
 			picture.setOnClickListener(v -> open.run());
 		}
 	}

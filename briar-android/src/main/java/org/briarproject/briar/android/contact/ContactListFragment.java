@@ -31,12 +31,23 @@ import org.briarproject.nullsafety.MethodsNotNullByDefault;
 import org.briarproject.nullsafety.ParametersNotNullByDefault;
 
 import java.util.Collections;
-import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Set;
+import java.util.Map;
 import java.util.concurrent.Executor;
 import java.util.logging.Logger;
 
+import org.briarproject.bramble.api.event.Event;
+import org.briarproject.bramble.api.event.EventBus;
+import org.briarproject.bramble.api.event.EventListener;
+import org.briarproject.bramble.api.identity.IdentityManager;
+import org.briarproject.bramble.api.identity.LocalAuthor;
+import org.briarproject.briar.android.story.StoryComposerActivity;
+import org.briarproject.briar.android.view.AuthorView;
+import org.briarproject.briar.api.blog.event.BlogPostAddedEvent;
+import org.briarproject.briar.api.identity.AuthorInfo;
+import org.briarproject.briar.api.identity.AuthorManager;
+import de.hdodenhof.circleimageview.CircleImageView;
 import javax.annotation.Nullable;
 import javax.inject.Inject;
 
@@ -53,7 +64,8 @@ import static org.briarproject.briar.android.conversation.ConversationActivity.C
 @ParametersNotNullByDefault
 public class ContactListFragment extends BaseFragment
 		implements OnMenuItemClickListener,
-		OnContactClickListener<ContactListItem> {
+		OnContactClickListener<ContactListItem>,
+		EventListener {
 
 	public static final String TAG = ContactListFragment.class.getName();
 
@@ -70,6 +82,15 @@ public class ContactListFragment extends BaseFragment
 	@Inject
 	@DatabaseExecutor
 	Executor dbExecutor;
+	@Inject
+	EventBus eventBus;
+	@Inject
+	IdentityManager identityManager;
+	@Inject
+	AuthorManager authorManager;
+
+	private CircleImageView myPicture;
+	private boolean hasOwnStory;
 
 	private ContactListViewModel viewModel;
 	private final ContactListAdapter adapter = new ContactListAdapter(this,
@@ -118,6 +139,15 @@ public class ContactListFragment extends BaseFragment
 		speedDial = contentView.findViewById(R.id.speedDial);
 		speedDial.addOnMenuItemClickListener(this);
 
+		myPicture = contentView.findViewById(R.id.myStoryPicture);
+		myPicture.setOnClickListener(v -> startActivity(hasOwnStory ?
+				StoryViewerActivity.intent(requireContext(), null) :
+				new Intent(requireContext(), StoryComposerActivity.class)));
+		View.OnClickListener compose = v -> startActivity(
+				new Intent(requireContext(), StoryComposerActivity.class));
+		contentView.findViewById(R.id.myStoryText).setOnClickListener(compose);
+		contentView.findViewById(R.id.myStoryAdd).setOnClickListener(compose);
+
 		list = contentView.findViewById(R.id.list);
 		list.setLayoutManager(new LinearLayoutManager(requireContext()));
 		list.setAdapter(adapter);
@@ -165,6 +195,7 @@ public class ContactListFragment extends BaseFragment
 	@Override
 	public void onStart() {
 		super.onStart();
+		eventBus.addListener(this);
 		viewModel.clearAllContactNotifications();
 		viewModel.clearAllContactAddedNotifications();
 		viewModel.loadContacts();
@@ -173,32 +204,55 @@ public class ContactListFragment extends BaseFragment
 		loadStories();
 	}
 
+	@Override
+	public void eventOccurred(Event e) {
+		// Show a new story's ring without leaving the screen
+		if (e instanceof BlogPostAddedEvent) loadStories();
+	}
+
 	private void loadStories() {
 		List<ContactListItem> items = contacts;
 		dbExecutor.execute(() -> {
-			Set<ContactId> withStory = new HashSet<>();
+			Map<ContactId, Boolean> withStory = new HashMap<>();
 			try {
 				db.transaction(true, txn -> {
 					for (ContactListItem item : items) {
-						if (!Stories.getActive(txn, blogManager,
-								item.getContact().getAuthor()).isEmpty()) {
-							withStory.add(item.getContact().getId());
+						Stories.Status status = Stories.getStatus(txn,
+								blogManager, item.getContact().getAuthor());
+						if (status != Stories.Status.NONE) {
+							withStory.put(item.getContact().getId(),
+									status == Stories.Status.NEW);
 						}
 					}
 				});
+				LocalAuthor me = identityManager.getLocalAuthor();
+				AuthorInfo info = authorManager.getMyAuthorInfo();
+				boolean own = db.transactionWithResult(true, txn ->
+						!Stories.getActive(txn, blogManager, me).isEmpty());
+				Activity activity = getActivity();
+				if (activity != null) activity.runOnUiThread(() -> {
+					if (getView() == null) return;
+					adapter.setStories(withStory);
+					showOwnStory(me, info, own);
+				});
 			} catch (DbException e) {
 				LOG.warning("Could not load stories: " + e);
-				return;
 			}
-			Activity activity = getActivity();
-			if (activity != null) activity.runOnUiThread(
-					() -> adapter.setStories(withStory));
 		});
+	}
+
+	private void showOwnStory(LocalAuthor me, AuthorInfo info, boolean story) {
+		hasOwnStory = story;
+		AuthorView.setAvatar(myPicture, me.getId(), info);
+		float dp = getResources().getDisplayMetrics().density;
+		myPicture.setBorderWidth((int) ((story ? 3 : 1) * dp));
+		myPicture.setBorderColor(story ? 0xffe1306c : 0xff808080);
 	}
 
 	@Override
 	public void onStop() {
 		super.onStop();
+		eventBus.removeListener(this);
 		list.stopPeriodicUpdate();
 		dismissSnackBar();
 		// Close the speed dial to prevent a crash (#1672)
