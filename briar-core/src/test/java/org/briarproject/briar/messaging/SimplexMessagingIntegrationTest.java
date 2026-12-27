@@ -9,6 +9,7 @@ import org.briarproject.bramble.api.identity.Author;
 import org.briarproject.bramble.api.identity.Identity;
 import org.briarproject.bramble.api.identity.IdentityManager;
 import org.briarproject.bramble.api.lifecycle.LifecycleManager;
+import org.briarproject.bramble.api.plugin.event.ContactDisconnectedEvent;
 import org.briarproject.bramble.api.sync.GroupId;
 import org.briarproject.bramble.api.sync.MessageId;
 import org.briarproject.bramble.api.sync.event.MessageStateChangedEvent;
@@ -107,6 +108,7 @@ public class SimplexMessagingIntegrationTest extends BrambleTestCase {
 		ContactId aliceId = setUp(bob, b, a.getLocalAuthor(), false);
 		BlockingQueue<MessageId> inbox = new LinkedBlockingQueue<>();
 		CountDownLatch attachment = new CountDownLatch(1);
+		CountDownLatch disconnected = new CountDownLatch(2);
 		EventListener listener = event -> {
 			if (event instanceof PrivateMessageReceivedEvent) {
 				PrivateMessageReceivedEvent received =
@@ -114,6 +116,8 @@ public class SimplexMessagingIntegrationTest extends BrambleTestCase {
 				inbox.add(received.getMessageHeader().getId());
 			} else if (event instanceof AttachmentReceivedEvent) {
 				attachment.countDown();
+			} else if (event instanceof ContactDisconnectedEvent) {
+				disconnected.countDown();
 			}
 		};
 		alice.getEventBus().addListener(listener);
@@ -123,6 +127,9 @@ public class SimplexMessagingIntegrationTest extends BrambleTestCase {
 			for (int round = 0; round < 2; round++) {
 				String reply = "وصلت الرسالة والمرفق";
 				if (round == 1) {
+					// Closing sockets is asynchronous. Queue only when both
+					// registries confirm the first session has ended.
+					assertTrue(disconnected.await(TIMEOUT_MS, MILLISECONDS));
 					GroupId group = bob.getMessagingManager()
 							.getConversationId(aliceId);
 					PrivateMessage m = bob.getPrivateMessageFactory()
