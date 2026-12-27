@@ -24,20 +24,22 @@ jobs:
           java-version: '17'
           cache: gradle
 
-      - name: Build KLIQ debug APK
+      - name: Build KLIQ debug APK and release AAB
         run: ./gradlew --no-daemon :briar-android:assembleOfficialDebug :briar-android:bundleOfficialRelease
 
       - name: Run API/core tests
         run: ./gradlew --no-daemon :bramble-api:test :bramble-core:test
 
-      - name: Package source
-        run: git archive --format=zip --output=kliq-source.zip HEAD
+      - name: Package KLIQ outputs and source
+        run: |
+          mkdir -p dist
+          cp briar-android/build/outputs/apk/official/debug/briar-android-official-debug.apk dist/kliq-lite-debug.apk
+          cp briar-android/build/outputs/bundle/officialRelease/briar-android-official-release.aab dist/kliq-lite-release.aab
+          git archive --format=zip --output=dist/kliq-source.zip HEAD
 
-      - name: Upload build artifacts
+      - name: Upload KLIQ build artifacts
         uses: actions/upload-artifact@v4
         with:
           name: kliq-android-build
-          path: |
-            briar-modified-source.zip
-            briar-android/build/outputs/apk/**/*.apk
-            briar-android/build/outputs/bundle/**/*.aab
+          path: dist/
+          if-no-files-found: error
