@@ -125,3 +125,11 @@ This document records the selected direction. It does not claim that the indepen
 - Namespaced the Bluetooth, LAN TCP, Tor, WAN TCP, and removable-drive transport IDs under `app.kliq.protocol/transport/*`.
 - Added an API test asserting those transport IDs use the KLIQ namespace.
 - The underlying transport implementations and peer-discovery mechanisms are still adapted from Briar; the new identifiers prevent accidental reuse of Briar transport IDs but do not constitute a new discovery protocol.
+
+
+## Progress log — contact introduction and Android process identity
+
+- Assigned KLIQ contact-introduction QR format ID `2` (Briar's BQP format uses `0`; the mailbox format uses `1`), protocol version `1`, and KLIQ-specific shared-secret/master-key labels.
+- Added API tests for the KLIQ contact-introduction namespace.
+- Renamed the Android auxiliary process names to `:kliq_error_handler` and `:kliq_startup_failure`.
+- Mailbox integration, contact-exchange payloads, sync/message framing, and the underlying discovery implementations remain upstream-derived and require separate review, replacement, or explicit disabling before claiming full network independence.
