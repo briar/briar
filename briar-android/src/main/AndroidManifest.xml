@@ -87,7 +87,7 @@
 			android:finishOnTaskLaunch="true"
 			android:label="@string/crash_report_title"
 			android:launchMode="singleInstance"
-			android:process=":briar_error_handler"
+			android:process=":kliq_error_handler"
 			android:windowSoftInputMode="adjustResize|stateHidden" />
 
 		<activity
@@ -371,7 +371,7 @@
 			android:finishOnTaskLaunch="true"
 			android:label="@string/startup_failed_activity_title"
 			android:launchMode="singleInstance"
-			android:process=":briar_startup_failure"
+			android:process=":kliq_startup_failure"
 			android:windowSoftInputMode="adjustResize|stateHidden" />
 
 		<activity
