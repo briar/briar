@@ -74,7 +74,7 @@ Cryptographic primitives and audited libraries may be reused only after verifyin
 
 ## Current repository observations
 
-The Android module now declares the KLIQ application ID `app.kliq.lite` and uses a KLIQ-specific `KliqApplicationImpl` Android entry point. The generated-resource namespace and most internal Java packages still use `org.briarproject.briar`; service names, authorities, and several internal class names also remain upstream-derived. The identity implementation still uses the Briar-specific author-ID label. These are concrete separation points, not a complete inventory.
+The Android module now declares the KLIQ application ID `app.kliq.lite` and uses a KLIQ-specific `KliqApplicationImpl` Android entry point. The generated-resource namespace and most internal Java packages still use `org.briarproject.briar`; service names, authorities, and several internal class names also remain upstream-derived. The author-ID derivation label has been changed to a KLIQ-specific value. The sync record layer now uses KLIQ protocol version 1 (Briar's current sync record version is 0), so a version-0 sync record is not accepted by the KLIQ sync reader. The sync message envelope, record types, offer/request/ack semantics, and much of the application-level protocol are still derived from Briar; the version change is a network-separation guard, not a newly designed message protocol. These are concrete separation points, not a complete inventory.
 
 The Android module currently has distinct debug and release build types. The release build type is not the same thing as a debug build; however, a separate KLIQ application identity and signing/release pipeline still need to be established and verified.
 
@@ -139,3 +139,10 @@ This document records the selected direction. It does not claim that the indepen
 
 - Moved the mailbox transport identifier to `app.kliq.protocol/transport/mailbox` and assigned its QR format ID `3`, separate from the inherited BQP and mailbox identifiers.
 - Added tests for the KLIQ mailbox transport and QR format IDs. This only separates identifiers; a KLIQ-owned mailbox service/API and its security model have not been implemented.
+
+
+## Additional implementation — KLIQ sync record namespace
+
+- Changed `SyncConstants.PROTOCOL_VERSION` from `0` to `1` for KLIQ.
+- KLIQ sync records are now emitted with version 1 and the sync reader only accepts version 1; Briar version-0 records are rejected at the sync-record boundary.
+- This is intentionally a narrow compatibility boundary. It does **not** replace the existing record types, message envelope, offer/request/ack flow, message identifiers, or application protocol semantics. Those remain follow-up protocol-design work and require dedicated interoperability tests before production.
