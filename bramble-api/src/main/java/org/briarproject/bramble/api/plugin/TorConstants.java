@@ -4,7 +4,7 @@ import static java.util.concurrent.TimeUnit.SECONDS;
 
 public interface TorConstants {
 
-	TransportId ID = new TransportId("org.briarproject.bramble.tor");
+	TransportId ID = new TransportId("app.kliq.protocol/transport/tor");
 
 	// Transport properties
 	String PROP_ONION_V3 = "onion3";
