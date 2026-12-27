@@ -157,8 +157,8 @@ jobs:
           ## Automated Briar candidate failed
 
           - Run: $RUN_URL
-          - Branch: `$REF_NAME`
-          - Commit: `$COMMIT_SHA`
+          - Branch: $REF_NAME
+          - Commit: $COMMIT_SHA
 
           Inspect the failed run logs and resolve the cause before retrying. The workflow does not auto-merge upstream code. Do not manually advance the reviewed baseline after a failed candidate.
           EOF
