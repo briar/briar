@@ -113,6 +113,10 @@ interface MailboxApi {
 	 * does not exist)
 	 */
 	void getFile(MailboxProperties properties, MailboxFolderId folderId,
+			MailboxFileId fileId, File file, DownloadProgress progress)
+			throws IOException, ApiException, TolerableFailureException;
+
+	void getFile(MailboxProperties properties, MailboxFolderId folderId,
 			MailboxFileId fileId, File file)
 			throws IOException, ApiException, TolerableFailureException;
 

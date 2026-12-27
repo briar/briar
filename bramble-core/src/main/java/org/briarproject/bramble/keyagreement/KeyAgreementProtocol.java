@@ -51,7 +51,7 @@ class KeyAgreementProtocol {
 	private final Payload theirPayload, ourPayload;
 	private final KeyPair ourKeyPair;
 	private final boolean alice;
-	private final boolean pqEnabled;
+	private final boolean pqEnabled, requirePq;
 
 	KeyAgreementProtocol(Callbacks callbacks, CryptoComponent crypto,
 			KeyAgreementCrypto keyAgreementCrypto, PayloadEncoder payloadEncoder,
@@ -66,6 +66,16 @@ class KeyAgreementProtocol {
 			KeyAgreementTransport transport, Payload theirPayload,
 			Payload ourPayload, KeyPair ourKeyPair, boolean alice,
 			boolean pqEnabled) {
+		this(callbacks, crypto, keyAgreementCrypto, payloadEncoder, transport,
+				theirPayload, ourPayload, ourKeyPair, alice, pqEnabled, false);
+	}
+
+	KeyAgreementProtocol(Callbacks callbacks, CryptoComponent crypto,
+			KeyAgreementCrypto keyAgreementCrypto, PayloadEncoder payloadEncoder,
+			KeyAgreementTransport transport, Payload theirPayload,
+			Payload ourPayload, KeyPair ourKeyPair, boolean alice,
+			boolean pqEnabled, boolean requirePq) {
+		this.requirePq = requirePq;
 		this.callbacks = callbacks;
 		this.crypto = crypto;
 		this.keyAgreementCrypto = keyAgreementCrypto;
@@ -89,6 +99,8 @@ class KeyAgreementProtocol {
 				peerPq = transport.receivePqCapabilities();
 				usePq = localPq.canUseHybridWith(peerPq);
 			}
+
+			if (requirePq && !usePq) throw new AbortException();
 
 			PublicKey theirPublicKey;
 			if (alice) {

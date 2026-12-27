@@ -4,6 +4,7 @@ import org.briarproject.bramble.api.crypto.CryptoComponent;
 import org.briarproject.bramble.api.crypto.KeyAgreementCrypto;
 import org.briarproject.bramble.api.crypto.KeyPair;
 import org.briarproject.bramble.api.crypto.KeyParser;
+import org.briarproject.bramble.api.crypto.PostQuantumCapabilities;
 import org.briarproject.bramble.api.crypto.PublicKey;
 import org.briarproject.bramble.api.crypto.SecretKey;
 import org.briarproject.bramble.api.keyagreement.Payload;
@@ -65,6 +66,21 @@ public class KeyAgreementProtocolTest extends BrambleTestCase {
 	PayloadEncoder payloadEncoder;
 	@Mock
 	KeyAgreementTransport transport;
+
+	@Test(expected = AbortException.class)
+	public void strictPairingAbortsBeforeClassicalExchange() throws Exception {
+		KeyAgreementProtocol protocol = new KeyAgreementProtocol(callbacks,
+				crypto, keyAgreementCrypto, payloadEncoder, transport,
+				new Payload(bobCommit, emptyList()), new Payload(aliceCommit, emptyList()),
+				new KeyPair(alicePubKey, getAgreementPrivateKey()), true, true, true);
+		context.checking(new Expectations() {{
+			oneOf(transport).sendPqCapabilities(with(any(PostQuantumCapabilities.class)));
+			oneOf(transport).receivePqCapabilities();
+			will(returnValue(PostQuantumCapabilities.local(false)));
+			oneOf(transport).sendAbort(false);
+		}});
+		protocol.perform();
+	}
 
 	@Test
 	public void testAliceProtocol() throws Exception {

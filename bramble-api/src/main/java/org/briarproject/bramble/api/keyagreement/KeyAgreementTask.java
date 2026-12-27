@@ -24,5 +24,10 @@ public interface KeyAgreementTask {
 	/**
 	 * Asynchronously start the connection process.
 	 */
-	void connectAndRunProtocol(Payload remotePayload);
+	default void connectAndRunProtocol(Payload remotePayload) {
+		connectAndRunProtocol(remotePayload, false);
+	}
+
+	/** If required, abort rather than accepting a classical-only agreement. */
+	void connectAndRunProtocol(Payload remotePayload, boolean requirePq);
 }

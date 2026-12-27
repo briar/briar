@@ -14,6 +14,8 @@ import org.briarproject.bramble.mailbox.MailboxApi.ApiException;
 import org.briarproject.bramble.mailbox.MailboxApi.MailboxContact;
 import org.briarproject.bramble.mailbox.MailboxApi.MailboxFile;
 import org.briarproject.bramble.mailbox.MailboxApi.TolerableFailureException;
+import org.briarproject.bramble.api.network.CellularNetworkType;
+import org.briarproject.bramble.api.network.NetworkStatus;
 import org.briarproject.bramble.test.BrambleTestCase;
 import org.junit.Rule;
 import org.junit.Test;
@@ -709,6 +711,71 @@ public class MailboxApiTest extends BrambleTestCase {
 		assertEquals("/files/" + contactInboxId, request10.getPath());
 		assertEquals("GET", request10.getMethod());
 		assertToken(request10, token);
+	}
+
+	@Test
+	public void transferUsesActiveNetwork() {
+		NetworkStatus[] status = { new NetworkStatus(true, false, false,
+				CellularNetworkType.G2) };
+		MailboxApiImpl client = new MailboxApiImpl(httpClientProvider,
+				urlConverter, () -> status[0]);
+		assertEquals(1024, client.chunkSize());
+		status[0] = new NetworkStatus(true, false, false, CellularNetworkType.G3);
+		assertEquals(4096, client.chunkSize());
+		status[0] = new NetworkStatus(true, true, false);
+		assertEquals(16384, client.chunkSize());
+	}
+
+	@Test
+	public void resumeOrReplaceInterruptedBody() throws Exception {
+		for (int mode = 0; mode < 4; mode++) {
+			File file = folder.newFile();
+			MailboxFileId id = new MailboxFileId(getRandomId());
+			try (MockWebServer server = new MockWebServer()) {
+				server.enqueue(new MockResponse().setBody("abcdefgh")
+						.setHeader("ETag", "\"old\"")
+						.setSocketPolicy(okhttp3.mockwebserver.SocketPolicy.DISCONNECT_DURING_RESPONSE_BODY));
+				MockResponse next = new MockResponse().setBody("efgh")
+						.setResponseCode(206)
+						.setHeader("ETag", mode == 2 ? "\"new\"" : "\"old\"")
+						.setHeader("Content-Range", mode == 3 ? "bytes 3-7/8" : "bytes 4-7/8");
+				server.enqueue(mode == 1 ? new MockResponse().setBody("replacement") : next);
+				server.start();
+				MailboxProperties p = new MailboxProperties(getBaseUrl(server), token,
+						new ArrayList<>());
+				DownloadProgress.Interrupted failure = assertThrows(
+						DownloadProgress.Interrupted.class,
+						() -> api.getFile(p, contactOutboxId, id, file));
+				assertEquals(0, file.length());
+				server.takeRequest();
+				if (mode < 2) {
+					api.getFile(p, contactOutboxId, id, file, failure.progress);
+					assertEquals(mode == 0 ? "abcdefgh" : "replacement",
+							new String(readBytes(file), "UTF-8"));
+				} else {
+					assertThrows(ApiException.class, () -> api.getFile(p,
+							contactOutboxId, id, file, failure.progress));
+					assertEquals(0, file.length());
+				}
+				RecordedRequest retry = server.takeRequest();
+				assertEquals("bytes=4-", retry.getHeader("Range"));
+				assertEquals("\"old\"", retry.getHeader("If-Range"));
+			}
+		}
+	}
+
+	@Test
+	public void rejectOversizedBody() throws Exception {
+		try (MockWebServer server = new MockWebServer()) {
+			server.enqueue(new MockResponse().setBody(new Buffer().write(new byte[1048577])));
+			server.start();
+			File file = folder.newFile();
+			MailboxProperties p = new MailboxProperties(getBaseUrl(server), token,
+					new ArrayList<>());
+			assertThrows(ApiException.class, () -> api.getFile(p, contactOutboxId,
+					new MailboxFileId(getRandomId()), file));
+			assertEquals(0, file.length());
+		}
 	}
 
 	@Test

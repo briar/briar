@@ -23,6 +23,12 @@ import org.briarproject.bramble.api.mailbox.MailboxProperties;
 import org.briarproject.bramble.api.mailbox.MailboxVersion;
 import org.briarproject.nullsafety.NotNullByDefault;
 
+import org.briarproject.bramble.api.network.AdaptiveTransfer;
+import org.briarproject.bramble.api.network.NetworkManager;
+import org.briarproject.bramble.api.network.NetworkStatus;
+
+import java.io.FileInputStream;
+import java.io.InputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -44,7 +50,6 @@ import static java.util.Collections.sort;
 import static java.util.Locale.US;
 import static java.util.Objects.requireNonNull;
 import static okhttp3.internal.Util.EMPTY_REQUEST;
-import static org.briarproject.bramble.util.IoUtils.copyAndClose;
 import static org.briarproject.bramble.util.StringUtils.toHexString;
 
 @NotNullByDefault
@@ -61,9 +66,21 @@ class MailboxApiImpl implements MailboxApi {
 			.build();
 	private final UrlConverter urlConverter;
 
+	private final NetworkManager network;
+
+	MailboxApiImpl(WeakSingletonProvider<OkHttpClient> provider,
+			UrlConverter converter) {
+		this(provider, converter, () -> new NetworkStatus(true, false, false));
+	}
+
+	int chunkSize() {
+		return AdaptiveTransfer.chunkSize(network.getNetworkStatus());
+	}
+
 	@Inject
 	MailboxApiImpl(WeakSingletonProvider<OkHttpClient> httpClientProvider,
-			UrlConverter urlConverter) {
+			UrlConverter urlConverter, NetworkManager network) {
+		this.network = network;
 		this.httpClientProvider = httpClientProvider;
 		this.urlConverter = urlConverter;
 		SimpleModule module = new SimpleModule("UniqueIdSerializer",
@@ -223,9 +240,22 @@ class MailboxApiImpl implements MailboxApi {
 	public void addFile(MailboxProperties properties, MailboxFolderId folderId,
 			File file) throws IOException, ApiException {
 		String path = "/files/" + folderId;
-		RequestBody body = RequestBody.create(FILE, file);
-		Response response = sendPostRequest(properties, path, body);
-		if (response.code() != 200) throw new ApiException();
+		RequestBody body = new RequestBody() {
+			@Override public MediaType contentType() { return FILE; }
+			@Override public long contentLength() { return file.length(); }
+
+			@Override
+			public void writeTo(okio.BufferedSink sink) throws IOException {
+				byte[] buffer = new byte[chunkSize()];
+				try (InputStream in = new FileInputStream(file)) {
+					int n;
+					while ((n = in.read(buffer)) != -1) sink.write(buffer, 0, n);
+				}
+			}
+		};
+		try (Response response = sendPostRequest(properties, path, body)) {
+			if (response.code() != 200) throw new ApiException();
+		}
 	}
 
 	@Override
@@ -270,15 +300,24 @@ class MailboxApiImpl implements MailboxApi {
 	public void getFile(MailboxProperties properties, MailboxFolderId folderId,
 			MailboxFileId fileId, File file)
 			throws IOException, ApiException, TolerableFailureException {
-		String path = "/files/" + folderId + "/" + fileId;
-		Response response = sendGetRequest(properties, path);
-		if (response.code() == 404) throw new TolerableFailureException();
-		if (response.code() != 200) throw new ApiException();
+		getFile(properties, folderId, fileId, file, new DownloadProgress());
+	}
 
-		ResponseBody body = response.body();
-		if (body == null) throw new ApiException();
-		FileOutputStream outputStream = new FileOutputStream(file);
-		copyAndClose(body.byteStream(), outputStream);
+	@Override
+	public void getFile(MailboxProperties properties, MailboxFolderId folderId,
+			MailboxFileId fileId, File file, DownloadProgress progress)
+			throws IOException, ApiException, TolerableFailureException {
+		String path = "/files/" + folderId + "/" + fileId;
+		Request.Builder request = getRequestBuilder(properties.getAuthToken())
+				.url(getBaseUrl(properties) + path).header("Accept-Encoding", "identity");
+		progress.prepare(request);
+		try (Response response = httpClientProvider.get().newCall(request.build()).execute()) {
+			if (response.code() == 404) throw new TolerableFailureException();
+			progress.read(response, chunkSize());
+		}
+		try (FileOutputStream out = new FileOutputStream(file)) {
+			progress.writeTo(out);
+		}
 	}
 
 	@Override

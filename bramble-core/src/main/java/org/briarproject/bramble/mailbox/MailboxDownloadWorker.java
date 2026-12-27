@@ -181,9 +181,16 @@ abstract class MailboxDownloadWorker implements MailboxWorker,
 		LOG.info("Downloading file");
 		File tempFile = mailboxFileManager.createTempFileForDownload();
 		try {
-			mailboxApi.getFile(mailboxProperties, file.folderId, file.fileId,
-					tempFile);
+			if (file.progress == null) {
+				mailboxApi.getFile(mailboxProperties, file.folderId, file.fileId,
+						tempFile);
+			} else {
+				mailboxApi.getFile(mailboxProperties, file.folderId, file.fileId,
+						tempFile, file.progress);
+			}
 		} catch (IOException | ApiException e) {
+			if (e instanceof DownloadProgress.Interrupted)
+				file.progress = ((DownloadProgress.Interrupted) e).progress;
 			if (!tempFile.delete()) {
 				LOG.warning("Failed to delete temporary file");
 			}
@@ -241,6 +248,7 @@ abstract class MailboxDownloadWorker implements MailboxWorker,
 
 		final MailboxFolderId folderId;
 		final MailboxFileId fileId;
+		@Nullable private DownloadProgress progress;
 
 		FolderFile(MailboxFolderId folderId, MailboxFileId fileId) {
 			this.folderId = folderId;

@@ -131,6 +131,9 @@ class AndroidNetworkManager implements NetworkManager, Service {
 			}
 			CellularNetworkType cellularType = wifi || !connected
 					? CellularNetworkType.NONE : getCellularNetworkType();
+			if (connected && net.getType() == android.net.ConnectivityManager.TYPE_MOBILE
+					&& cellularType == CellularNetworkType.UNKNOWN)
+				cellularType = mapTelephonyType(net.getSubtype());
 			return new NetworkStatus(connected, wifi, ipv6Only, cellularType);
 		} catch (SecurityException e) {
 			logException(LOG, WARNING, e);

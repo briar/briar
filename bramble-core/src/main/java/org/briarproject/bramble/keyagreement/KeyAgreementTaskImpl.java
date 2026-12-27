@@ -46,6 +46,7 @@ class KeyAgreementTaskImpl extends Thread implements KeyAgreementTask,
 	private final KeyAgreementConnector connector;
 	private Payload localPayload;
 	private Payload remotePayload;
+	private boolean requirePq;
 
 	@Inject
 	KeyAgreementTaskImpl(CryptoComponent crypto,
@@ -82,13 +83,15 @@ class KeyAgreementTaskImpl extends Thread implements KeyAgreementTask,
 	}
 
 	@Override
-	public synchronized void connectAndRunProtocol(Payload remotePayload) {
+	public synchronized void connectAndRunProtocol(Payload remotePayload,
+			boolean requirePq) {
 		if (this.localPayload == null)
 			throw new IllegalStateException(
 					"Must listen before connecting");
 		if (this.remotePayload != null)
 			throw new IllegalStateException(
 					"Already provided remote payload for this task");
+		this.requirePq = requirePq;
 		this.remotePayload = remotePayload;
 		start();
 	}
@@ -108,7 +111,7 @@ class KeyAgreementTaskImpl extends Thread implements KeyAgreementTask,
 		LOG.info("Starting BQP protocol");
 		KeyAgreementProtocol protocol = new KeyAgreementProtocol(this, crypto,
 				keyAgreementCrypto, payloadEncoder, transport, remotePayload,
-				localPayload, localKeyPair, alice, true);
+				localPayload, localKeyPair, alice, true, requirePq);
 		try {
 			SecretKey masterKey = protocol.perform();
 			KeyAgreementResult result =

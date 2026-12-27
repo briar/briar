@@ -64,8 +64,10 @@ public class AddNearbyContactIntroFragment extends BaseFragment {
 			@Nullable Bundle savedInstanceState) {
 		View v = inflater.inflate(R.layout.fragment_keyagreement_id, container,
 				false);
+		android.widget.CheckBox pq = v.findViewById(R.id.requirePq);
 		View button = v.findViewById(R.id.continueButton);
 		button.setOnClickListener(view -> {
+			viewModel.setRequirePq(pq.isChecked());
 			viewModel.stopDiscovery();
 			viewModel.onContinueClicked();
 			if (permissionManager.checkPermissions()) {

@@ -1,0 +1,3 @@
+<resources>
+	<string name="require_pq_nearby">Require hybrid ML-KEM for this pairing (experimental). Pairing will fail if unavailable.</string>
+</resources>
