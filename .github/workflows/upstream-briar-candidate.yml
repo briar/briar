@@ -1,0 +1,140 @@
+name: Build and test Briar-derived KLIQ candidate
+
+on:
+  push:
+    branches:
+      - 'kliq/**'
+  schedule:
+    - cron: "41 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: kliq-upstream-candidate
+  cancel-in-progress: false
+
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out KLIQ branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Fetch official Briar upstream
+        run: |
+          git remote add briar-upstream https://github.com/briar/briar.git
+          git fetch --no-tags briar-upstream master
+
+      - name: Create isolated candidate branch
+        id: candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="$(tr -d '\n\r ' < .github/upstream/briar-baseline.txt)"
+          HEAD="$(git rev-parse briar-upstream/master)"
+          if [[ ! "$BASE" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Invalid saved Briar baseline: $BASE" >&2
+            exit 1
+          fi
+          if [[ "$BASE" == "$HEAD" ]]; then
+            echo "No upstream changes."
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if ! git merge-base --is-ancestor "$BASE" "$HEAD"; then
+            echo "Upstream history diverged; refusing to guess or reset the baseline." >&2
+            exit 1
+          fi
+          SHORT="${HEAD:0:12}"
+          BRANCH="automation/briar-candidate-$SHORT"
+          git checkout -b "$BRANCH"
+          mapfile -t COMMITS < <(git rev-list --reverse --no-merges "$BASE..$HEAD")
+          if [[ ${#COMMITS[@]} -eq 0 ]]; then
+            echo "No non-merge commits to evaluate."
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          printf '%s\n' "${COMMITS[@]}" > /tmp/kliq-upstream-commits.txt
+          for commit in "${COMMITS[@]}"; do
+            echo "Attempting isolated cherry-pick: $commit"
+            if ! git cherry-pick -x "$commit"; then
+              git cherry-pick --abort || true
+              echo "Cherry-pick conflict at $commit; no candidate was pushed." >&2
+              exit 1
+            fi
+          done
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          echo "head=$HEAD" >> "$GITHUB_OUTPUT"
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+          echo "has_changes=true" >> "$GITHUB_OUTPUT"
+
+      - name: Build and test candidate
+        if: steps.candidate.outputs.has_changes == 'true'
+        run: |
+          ./gradlew --no-daemon :briar-android:assembleOfficialDebug :briar-android:bundleOfficialRelease
+          ./gradlew --no-daemon :bramble-api:test :bramble-core:test
+
+      - name: Publish candidate branch and open draft pull request
+        if: steps.candidate.outputs.has_changes == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_BRANCH: ${{ steps.candidate.outputs.branch }}
+          UPSTREAM_HEAD: ${{ steps.candidate.outputs.head }}
+          UPSTREAM_BASE: ${{ steps.candidate.outputs.base }}
+          TARGET_BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git push origin "$CANDIDATE_BRANCH"
+          TITLE="Automated Briar candidate for KLIQ: ${UPSTREAM_HEAD:0:12}"
+          BODY=$(cat <<EOF
+          ## Automatically prepared upstream candidate
+
+          - Official source: https://github.com/briar/briar
+          - Previous reviewed baseline: `$UPSTREAM_BASE`
+          - Upstream HEAD: https://github.com/briar/briar/commit/$UPSTREAM_HEAD
+          - Candidate branch: `$CANDIDATE_BRANCH`
+
+          The upstream commits were cherry-picked in an isolated branch. This workflow ran the KLIQ Android debug build, release bundle build, and API/core tests before opening this draft.
+
+          **This is not an approval to ship or merge.** Upstream changes can alter cryptographic behavior, peer discovery, message formats, or restore Briar compatibility. CI success proves build/test compatibility only; it is not a security audit or proof of KLIQ protocol independence.
+
+          Keep this PR in draft until the diff is reviewed for KLIQ network isolation, cryptographic domain separation, data migration, GPL notices, and regression coverage.
+          EOF
+          )
+          EXISTING=$(gh pr list --state all --head "$CANDIDATE_BRANCH" --json url --jq '.[0].url // empty')
+          if [[ -n "$EXISTING" ]]; then
+            echo "Candidate PR already exists: $EXISTING"
+          else
+            gh pr create --draft --base "$TARGET_BRANCH" --head "$CANDIDATE_BRANCH" --title "$TITLE" --body "$BODY"
+          fi
+
+      - name: Advance reviewed baseline after candidate PR is prepared
+        if: steps.candidate.outputs.has_changes == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM_HEAD: ${{ steps.candidate.outputs.head }}
+          TARGET_BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git fetch origin "$TARGET_BRANCH"
+          git checkout "$TARGET_BRANCH"
+          printf '%s\n' "$UPSTREAM_HEAD" > .github/upstream/briar-baseline.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/upstream/briar-baseline.txt
+          git commit -m "chore(kliq): record processed Briar upstream baseline"
+          git push origin "$TARGET_BRANCH"
