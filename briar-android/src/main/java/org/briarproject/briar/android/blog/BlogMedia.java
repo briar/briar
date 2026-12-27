@@ -7,6 +7,8 @@ import android.media.MediaFormat;
 import android.media.MediaMetadataRetriever;
 import android.media.MediaPlayer;
 import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 import android.view.WindowManager;
@@ -247,7 +249,9 @@ final class BlogMedia {
 			}
 			@Override public void surfaceChanged(SurfaceHolder h, int f, int w, int height) {}
 			@Override public void surfaceDestroyed(SurfaceHolder holder) {
-				dialog.dismiss();
+				// This can be called while the dialog is being dismissed.
+				// Dismissing again from here would crash, so do it later.
+				new Handler(Looper.getMainLooper()).post(dialog::dismiss);
 			}
 		});
 		dialog.show();
