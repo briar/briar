@@ -1,0 +1,95 @@
+# KLIQ Lite — Independent Protocol Architecture
+
+> Status: Architecture decision record (ADR), not an implementation or security audit.
+> Product: KLIQ Lite App
+> Upstream codebase: this repository's Briar-derived GPL-3.0 code
+> Design system: https://github.com/xxxxx-man99999/KLIO
+
+## Decision
+
+KLIQ is a separate messaging network. KLIQ clients must not join, identify as, discover, authenticate to, or exchange application messages with the Briar network. Briar is an upstream source of reusable implementation work and security fixes, not KLIQ's network, service, identity authority, or update server.
+
+The Android product must be independently installable alongside Briar and independently releasable through Google Play. A production release must use a KLIQ-specific application ID, signing key, app label, launcher assets, package namespace, storage namespace, and release pipeline. Debug builds are development artifacts only and are not the Play release.
+
+## Non-goals
+
+- No wire compatibility or federation with Briar.
+- No reuse of Briar network identifiers, protocol names, peer-discovery identifiers, contact exchange payloads, or network namespaces.
+- No automatic cherry-picking of upstream changes into production.
+- No claim that a new protocol is secure merely because it reuses cryptographic libraries or code from Briar.
+- No dependency on a central "Briar server" for messaging or software updates. Upstream source changes are reviewed from the Briar source repository; KLIQ app distribution and update delivery are separate concerns.
+
+## Required separation boundaries
+
+1. **Application identity:** choose a globally unique Android application ID before the first public release; use it consistently for manifests, Gradle, deep links, authorities, permissions, and Play Console.
+2. **Brand and legal identity:** replace Briar product branding in user-facing UI and assets with KLIQ branding, while retaining required copyright, license, notices, and modified-version attribution.
+3. **Local data:** use a KLIQ-specific database name, preference namespace, files/cache directories, backup rules, and migration policy. Never attempt to read Briar's private app data.
+4. **Cryptographic identity:** define KLIQ-specific domain-separation labels, identity formats, key-purpose identifiers, and versioning. Existing Briar identity records must not be accepted as KLIQ identities.
+5. **Peer discovery and transport:** define KLIQ-specific discovery/service identifiers and authenticated session negotiation. A KLIQ peer must reject a Briar peer as a different network, even if a transport can physically reach it.
+6. **Application protocol:** define KLIQ-owned message envelopes, content-type identifiers, handshake/version negotiation, replay handling, ordering, acknowledgements, and synchronization semantics. Do not silently reuse Briar protocol identifiers.
+7. **Network boundaries:** document each transport separately (for example, local Wi-Fi, Bluetooth, and any privacy network transport retained after review). Each transport must carry only authenticated KLIQ sessions.
+8. **Release/update channel:** publish KLIQ releases and update metadata under KLIQ-controlled project infrastructure. Upstream Briar commits are engineering inputs, not binary updates installed into KLIQ.
+
+## Safe upstream improvement policy
+
+For each upstream Briar change:
+
+1. Identify the exact upstream commit and affected modules.
+2. Classify it as UI, Android/platform, transport, cryptography, storage, protocol, or build tooling.
+3. Review the patch and its dependencies; do not merge solely because it is labelled a security fix.
+4. Reject or redesign changes that restore Briar wire compatibility, identifiers, peer discovery, or identity semantics.
+5. Port the smallest appropriate change and preserve its copyright/license notices.
+6. Add KLIQ regression tests, including tests proving KLIQ/Briar protocol rejection where applicable.
+7. Run unit, instrumentation, dependency, static-analysis, and release-build checks before shipping.
+8. Record source commit, adaptation, test evidence, and any security review in the changelog.
+
+Cryptographic primitives and audited libraries may be reused only after verifying their provenance, license, API contracts, parameter choices, and security assumptions. KLIQ must not invent cryptographic algorithms. Protocol design and cryptographic composition require independent expert review before production use.
+
+## Milestones and release gates
+
+### A. Inventory and isolation map
+- Inventory Briar modules, network entry points, identity derivation, peer discovery, handshake, transport, storage, and Android components.
+- Map every Briar-specific identifier and protocol constant.
+- Identify components that are safe to reuse unchanged, require adaptation, or must be replaced.
+
+### B. KLIQ identity and protocol specification
+- Specify identity/key lifecycle and domain separation.
+- Specify peer discovery and authenticated session negotiation.
+- Specify message framing, protocol versioning, replay protection, synchronization, and error handling.
+- Specify network isolation tests and downgrade/version behavior.
+- Obtain an independent security review before implementing production cryptographic protocol composition.
+
+### C. Android product separation
+- Establish KLIQ application ID and namespace.
+- Separate app data, database, preferences, authorities, notifications, deep links, and backup behavior.
+- Apply the KLIO design system and KLIQ assets.
+- Remove debug-only expiry/test behavior from the production release path; verify the release artifact rather than assuming debug behavior represents release behavior.
+
+### D. Verification and distribution
+- Prove KLIQ and Briar cannot establish application-level sessions with each other.
+- Prove two KLIQ installations can establish sessions and exchange messages.
+- Test upgrades, fresh installs, key rotation/recovery, offline transports, low-bandwidth behavior, and interrupted synchronization.
+- Build a signed Android App Bundle (AAB) using a KLIQ-controlled signing key and Play release configuration.
+- Publish corresponding source and notices as required by GPL-3.0.
+
+## Current repository observations
+
+The Android module currently declares the application ID `org.briarproject.briar.android`, namespace `org.briarproject.briar`, and Briar-specific application/service classes. The identity implementation includes a Briar-specific author-ID label. These are concrete separation points, not a complete inventory.
+
+The Android module currently has distinct debug and release build types. The release build type is not the same thing as a debug build; however, a separate KLIQ application identity and signing/release pipeline still need to be established and verified.
+
+## Acceptance criteria
+
+KLIQ is not ready for public release until all of the following are true:
+
+- It installs beside Briar without package or data collision.
+- It has a unique KLIQ identity and protocol namespace.
+- KLIQ peers communicate with KLIQ peers only; Briar peers are rejected at the authenticated protocol boundary.
+- No Briar app identity, network identifier, or Briar-specific UI branding leaks into the KLIQ product except required legal attribution.
+- The production AAB is signed with the KLIQ release key and passes Play Console checks.
+- Required GPL-3.0 notices and corresponding source availability are in place.
+- Security and interoperability tests have documented passing results.
+
+---
+
+This document records the selected direction. It does not claim that the independent protocol, Android separation, security review, or Google Play release has already been implemented.
