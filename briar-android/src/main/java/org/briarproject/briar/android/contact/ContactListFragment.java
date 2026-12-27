@@ -5,7 +5,8 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
+import android.view.MenuItem;
+import android.widget.PopupMenu;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
@@ -29,8 +30,6 @@ import javax.inject.Inject;
 import androidx.annotation.UiThread;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import io.github.kobakei.materialfabspeeddial.FabSpeedDial;
-import io.github.kobakei.materialfabspeeddial.FabSpeedDial.OnMenuItemClickListener;
 
 import static com.google.android.material.snackbar.BaseTransientBottomBar.LENGTH_INDEFINITE;
 import static org.briarproject.briar.android.conversation.ConversationActivity.CONTACT_ID;
@@ -38,8 +37,7 @@ import static org.briarproject.briar.android.conversation.ConversationActivity.C
 @MethodsNotNullByDefault
 @ParametersNotNullByDefault
 public class ContactListFragment extends BaseFragment
-		implements OnMenuItemClickListener,
-		OnContactClickListener<ContactListItem> {
+		implements OnContactClickListener<ContactListItem> {
 
 	public static final String TAG = ContactListFragment.class.getName();
 
@@ -49,7 +47,9 @@ public class ContactListFragment extends BaseFragment
 	private ContactListViewModel viewModel;
 	private final ContactListAdapter adapter = new ContactListAdapter(this);
 	private BriarRecyclerView list;
-	private FabSpeedDial speedDial;
+	private FloatingActionButton addContactButton;
+	@Nullable
+	private PopupMenu contactActionsMenu;
 
 	/**
 	 * The Snackbar is non-null when shown and null otherwise.
@@ -87,8 +87,14 @@ public class ContactListFragment extends BaseFragment
 		View contentView = inflater.inflate(R.layout.fragment_contact_list,
 				container, false);
 
-		speedDial = contentView.findViewById(R.id.speedDial);
-		speedDial.addOnMenuItemClickListener(this);
+		addContactButton = contentView.findViewById(R.id.speedDial);
+		contactActionsMenu = new PopupMenu(requireContext(), addContactButton);
+		contactActionsMenu.getMenuInflater().inflate(R.menu.contact_list_actions,
+				contactActionsMenu.getMenu());
+		contactActionsMenu.setOnMenuItemClickListener(this::onMenuItemClick);
+		addContactButton.setOnClickListener(view -> {
+			if (contactActionsMenu != null) contactActionsMenu.show();
+		});
 
 		list = contentView.findViewById(R.id.list);
 		list.setLayoutManager(new LinearLayoutManager(requireContext()));
@@ -120,16 +126,17 @@ public class ContactListFragment extends BaseFragment
 		startActivity(i);
 	}
 
-	@Override
-	public void onMenuItemClick(FloatingActionButton fab, @Nullable TextView v,
-			int itemId) {
-		if (itemId == R.id.action_add_contact_nearby) {
+	private boolean onMenuItemClick(MenuItem item) {
+		if (item.getItemId() == R.id.action_add_contact_nearby) {
 			Intent intent =
 					new Intent(getContext(), AddNearbyContactActivity.class);
 			startActivity(intent);
-		} else if (itemId == R.id.action_add_contact_remotely) {
+			return true;
+		} else if (item.getItemId() == R.id.action_add_contact_remotely) {
 			startActivity(new Intent(getContext(), AddContactActivity.class));
+			return true;
 		}
+		return false;
 	}
 
 	@Override
@@ -147,8 +154,8 @@ public class ContactListFragment extends BaseFragment
 		super.onStop();
 		list.stopPeriodicUpdate();
 		dismissSnackBar();
-		// Close the speed dial to prevent a crash (#1672)
-		speedDial.closeMenu();
+		// Dismiss the contact actions menu when leaving the screen.
+		if (contactActionsMenu != null) contactActionsMenu.dismiss();
 	}
 
 	@UiThread
