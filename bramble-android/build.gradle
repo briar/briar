@@ -62,8 +62,8 @@ dependencies {
 
 	testImplementation "junit:junit:${rootProject.ext.junit_version}"
 	testImplementation "org.jmock:jmock:${rootProject.ext.jmock_version}"
-	testImplementation "org.jmock:jmock-junit4:$jmock_version"
-	testImplementation "org.jmock:jmock-imposters:$jmock_version"
+	testImplementation "org.jmock:jmock-junit4:${rootProject.ext.jmock_version}"
+	testImplementation "org.jmock:jmock-imposters:${rootProject.ext.jmock_version}"
 }
 
 def torLibsDir = 'src/main/jniLibs'
