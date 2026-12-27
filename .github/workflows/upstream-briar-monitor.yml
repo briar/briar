@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   issues: write
 
 concurrency:
@@ -151,4 +151,4 @@ jobs:
               core.notice(`Review issue already exists: #${duplicate.number}`);
             }
 
-            core.notice(`Created or confirmed upstream review for ${commits.length} commits and advanced baseline to ${head}.`);
+            core.notice(`Created or confirmed upstream review for ${commits.length} commits. The reviewed baseline remains unchanged until a candidate is prepared.`);
