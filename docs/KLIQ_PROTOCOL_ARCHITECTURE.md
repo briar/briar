@@ -146,3 +146,10 @@ This document records the selected direction. It does not claim that the indepen
 - Changed `SyncConstants.PROTOCOL_VERSION` from `0` to `1` for KLIQ.
 - KLIQ sync records are now emitted with version 1 and the sync reader only accepts version 1; Briar version-0 records are rejected at the sync-record boundary.
 - This is intentionally a narrow compatibility boundary. It does **not** replace the existing record types, message envelope, offer/request/ack flow, message identifiers, or application protocol semantics. Those remain follow-up protocol-design work and require dedicated interoperability tests before production.
+
+
+## Automatic upstream monitoring
+
+The KLIQ branch includes `.github/workflows/upstream-briar-monitor.yml`. It monitors the official `briar/briar` GitHub mirror, compares new upstream commits with the saved baseline in `.github/upstream/briar-baseline.txt`, classifies changed paths, and opens a GitHub issue containing commit links, changed files, and KLIQ-specific review rules. It runs on pushes to KLIQ branches and can be started manually. A weekly schedule is also declared; GitHub only executes scheduled workflows from the repository's default branch, so weekly execution will remain dormant until this workflow is merged into the default branch. This project branch deliberately does not modify `master`.
+
+The monitor is intentionally **review automation, not automatic code import**. It does not cherry-pick, merge, or ship upstream changes. This prevents an upstream change from silently restoring Briar protocol compatibility or introducing an unreviewed cryptographic change. A reviewer must classify each candidate as port, adapt, reject, or not applicable, then implement and test approved changes on a KLIQ branch.
