@@ -30,3 +30,20 @@ Publish a durable, no-charge link to the exact corresponding source for every bi
 * New notification URIs use `kliq-content://<applicationId>/…`. Dismiss stale notifications from earlier builds. The setup path for new Mailbox pairings is unavailable; existing paired-state management is retained.
 * `MessagingManagerIntegrationTest.kliqQueuedArabicMessagesAndReply` checks two queued UTF-8 messages, a reply and another sync across separate test databases. `SyncIntegrationTest` checks a serialized v1 ACK and rejection of v0 and v2. These are JVM checks, not handset, radio, or full peer interoperability tests.
 * Visual reference: existing adaptive K mark, purple ground and gold accent. Reuse the mark on legacy launchers and day/night startup and account screens. Verify launcher masks, Arabic RTL, text scaling and contrast on hardware before approval.
+
+## 0.1.2 development build (code 3)
+
+Two peers that generate identical client version updates in the same millisecond
+can acknowledge the same message ID without delivering the remote update.
+KLIQ now serializes the multi-client list in ascending order for the lower
+AuthorId and descending order for the higher one. Message structure, clocks,
+keys and stored records do not change. This prevents identical updates between
+two upgraded peers with at least two distinct registered client versions. It
+does not repair already stalled records or guarantee mixed-version or single-
+client sessions. Upgrade both endpoints for testing.
+
+`SimplexMessagingIntegrationTest` exercises independent databases and real
+loopback TCP sockets on both running and synchronized fixed clocks, including
+an attachment event, disconnect, queued Arabic reply and reconnect. Contacts
+are preconfigured with a test secret. This is not pairing, radio, LAN, Tor,
+Mailbox, Android device or upgrade coverage.

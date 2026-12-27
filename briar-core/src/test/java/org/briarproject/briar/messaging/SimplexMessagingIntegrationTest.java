@@ -15,6 +15,8 @@ import org.briarproject.bramble.api.sync.event.MessageStateChangedEvent;
 import org.briarproject.bramble.api.sync.event.MessagesSentEvent;
 import org.briarproject.bramble.test.BrambleTestCase;
 import org.briarproject.bramble.test.TestDatabaseConfigModule;
+import org.briarproject.bramble.system.TimeTravelModule;
+import org.briarproject.bramble.test.TestDuplexTransportConnection;
 import org.briarproject.bramble.test.TestTransportConnectionReader;
 import org.briarproject.bramble.test.TestTransportConnectionWriter;
 import org.briarproject.briar.api.attachment.AttachmentHeader;
@@ -25,15 +27,21 @@ import org.briarproject.briar.api.messaging.event.AttachmentReceivedEvent;
 import org.briarproject.briar.api.messaging.event.PrivateMessageReceivedEvent;
 import org.briarproject.nullsafety.NotNullByDefault;
 import org.junit.After;
-import org.junit.Before;
 import org.junit.Test;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.InputStream;
+import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.CountDownLatch;
 
+import static java.util.Collections.emptyList;
 import static java.util.Collections.singletonList;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.briarproject.bramble.api.sync.validation.MessageState.DELIVERED;
@@ -42,6 +50,10 @@ import static org.briarproject.bramble.test.TestUtils.deleteTestDirectory;
 import static org.briarproject.bramble.test.TestUtils.getSecretKey;
 import static org.briarproject.bramble.test.TestUtils.getTestDirectory;
 import static org.briarproject.briar.api.autodelete.AutoDeleteConstants.MIN_AUTO_DELETE_TIMER_MS;
+import static org.briarproject.bramble.test.TestPluginConfigModule.DUPLEX_TRANSPORT_ID;
+import static org.briarproject.briar.api.autodelete.AutoDeleteConstants.NO_AUTO_DELETE_TIMER;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 public class SimplexMessagingIntegrationTest extends BrambleTestCase {
@@ -57,19 +69,98 @@ public class SimplexMessagingIntegrationTest extends BrambleTestCase {
 
 	private SimplexMessagingIntegrationTestComponent alice, bob;
 
-	@Before
-	public void setUp() {
+	private void createDevices(boolean fixed) {
 		assertTrue(testDir.mkdirs());
 		alice = DaggerSimplexMessagingIntegrationTestComponent.builder()
+				.timeTravelModule(new TimeTravelModule(fixed))
 				.testDatabaseConfigModule(
 						new TestDatabaseConfigModule(aliceDir)).build();
 		SimplexMessagingIntegrationTestComponent.Helper
 				.injectEagerSingletons(alice);
 		bob = DaggerSimplexMessagingIntegrationTestComponent.builder()
+				.timeTravelModule(new TimeTravelModule(fixed))
 				.testDatabaseConfigModule(new TestDatabaseConfigModule(bobDir))
 				.build();
 		SimplexMessagingIntegrationTestComponent.Helper
 				.injectEagerSingletons(bob);
+	}
+
+	@Test(timeout = 60000)
+	public void kliqTcpReconnectAndReply() throws Exception {
+		tcpReconnectAndReply(false);
+	}
+
+	@Test(timeout = 60000)
+	public void kliqSimultaneousVersionUpdates() throws Exception {
+		tcpReconnectAndReply(true);
+	}
+
+	private void tcpReconnectAndReply(boolean fixed) throws Exception {
+		createDevices(fixed);
+		if (fixed) {
+			alice.getTimeTravel().setCurrentTimeMillis(timestamp);
+			bob.getTimeTravel().setCurrentTimeMillis(timestamp);
+		}
+		Identity a = alice.getIdentityManager().createIdentity("Alice");
+		Identity b = bob.getIdentityManager().createIdentity("Bob");
+		ContactId bobId = setUp(alice, a, b.getLocalAuthor(), true);
+		ContactId aliceId = setUp(bob, b, a.getLocalAuthor(), false);
+		BlockingQueue<MessageId> inbox = new LinkedBlockingQueue<>();
+		CountDownLatch attachment = new CountDownLatch(1);
+		EventListener listener = event -> {
+			if (event instanceof PrivateMessageReceivedEvent) {
+				PrivateMessageReceivedEvent received =
+						(PrivateMessageReceivedEvent) event;
+				inbox.add(received.getMessageHeader().getId());
+			} else if (event instanceof AttachmentReceivedEvent) {
+				attachment.countDown();
+			}
+		};
+		alice.getEventBus().addListener(listener);
+		bob.getEventBus().addListener(listener);
+		try {
+			sendMessage(alice, bobId);
+			for (int round = 0; round < 2; round++) {
+				String reply = "وصلت الرسالة والمرفق";
+				if (round == 1) {
+					GroupId group = bob.getMessagingManager()
+							.getConversationId(aliceId);
+					PrivateMessage m = bob.getPrivateMessageFactory()
+							.createPrivateMessage(group, System.currentTimeMillis(),
+									reply, emptyList(), NO_AUTO_DELETE_TIMER);
+					bob.getMessagingManager().addLocalMessage(m);
+				}
+				InetAddress host = InetAddress.getLoopbackAddress();
+				try (ServerSocket server = new ServerSocket(0, 1, host);
+						Socket client = new Socket()) {
+					server.setSoTimeout(TIMEOUT_MS);
+					client.connect(new InetSocketAddress(host,
+							server.getLocalPort()), TIMEOUT_MS);
+					try (Socket peer = server.accept()) {
+						bob.getConnectionManager().manageIncomingConnection(
+								DUPLEX_TRANSPORT_ID, connection(peer));
+						alice.getConnectionManager().manageOutgoingConnection(
+								bobId, DUPLEX_TRANSPORT_ID, connection(client));
+						MessageId id = inbox.poll(15000, MILLISECONDS);
+						assertNotNull("TCP round " + round, id);
+						MessagingManager receiver = (round == 0 ? bob : alice)
+								.getMessagingManager();
+						assertEquals(round == 0 ? "Hi!" : reply,
+								receiver.getMessageText(id));
+						assertTrue(attachment.await(TIMEOUT_MS, MILLISECONDS));
+					}
+				}
+			}
+		} finally {
+			alice.getEventBus().removeListener(listener);
+			bob.getEventBus().removeListener(listener);
+		}
+	}
+
+	private TestDuplexTransportConnection connection(Socket socket)
+			throws java.io.IOException {
+		return new TestDuplexTransportConnection(socket.getInputStream(),
+				socket.getOutputStream());
 	}
 
 	@Test
@@ -83,6 +174,7 @@ public class SimplexMessagingIntegrationTest extends BrambleTestCase {
 	}
 
 	private void testWriteAndRead(boolean eager) throws Exception {
+		createDevices(false);
 		// Create the identities
 		Identity aliceIdentity =
 				alice.getIdentityManager().createIdentity("Alice");
