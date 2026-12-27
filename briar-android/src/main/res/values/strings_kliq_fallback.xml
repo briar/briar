@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English defaults for resources retained in translated resource folders. -->
+    <string name="add_contact_remote_connecting">Connecting…</string>
+    <string name="bluetooth_setting_disabled">Only when adding contacts</string>
+    <string name="bluetooth_setting_enabled">When contacts are nearby</string>
+    <string name="calculating_confirmation_code">Calculating confirmation code…</string>
+    <string name="choose_forum_name">Choose a name for your forum:</string>
+    <string name="codes_do_not_match">Codes do not match</string>
+    <string name="connected_to_contact">Connected to contact</string>
+    <string name="connection_error_explanation">Check that you are both using the same Wi-Fi network.</string>
+    <string name="connection_failed">Connection failed</string>
+    <string name="could_not_find_contact">KLIQ could not find your contact nearby.</string>
+    <string name="could_not_load_report_data">Could not load report data.</string>
+    <string name="dnkm_warning_dozed">%s could not run in the background.</string>
+    <string name="enter_confirmation_code">Please enter your contact’s confirmation code:</string>
+    <string name="enter_invitation_code">Please enter your contact’s invitation code:</string>
+    <string name="feedback_settings_title">Feedback</string>
+    <string name="groups_message_sent">Message sent</string>
+    <string name="interfering">This may mean that someone is interfering with your connection.</string>
+    <string name="introduction_response_error">Error responding to introduction</string>
+    <string name="notify_private_messages_setting">Show notifications for private messages</string>
+    <string name="options">Options</string>
+    <string name="pref_theme_auto">Automatic (daytime)</string>
+    <string name="qr_code_too_new">The QR code you scanned is from a newer version of %s.\n\nPlease update to the latest version and try again.</string>
+    <string name="qr_code_too_old">The QR code you scanned is from an older version of %s.\n\nPlease ask your contact to update to the latest version and try again.</string>
+    <string name="startup_failed_notification_text">Tap for more information.</string>
+    <string name="startup_failed_notification_title">KLIQ could not start</string>
+    <string name="uninstall_setting_summary">Uninstalling KLIQ will require manual confirmation in an emergency.</string>
+    <string name="uninstall_setting_title">Uninstall KLIQ</string>
+    <string name="waiting_for_contact">Waiting for contact…</string>
+    <string name="your_confirmation_code">Your confirmation code is:</string>
+    <string name="your_invitation_code">Your invitation code is:</string>
+</resources>
