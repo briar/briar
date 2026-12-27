@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<color name="briar_primary">@color/briar_night_800</color>
-	<color name="briar_accent">@color/briar_lime_600</color>
+	<color name="briar_primary">#501B66</color>
+	<color name="briar_accent">#FCD72E</color>
 
 	<color name="preference_category_background">@color/briar_night_950</color>
 
@@ -31,10 +31,10 @@
 	<color name="il_orange">@color/briar_orange_400</color>
 	<color name="il_red">@color/briar_red_500_new</color>
 
-	<color name="md_theme_tertiary">@color/briar_blue_400_new</color>
-	<color name="md_theme_onTertiary">@color/briar_blue_900</color>
-	<color name="md_theme_tertiaryContainer">@color/briar_blue_800_new</color>
-	<color name="md_theme_onTertiaryContainer">@color/briar_blue_300</color>
+	<color name="md_theme_tertiary">#FCD72E</color>
+	<color name="md_theme_onTertiary">#280D35</color>
+	<color name="md_theme_tertiaryContainer">#805F04</color>
+	<color name="md_theme_onTertiaryContainer">#FFF3C4</color>
 	<color name="md_theme_onBackground">#E0E4D2</color>
 	<color name="md_theme_onSurface">#E0E4D2</color>
 	<color name="md_theme_surfaceDim">@color/briar_night_700_new</color>
