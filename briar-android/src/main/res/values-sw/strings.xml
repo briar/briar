@@ -241,7 +241,7 @@ Umepoteza nenosiri.</string>
   <string name="duplicate_link_dialog_text_1_contact">Tayari una mawasiliano na kiunga hiki: 1%s
  </string>
   <!--This is a question asking whether two nicknames refer to the same person-->
-  <string name="duplicate_link_dialog_text_2">yani%sna%sni mtu mmoja?</string>
+  <string name="duplicate_link_dialog_text_2">yani%1$sna%2$sni mtu mmoja?</string>
   <!--This is a button for answering that two nicknames do indeed refer to the same person. This
 	string will be used in a dialog button, so if the translation of this string is longer than 20
 	characters, please use "Yes" instead, and use "No" for the "Different Person" button-->
@@ -250,7 +250,7 @@ Umepoteza nenosiri.</string>
 	will be used in a dialog button, so if the translation of this string longer than 20 characters,
 	please use "No" instead, and use "Yes" for the "Same Person" button-->
   <string name="different_person_button">Mtu Tofauti</string>
-  <string name="duplicate_link_dialog_text_3">%sna%swamekutumia kiunga sawa.\n\nMmoja wapo anajaribu kujuha ninani umewasiliana nae.\n\nUsi waambie umepokea kiunga hicho kwa mtu mwengine .</string>
+  <string name="duplicate_link_dialog_text_3">%1$sna%2$swamekutumia kiunga sawa.\n\nMmoja wapo anajaribu kujuha ninani umewasiliana nae.\n\nUsi waambie umepokea kiunga hicho kwa mtu mwengine .</string>
   <string name="pending_contact_updated_toast">mawasilano yalio subirishwa yamesasishwa </string>
   <!--Introductions-->
   <string name="introduction_onboarding_title">Tambulisha mawasiliano yako </string>
