@@ -13,5 +13,5 @@ dependencies {
 
 	testImplementation project(path: ':bramble-api', configuration: 'testOutput')
 
-	testImplementation "junit:junit:$junit_version"
+	testImplementation "junit:junit:${rootProject.ext.junit_version}"
 }
