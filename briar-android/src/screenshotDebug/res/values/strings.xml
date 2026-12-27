@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="app_name" translatable="false">Briar</string>
+	<string name="app_name" translatable="false">KLIQ Lite App</string>
 	<string name="app_package" translatable="false">app.kliq.lite.android.screenshot.debug</string>
 </resources>
