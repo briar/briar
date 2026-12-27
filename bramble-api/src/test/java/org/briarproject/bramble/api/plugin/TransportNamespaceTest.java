@@ -1,5 +1,6 @@
 package org.briarproject.bramble.api.plugin;
 
+import org.briarproject.bramble.api.mailbox.MailboxConstants;
 import org.briarproject.bramble.api.plugin.file.RemovableDriveConstants;
 import org.junit.Test;
 
@@ -19,5 +20,7 @@ public class TransportNamespaceTest {
 				WanTcpConstants.ID.getString());
 		assertEquals("app.kliq.protocol/transport/drive",
 				RemovableDriveConstants.ID.getString());
+		assertEquals("app.kliq.protocol/transport/mailbox",
+				MailboxConstants.ID.getString());
 	}
 }
