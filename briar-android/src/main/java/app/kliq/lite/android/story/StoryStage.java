@@ -56,7 +56,7 @@ class StoryStage extends FrameLayout {
 		super(ctx);
 		setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,
 				new int[] {0xff0c2141, 0xff1359ae, 0xff00695f}));
-		setLayoutDirection(LAYOUT_DIRECTION_LTR);
+		setLayoutDirection(LAYOUT_DIRECTION_LOCALE);
 	}
 
 	void show(StoryData s, boolean editable, @Nullable Runnable finished) {
@@ -198,7 +198,8 @@ class StoryStage extends FrameLayout {
 
 		TextView text = new TextView(getContext());
 		text.setText("♫ " + s.title + "\n" + s.artist);
-		text.setTextColor(Color.BLACK);
+		text.setTextColor(0xff102644);
+		text.setTextDirection(TEXT_DIRECTION_FIRST_STRONG);
 		text.setMaxLines(2);
 		text.setMaxWidth((int) (170 * dp));
 		text.setPadding(pad, 0, pad, 0);

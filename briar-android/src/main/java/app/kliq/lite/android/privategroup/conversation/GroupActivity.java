@@ -66,6 +66,8 @@ public class GroupActivity extends
 	public void onCreate(@Nullable Bundle state) {
 		super.onCreate(state);
 
+		textInput.showVoiceButton();
+		textInput.setOnVoiceClickListener(v -> toggleVoice());
 		Toolbar toolbar = setUpCustomToolbar(false);
 		// Open member list on Toolbar click
 		toolbar.setOnClickListener(v -> {
@@ -160,6 +162,132 @@ public class GroupActivity extends
 		} else super.onActivityResult(request, result, data);
 	}
 
+	private final org.briarproject.bramble.voice.AndroidVoiceRecorder recorder =
+			new org.briarproject.bramble.voice.AndroidVoiceRecorder();
+	@Nullable private java.io.File recording;
+	@Nullable private android.media.MediaPlayer player;
+	@Nullable private byte[] currentAudio;
+	private boolean prepared;
+	private final Runnable timeout = () -> {
+		if (recording != null) stopMedia();
+	};
+
+	private void toggleVoice() {
+		if (!Boolean.FALSE.equals(viewModel.isDissolved().getValue())) return;
+		if (recording != null) {
+			try {
+				recorder.stop();
+				java.io.File output = recording;
+				recording = null;
+				viewModel.sendVoice(output, () -> toast(R.string.kliq_voice_attach_error));
+			} catch (RuntimeException e) {
+				toast(R.string.kliq_voice_stop_error);
+			} finally {
+				stopMedia();
+			}
+			return;
+		}
+		String mic = android.Manifest.permission.RECORD_AUDIO;
+		if (androidx.core.content.ContextCompat.checkSelfPermission(this, mic) !=
+				android.content.pm.PackageManager.PERMISSION_GRANTED) {
+			androidx.core.app.ActivityCompat.requestPermissions(this, new String[]{mic}, 7202);
+			toast(R.string.kliq_voice_permission);
+			return;
+		}
+		stopMedia();
+		try {
+			recording = java.io.File.createTempFile("group-", ".m4a", getCacheDir());
+			recorder.start(recording);
+			textInput.setVoiceRecording(true);
+			textInput.postDelayed(timeout, 300000L);
+			toast(R.string.kliq_voice_active);
+		} catch (java.io.IOException | RuntimeException e) {
+			stopMedia();
+			toast(R.string.kliq_voice_start_error);
+		}
+	}
+
+	private void toast(int message) {
+		Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+	}
+
+	@Override
+	public void onVoiceClick(byte[] audio) {
+		if (recording != null) return;
+		if (player != null && java.util.Arrays.equals(currentAudio, audio)) {
+			if (!prepared) return;
+			try {
+				if (player.isPlaying()) player.pause();
+				else player.start();
+			} catch (IllegalStateException e) {
+				stopMedia();
+				toast(R.string.kliq_voice_unavailable);
+			}
+			return;
+		}
+		stopMedia();
+		java.io.File tmp = null;
+		try {
+			tmp = java.io.File.createTempFile("play-", ".m4a", getCacheDir());
+			try (java.io.FileOutputStream out = new java.io.FileOutputStream(tmp)) {
+				out.write(audio);
+			}
+			player = new android.media.MediaPlayer();
+			try (java.io.FileInputStream in = new java.io.FileInputStream(tmp)) {
+				player.setDataSource(in.getFD());
+			}
+			currentAudio = audio;
+			player.setOnPreparedListener(p -> {
+				if (p != player) return;
+				try {
+					p.start();
+					prepared = true;
+				} catch (IllegalStateException e) {
+					stopMedia();
+					toast(R.string.kliq_voice_unavailable);
+				}
+			});
+			player.setOnCompletionListener(p -> { if (p == player) stopMedia(); });
+			player.setOnErrorListener((p, what, extra) -> {
+				if (p != player) return true;
+				stopMedia();
+				toast(R.string.kliq_voice_unavailable);
+				return true;
+			});
+			player.prepareAsync();
+		} catch (java.io.IOException | RuntimeException e) {
+			stopMedia();
+			toast(R.string.kliq_voice_unavailable);
+		} finally {
+			if (tmp != null) tmp.delete();
+		}
+	}
+
+	private void stopMedia() {
+		if (textInput != null) {
+			textInput.removeCallbacks(timeout);
+			textInput.setVoiceRecording(false);
+		}
+		if (player != null) {
+			android.media.MediaPlayer old = player;
+			player = null;
+			currentAudio = null;
+			prepared = false;
+			old.release();
+		}
+		if (recording != null) {
+			try { recorder.cancel(); } catch (RuntimeException ignored) {}
+			recording.delete();
+			recording = null;
+		}
+	}
+
+	@Override
+	public void onStop() {
+		stopMedia();
+		super.onStop();
+	}
+
 	private void pickPhoto() {
 		if (!Boolean.FALSE.equals(viewModel.isDissolved().getValue())) return;
 		Intent i = new Intent(Intent.ACTION_GET_CONTENT);
@@ -187,6 +315,8 @@ public class GroupActivity extends
 
 	private void setGroupEnabled(boolean enabled) {
 		sendController.setReady(enabled);
+		textInput.setVoiceEnabled(enabled);
+		if (!enabled) stopMedia();
 		list.getRecyclerView().setAlpha(enabled ? 1f : 0.5f);
 
 		if (!enabled) {

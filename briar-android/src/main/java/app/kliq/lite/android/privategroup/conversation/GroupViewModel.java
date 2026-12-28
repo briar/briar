@@ -266,7 +266,7 @@ class GroupViewModel extends ThreadListViewModel<GroupMessageItem> {
 		cryptoExecutor.execute(() -> {
 			try {
 				byte[] image = compress(uri);
-				storePhoto(image);
+				storeMedia(image, false);
 			} catch (IOException e) {
 				androidExecutor.runOnUiThread(onError);
 			}
@@ -294,7 +294,24 @@ class GroupViewModel extends ThreadListViewModel<GroupMessageItem> {
 		}
 	}
 
-	private void storePhoto(byte[] image) {
+	void sendVoice(java.io.File file, Runnable onError) {
+		cryptoExecutor.execute(() -> {
+			try (java.io.DataInputStream in = new java.io.DataInputStream(
+					new java.io.FileInputStream(file))) {
+				long size = file.length();
+				if (size < 12 || size > 2 * 1024 * 1024) throw new IOException();
+				byte[] audio = new byte[(int) size];
+				in.readFully(audio);
+				storeMedia(audio, true);
+			} catch (IOException e) {
+				androidExecutor.runOnUiThread(onError);
+			} finally {
+				file.delete();
+			}
+		});
+	}
+
+	private void storeMedia(byte[] image, boolean voice) {
 		runOnDbThread(() -> {
 			try {
 				LocalAuthor author = identityManager.getLocalAuthor();
@@ -304,8 +321,10 @@ class GroupViewModel extends ThreadListViewModel<GroupMessageItem> {
 				long timestamp = max(clock.currentTimeMillis(),
 						count.getLatestMsgTime() + 1);
 				cryptoExecutor.execute(() -> {
-					String caption = "\uD83D\uDCF7";
-					GroupImageMessage msg = groupMessageFactory
+					String caption = voice ? "🎙" : "\uD83D\uDCF7";
+					GroupImageMessage msg = voice ? groupMessageFactory
+							.createVoiceMessage(groupId, timestamp, author,
+									previousMsgId, image) : groupMessageFactory
 							.createImageMessage(groupId, timestamp, null,
 									author, caption, previousMsgId, image);
 					runOnDbThread(false, txn -> {

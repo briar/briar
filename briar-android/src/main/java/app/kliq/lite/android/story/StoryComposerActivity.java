@@ -102,6 +102,9 @@ public class StoryComposerActivity extends BriarActivity {
 
 		LinearLayout form = new LinearLayout(this);
 		form.setOrientation(LinearLayout.VERTICAL);
+		int gap = getResources().getDimensionPixelSize(R.dimen.margin_medium);
+		form.setPadding(gap * 2, gap, gap * 2, gap * 2);
+		form.setBackgroundResource(R.color.card_background);
 		button(form, R.string.story_add_visual, () ->
 				visualPicker.launch(new String[] {"image/*", "video/mp4"}));
 		button(form, R.string.story_add_music, () ->
@@ -125,6 +128,8 @@ public class StoryComposerActivity extends BriarActivity {
 	private Button button(LinearLayout parent, int text, Runnable action) {
 		Button b = new Button(this);
 		b.setText(text);
+		b.setAllCaps(false);
+		b.setMinHeight(getResources().getDimensionPixelSize(R.dimen.text_input_height));
 		b.setOnClickListener(v -> {
 			if (!busy) action.run();
 		});
@@ -136,7 +141,14 @@ public class StoryComposerActivity extends BriarActivity {
 		EditText e = new EditText(this);
 		e.setHint(hint);
 		e.setInputType(inputType);
-		parent.addView(e);
+		int gap = getResources().getDimensionPixelSize(R.dimen.margin_medium);
+		e.setBackgroundResource(R.drawable.kliq_composer);
+		e.setPaddingRelative(gap * 2, gap, gap * 2, gap);
+		e.setMinHeight(getResources().getDimensionPixelSize(R.dimen.text_input_height));
+		e.setTextDirection(android.view.View.TEXT_DIRECTION_FIRST_STRONG);
+		LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+		lp.topMargin = gap;
+		parent.addView(e, lp);
 		return e;
 	}
 

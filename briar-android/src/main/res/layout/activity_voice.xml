@@ -4,21 +4,23 @@
 	android:layout_height="match_parent"
 	android:gravity="center"
 	android:orientation="vertical"
-	android:padding="32dp">
+	android:background="@color/card_background"
+	android:padding="24dp">
 
 	<TextView
 		android:id="@+id/voiceStatus"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:layout_marginBottom="24dp"
-		android:text="Loading voice message…"
+		android:text="@string/kliq_playback_loading"
 		android:textAppearance="?android:attr/textAppearanceMedium" />
 
 	<Button
 		android:id="@+id/playVoiceButton"
+		style="@style/BriarButton"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:enabled="false"
-		android:text="Play voice message" />
+		android:text="@string/play_voice_message" />
 
 </LinearLayout>

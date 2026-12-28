@@ -96,24 +96,30 @@ public class StoryViewerActivity extends BriarActivity {
 
 		LinearLayout root = new LinearLayout(this);
 		root.setOrientation(LinearLayout.VERTICAL);
-		root.setBackgroundColor(0xff000000);
+		root.setBackgroundColor(0xff0d141f);
 		root.setFitsSystemWindows(true);
 
 		header = new TextView(this);
 		header.setTextColor(0xffffffff);
-		header.setPadding(32, 24, 32, 24);
+		int gap = getResources().getDimensionPixelSize(R.dimen.margin_medium);
+		header.setTextSize(17);
+		header.setBackgroundResource(R.drawable.klio_gradient);
+		header.setPaddingRelative(2 * gap, 2 * gap, 2 * gap, 2 * gap);
 		root.addView(header);
 
 		FrameLayout frame = new FrameLayout(this);
 		stage = new StoryStage(this);
-		// Tap the left third to go back, elsewhere to go forward
+		// Use the leading third for back in either layout direction.
 		float[] downX = new float[1];
 		stage.setOnTouchListener((v, e) -> {
 			downX[0] = e.getX();
 			return false;
 		});
-		stage.setOnClickListener(v ->
-				move(downX[0] < v.getWidth() / 3f ? -1 : 1));
+		stage.setOnClickListener(v -> {
+			boolean rtl = v.getLayoutDirection() == android.view.View.LAYOUT_DIRECTION_RTL;
+			float fromStart = rtl ? v.getWidth() - downX[0] : downX[0];
+			move(fromStart < v.getWidth() / 3f ? -1 : 1);
+		});
 		frame.addView(stage, new FrameLayout.LayoutParams(-1, -1,
 				Gravity.CENTER));
 		root.addView(frame, new LinearLayout.LayoutParams(-1, 0, 1));
@@ -126,6 +132,9 @@ public class StoryViewerActivity extends BriarActivity {
 		for (String emoji : REACTIONS) {
 			Button b = new Button(this);
 			b.setText(emoji);
+			b.setBackgroundResource(android.R.color.transparent);
+			b.setPadding(0, 0, 0, 0);
+			b.setTextSize(22);
 			b.setOnClickListener(v -> reply(emoji));
 			reactions.addView(b, new LinearLayout.LayoutParams(0, -2, 1));
 		}
@@ -135,7 +144,15 @@ public class StoryViewerActivity extends BriarActivity {
 		EditText text = new EditText(this);
 		text.setHint(R.string.story_reply);
 		text.setTextColor(0xffffffff);
-		text.setHintTextColor(0xffaaaaaa);
+		text.setHintTextColor(0xffc1cfe3);
+		int gap = getResources().getDimensionPixelSize(R.dimen.margin_medium);
+		bar.setPadding(gap, 0, gap, gap);
+		bar.setGravity(Gravity.CENTER_VERTICAL);
+		text.setBackgroundResource(R.drawable.kliq_story_reply);
+		text.setPaddingRelative(gap * 2, gap, gap * 2, gap);
+		text.setMinHeight(getResources().getDimensionPixelSize(R.dimen.text_input_height));
+		text.setMaxLines(4);
+		text.setTextDirection(android.view.View.TEXT_DIRECTION_FIRST_STRONG);
 		// Don't advance while typing
 		text.setOnFocusChangeListener((v, focused) -> {
 			if (focused) stage.holdOpen();

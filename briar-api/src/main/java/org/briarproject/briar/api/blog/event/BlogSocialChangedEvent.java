@@ -11,4 +11,13 @@ import javax.annotation.concurrent.Immutable;
 @Immutable
 @NotNullByDefault
 public class BlogSocialChangedEvent extends Event {
+	private final boolean commentsChanged;
+
+	public BlogSocialChangedEvent(boolean commentsChanged) {
+		this.commentsChanged = commentsChanged;
+	}
+
+	public boolean commentsChanged() {
+		return commentsChanged;
+	}
 }

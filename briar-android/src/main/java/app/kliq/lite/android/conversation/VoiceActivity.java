@@ -55,7 +55,7 @@ public class VoiceActivity extends BriarActivity {
 	}
 
 	private void loadAttachment(AttachmentItem item) {
-		status.setText("Loading voice message…");
+		status.setText(R.string.kliq_playback_loading);
 		runOnDbThread(() -> {
 			File temp = null;
 			try {
@@ -74,13 +74,13 @@ public class VoiceActivity extends BriarActivity {
 						return;
 					}
 					playbackFile = file;
-					status.setText("Voice message ready");
+					status.setText(R.string.kliq_playback_ready);
 					playButton.setEnabled(true);
 				});
 			} catch (Exception e) {
 				if (temp != null) temp.delete();
 				runOnUiThreadUnlessDestroyed(() -> {
-					status.setText("Unable to load voice message");
+					status.setText(R.string.kliq_playback_load_error);
 					playButton.setEnabled(false);
 				});
 			}
@@ -93,8 +93,8 @@ public class VoiceActivity extends BriarActivity {
 			if (player != null) {
 				if (player.isPlaying()) {
 					player.pause();
-					playButton.setText("Play voice message");
-					status.setText("Paused");
+					playButton.setText(R.string.play_voice_message);
+					status.setText(R.string.kliq_playback_paused);
 				} else startPlayback(player);
 				return;
 			}
@@ -108,8 +108,8 @@ public class VoiceActivity extends BriarActivity {
 			player.setOnPreparedListener(this::startPlayback);
 			player.setOnCompletionListener(mp -> {
 				if (mp != player) return;
-				playButton.setText("Play voice message");
-				status.setText("Finished");
+				playButton.setText(R.string.play_voice_message);
+				status.setText(R.string.kliq_playback_finished);
 			});
 			player.prepareAsync();
 		} catch (Exception e) {
@@ -122,8 +122,8 @@ public class VoiceActivity extends BriarActivity {
 		try {
 			mp.start();
 			playButton.setEnabled(true);
-			playButton.setText("Pause voice message");
-			status.setText("Playing");
+			playButton.setText(R.string.kliq_playback_pause);
+			status.setText(R.string.kliq_playback_playing);
 		} catch (IllegalStateException e) {
 			playbackFailed();
 		}
@@ -133,8 +133,8 @@ public class VoiceActivity extends BriarActivity {
 		if (player != null) player.release();
 		player = null;
 		playButton.setEnabled(true);
-		playButton.setText("Play voice message");
-		status.setText("Unable to play voice message");
+		playButton.setText(R.string.play_voice_message);
+		status.setText(R.string.kliq_playback_play_error);
 	}
 
 	@Override

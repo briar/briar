@@ -71,4 +71,7 @@ public interface GroupMessageFactory {
 			@Nullable MessageId parentId, LocalAuthor author, String caption,
 			MessageId previousMsgId, byte[] image);
 
+	@CryptoExecutor
+	GroupImageMessage createVoiceMessage(GroupId groupId, long timestamp,
+			LocalAuthor author, MessageId previousMsgId, byte[] audio);
 }

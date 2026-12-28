@@ -1,0 +1,11 @@
+<resources>
+  <string name="group_voice_play">Play or pause voice message</string>
+  <string name="kliq_playback_loading">Loading voice message…</string>
+  <string name="kliq_playback_ready">Voice message ready</string>
+  <string name="kliq_playback_load_error">Unable to load voice message</string>
+  <string name="kliq_playback_paused">Paused</string>
+  <string name="kliq_playback_finished">Finished</string>
+  <string name="kliq_playback_pause">Pause voice message</string>
+  <string name="kliq_playback_playing">Playing</string>
+  <string name="kliq_playback_play_error">Unable to play voice message</string>
+</resources>

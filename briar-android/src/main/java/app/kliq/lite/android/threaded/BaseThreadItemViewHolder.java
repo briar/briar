@@ -61,11 +61,21 @@ public abstract class BaseThreadItemViewHolder<I extends ThreadItem>
 		makeLinksClickable(textView, listener::onLinkClick);
 
 		byte[] image = item.getImage();
+		if (imageView != null) imageView.setContentDescription(
+				getContext().getString(R.string.group_photo));
 		if (imageView == null) {
 			// Nothing to show
 		} else if (image == null) {
 			Glide.with(imageView).clear(imageView);
 			imageView.setVisibility(GONE);
+			imageView.setOnClickListener(null);
+		} else if ("🎙".equals(item.getText()) && image.length >= 12 &&
+				image[4] == 'f' && image[5] == 't' && image[6] == 'y' && image[7] == 'p') {
+			Glide.with(imageView).clear(imageView);
+			imageView.setVisibility(VISIBLE);
+			imageView.setImageResource(android.R.drawable.ic_media_play);
+			imageView.setContentDescription(getContext().getString(R.string.group_voice_play));
+			imageView.setOnClickListener(v -> listener.onVoiceClick(image));
 		} else {
 			imageView.setVisibility(VISIBLE);
 			Glide.with(imageView).load(image).into(imageView);

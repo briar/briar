@@ -16,14 +16,14 @@
 		android:id="@+id/appBarLayout"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:background="@color/msg_status_bubble_background">
+		android:background="#B30D141F">
 
 		<com.google.android.material.appbar.MaterialToolbar
 			android:id="@+id/toolbar"
 			style="@style/BriarToolbar"
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			android:background="@color/msg_status_bubble_background"
+			android:background="#B30D141F"
 			android:fitsSystemWindows="true">
 
 			<LinearLayout
@@ -33,6 +33,7 @@
 
 				<com.vanniktech.emoji.EmojiTextView
 					android:id="@+id/contactName"
+					android:textDirection="firstStrong"
 					style="@style/TextAppearance.AppCompat.Widget.ActionBar.Title.Inverse"
 					android:layout_width="wrap_content"
 					android:layout_height="match_parent"

@@ -61,6 +61,8 @@ public class BlogCommentsActivity extends BriarActivity
 	private GroupId blogId;
 	private MessageId postId;
 	private LinearLayout comments;
+	// Only touch these flags on the UI thread. Keep at most one read in flight.
+	private boolean active, loading, dirty;
 	private EditText input;
 
 	@Override
@@ -87,6 +89,7 @@ public class BlogCommentsActivity extends BriarActivity
 	@Override
 	public void onStart() {
 		super.onStart();
+		active = true;
 		eventBus.addListener(this);
 		notificationManager.blockBlogCommentNotification(postId);
 		load();
@@ -95,13 +98,15 @@ public class BlogCommentsActivity extends BriarActivity
 	@Override
 	public void onStop() {
 		super.onStop();
+		active = false;
 		eventBus.removeListener(this);
 		notificationManager.unblockBlogCommentNotification(postId);
 	}
 
 	@Override
 	public void eventOccurred(Event e) {
-		if (e instanceof BlogSocialChangedEvent) load();
+		if (e instanceof BlogSocialChangedEvent &&
+				((BlogSocialChangedEvent) e).commentsChanged()) runOnUiThread(this::load);
 	}
 
 	@Override
@@ -114,12 +119,26 @@ public class BlogCommentsActivity extends BriarActivity
 	}
 
 	private void load() {
+		if (!active) return;
+		if (loading) {
+			dirty = true;
+			return;
+		}
+		loading = true;
+		dirty = false;
 		dbExecutor.execute(() -> {
 			try {
 				PostSocial s = blogSocialManager.getPostSocial(blogId, postId);
-				runOnUiThread(() -> show(s));
+				runOnUiThread(() -> {
+					if (active) show(s);
+				});
 			} catch (DbException e) {
 				logException(LOG, WARNING, e);
+			} finally {
+				runOnUiThread(() -> {
+					loading = false;
+					if (dirty) load();
+				});
 			}
 		});
 	}
