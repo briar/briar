@@ -32,7 +32,9 @@ public class ContactChooserFragment extends BaseFragment
 	ViewModelProvider.Factory viewModelFactory;
 
 	private IntroductionViewModel viewModel;
-	private final ContactListAdapter adapter = new ContactListAdapter(this);
+	private final ContactListAdapter adapter = new ContactListAdapter(this,
+			c -> {
+			});
 	private BriarRecyclerView list;
 
 	@Override

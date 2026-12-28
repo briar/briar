@@ -17,6 +17,8 @@ import app.kliq.lite.android.fragment.BaseFragment;
 import app.kliq.lite.android.util.BriarSnackbarBuilder;
 import app.kliq.lite.android.view.BriarRecyclerView;
 import app.kliq.lite.android.widget.LinkDialogFragment;
+import app.kliq.lite.android.story.StoryComposerActivity;
+import app.kliq.lite.android.story.StoryViewerActivity;
 import org.briarproject.briar.api.blog.Blog;
 import org.briarproject.nullsafety.MethodsNotNullByDefault;
 import org.briarproject.nullsafety.ParametersNotNullByDefault;
@@ -132,6 +134,14 @@ public class FeedFragment extends BaseFragment
 			Intent i = new Intent(getActivity(), WriteBlogPostActivity.class);
 			i.putExtra(GROUP_ID, personalBlog.getId().getBytes());
 			startActivity(i);
+			return true;
+		} else if (itemId == R.id.action_new_story) {
+			startActivity(
+					new Intent(getActivity(), StoryComposerActivity.class));
+			return true;
+		} else if (itemId == R.id.action_my_story) {
+			startActivity(
+					StoryViewerActivity.intent(requireContext(), null));
 			return true;
 		} else if (itemId == R.id.action_rss_feeds) {
 			Intent i = new Intent(getActivity(), RssFeedActivity.class);

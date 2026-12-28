@@ -19,6 +19,8 @@ import app.kliq.lite.android.blog.RssFeedImportFailedDialogFragment;
 import app.kliq.lite.android.blog.RssFeedImportFragment;
 import app.kliq.lite.android.blog.RssFeedManageFragment;
 import app.kliq.lite.android.blog.WriteBlogPostActivity;
+import app.kliq.lite.android.story.StoryComposerActivity;
+import app.kliq.lite.android.story.StoryViewerActivity;
 import app.kliq.lite.android.contact.ContactListFragment;
 import app.kliq.lite.android.contact.add.nearby.AddNearbyContactActivity;
 import app.kliq.lite.android.contact.add.nearby.AddNearbyContactErrorFragment;
@@ -124,6 +126,10 @@ public interface ActivityComponent {
 	void inject(ForumActivity activity);
 	void inject(BlogActivity activity);
 	void inject(WriteBlogPostActivity activity);
+
+	void inject(StoryComposerActivity activity);
+
+	void inject(StoryViewerActivity activity);
 	void inject(BlogFragment fragment);
 	void inject(BlogPostFragment fragment);
 	void inject(ReblogFragment fragment);

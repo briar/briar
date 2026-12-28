@@ -1,0 +1,13 @@
+<resources>
+	<string name="blog_pick">إضافة صورة أو MP4 أو MP3</string>
+	<string name="blog_remove">إزالة المرفق</string>
+	<string name="blog_preview">معاينة المرفق</string>
+	<string name="blog_play">▶ تشغيل الفيديو</string>
+	<string name="blog_invalid">اختر صورة أو فيديو MP4 صالحًا بحد أقصى ٢ ميجابايت.</string>
+	<string name="blog_metadata">قد يحتوي الفيديو الأصلي على موقع التصوير وبيانات أخرى. احذفها قبل النشر إذا لزم الأمر.</string>
+	<string name="blog_unavailable">تعذّر فتح المرفق.</string>
+	<string name="blog_play_music">▶ تشغيل الموسيقى</string>
+	<string name="blog_playing">جاري تشغيل الموسيقى…</string>
+	<string name="blog_stop">إيقاف</string>
+	<string name="blog_clip_start">ابدأ مقطع الـ٣٠ ثانية من الثانية رقم</string>
+</resources>

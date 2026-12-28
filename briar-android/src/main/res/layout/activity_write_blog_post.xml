@@ -9,6 +9,27 @@
 
 	<include layout="@layout/toolbar" />
 
+	<LinearLayout
+		android:id="@+id/mediaControls"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:gravity="center"
+		android:orientation="horizontal">
+
+		<ImageView
+			android:id="@+id/mediaPreview"
+			android:layout_width="88dp"
+			android:layout_height="72dp"
+			android:contentDescription="@string/blog_preview"
+			android:visibility="gone" />
+
+		<Button
+			android:id="@+id/blogPick"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="@string/blog_pick" />
+	</LinearLayout>
+
 	<app.kliq.lite.android.view.LargeTextInputView
 		android:id="@+id/textInput"
 		android:layout_width="match_parent"
@@ -28,6 +49,6 @@
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:layout_gravity="center"
-		android:visibility="invisible" />
+		android:visibility="gone" />
 
 </LinearLayout>

@@ -21,6 +21,7 @@ import org.briarproject.briar.api.blog.Blog;
 import org.briarproject.briar.api.blog.BlogCommentHeader;
 import org.briarproject.briar.api.blog.BlogManager;
 import org.briarproject.briar.api.blog.BlogPostHeader;
+import org.briarproject.briar.api.blog.StoryData;
 import org.briarproject.briar.util.HtmlUtils;
 import org.briarproject.nullsafety.NotNullByDefault;
 
@@ -88,11 +89,20 @@ abstract class BaseViewModel extends DbViewModel implements EventListener {
 		List<BlogPostItem> items = new ArrayList<>(headers.size());
 		start = now();
 		for (BlogPostHeader h : headers) {
+			// Stories are shown in the story viewer, not as posts
+			if (isStory(txn, h)) continue;
 			BlogPostItem item = getItem(txn, h);
 			items.add(item);
 		}
 		logDuration(LOG, "Loading bodies", start);
 		return items;
+	}
+
+	@DatabaseExecutor
+	private boolean isStory(Transaction txn, BlogPostHeader h)
+			throws DbException {
+		return !(h instanceof BlogCommentHeader) && StoryData.MIME.equals(
+				blogManager.getPostMediaType(txn, h.getId()));
 	}
 
 	@DatabaseExecutor
@@ -104,11 +114,31 @@ abstract class BaseViewModel extends DbViewModel implements EventListener {
 			BlogCommentItem item = new BlogCommentItem(c);
 			text = getPostText(txn, item.getPostHeader().getId());
 			item.setText(text);
+			attachMedia(item);
 			return item;
 		} else {
 			text = getPostText(txn, h.getId());
-			return new BlogPostItem(h, text);
+			BlogPostItem item = new BlogPostItem(h, text);
+			attachMedia(item);
+			return item;
 		}
+	}
+
+	private void attachMedia(BlogPostItem item) {
+		MessageId id = item.getPostHeader().getId();
+		item.loader = (play, callback) -> runOnDbThread(() -> {
+			try {
+				String type = blogManager.getPostMediaType(id);
+				if (type == null) return;
+				boolean video = "video/mp4".equals(type);
+				boolean heavy = video || "audio/mpeg".equals(type);
+				byte[] bytes = heavy && !play ? null : blogManager.getPostMedia(id);
+				callback.loaded(type, bytes);
+			} catch (DbException e) {
+				logException(LOG, WARNING, e);
+				callback.loaded(null, null);
+			}
+		});
 	}
 
 	@DatabaseExecutor
@@ -135,6 +165,7 @@ abstract class BaseViewModel extends DbViewModel implements EventListener {
 
 	protected void onBlogPostAdded(BlogPostHeader header, boolean local) {
 		runOnDbThread(true, txn -> {
+			if (isStory(txn, header)) return;
 			BlogPostItem item = getItem(txn, header);
 			txn.attach(() -> onBlogPostItemAdded(item, local));
 		}, this::handleException);
