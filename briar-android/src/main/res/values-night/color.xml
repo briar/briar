@@ -8,9 +8,9 @@
 	<color name="color_primary">@android:color/white</color>
 
 	<color name="msg_in">@color/briar_night_700</color>
-	<color name="msg_out">@color/briar_blue_600</color>
+	<color name="msg_out">#64227F</color>
 	<color name="notice_in">@color/briar_night_800</color>
-	<color name="notice_out">@color/briar_blue_800</color>
+	<color name="notice_out">#501B66</color>
 	<color name="msg_stroke">@color/msg_stroke_dark</color>
 
 	<color name="window_background">@color/briar_night_950</color>

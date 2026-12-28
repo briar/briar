@@ -62,9 +62,9 @@
 	<color name="color_primary">#dd000000</color>
 
 	<color name="msg_in">@android:color/white</color>
-	<color name="msg_out">@color/briar_blue_400</color>
+	<color name="msg_out">#8E44AD</color>
 	<color name="notice_in">@color/briar_night_50</color>
-	<color name="notice_out">@color/briar_blue_600</color>
+	<color name="notice_out">#64227F</color>
 	<color name="msg_stroke_light">@color/briar_gray_300</color>
 	<color name="msg_stroke_dark">@color/briar_gray_900</color>
 	<color name="msg_stroke">@color/msg_stroke_light</color>
