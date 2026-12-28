@@ -29,7 +29,8 @@ jobs:
           cache: gradle
 
       - name: Install Android SDK 37
-        run: sdkmanager "platforms;android-37.0" "build-tools;37.0.0"
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0"
 
       - name: Build KLIQ debug APK and release AAB
         run: ./gradlew --no-daemon --warning-mode all --stacktrace :briar-android:assembleOfficialDebug :briar-android:bundleOfficialRelease
