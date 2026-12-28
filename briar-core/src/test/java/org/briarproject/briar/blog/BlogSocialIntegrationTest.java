@@ -1,5 +1,7 @@
 package org.briarproject.briar.blog;
 
+import org.briarproject.bramble.api.db.DbException;
+import org.briarproject.bramble.api.sync.MessageId;
 import org.briarproject.bramble.test.TestDatabaseConfigModule;
 import org.briarproject.briar.api.blog.Blog;
 import org.briarproject.briar.api.blog.BlogPost;
@@ -73,5 +75,53 @@ public class BlogSocialIntegrationTest
 		sync1To0(1, true);
 		assertEquals(0, social0.getPostSocial(blog0.getId(),
 				post.getMessage().getId()).getLikes());
+	}
+
+	@Test
+	public void testEditAndDeleteComment() throws Exception {
+		Blog blog0 = blogFactory.createBlog(author0);
+		BlogPost post = blogPostFactory.createBlogPost(blog0.getId(),
+				c0.getClock().currentTimeMillis(), null, author0, "post");
+		c0.getBlogManager().addLocalPost(post);
+		sync0To1(1, true);
+
+		BlogSocialManager social0 = c0.getBlogSocialManager();
+		BlogSocialManager social1 = c1.getBlogSocialManager();
+		MessageId postId = post.getMessage().getId();
+
+		social1.addComment(blog0.getId(), postId, "first");
+		sync1To0(1, true);
+		PostSocial.Comment c =
+				social0.getPostSocial(blog0.getId(), postId).getComments()
+						.get(0);
+		assertFalse(c.isOurs());
+
+		social1.editComment(blog0.getId(), postId, c.getId(), "second");
+		sync1To0(1, true);
+		c = social0.getPostSocial(blog0.getId(), postId).getComments().get(0);
+		assertEquals("second", c.getText());
+		assertTrue(c.isEdited());
+
+		social1.deleteComment(blog0.getId(), postId, c.getId());
+		sync1To0(1, true);
+		assertTrue(social0.getPostSocial(blog0.getId(), postId).getComments()
+				.isEmpty());
+	}
+
+	@Test(expected = DbException.class)
+	public void testCannotDeleteOthersComment() throws Exception {
+		Blog blog0 = blogFactory.createBlog(author0);
+		BlogPost post = blogPostFactory.createBlogPost(blog0.getId(),
+				c0.getClock().currentTimeMillis(), null, author0, "post");
+		c0.getBlogManager().addLocalPost(post);
+		sync0To1(1, true);
+		MessageId postId = post.getMessage().getId();
+		c1.getBlogSocialManager().addComment(blog0.getId(), postId, "mine");
+		sync1To0(1, true);
+		MessageId commentId = c0.getBlogSocialManager()
+				.getPostSocial(blog0.getId(), postId).getComments().get(0)
+				.getId();
+		c0.getBlogSocialManager()
+				.deleteComment(blog0.getId(), postId, commentId);
 	}
 }

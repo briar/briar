@@ -995,6 +995,13 @@ public class ConversationActivity extends BriarActivity
 	@Override
 	public void respondToRequest(ConversationRequestItem item,
 			boolean accept) {
+		if (accept && item.getRequestType() ==
+						ConversationRequestItem.RequestType.INTRODUCTION &&
+				viewModel.isStrictPq()) {
+			Toast.makeText(this, R.string.strict_pq_blocked,
+					Toast.LENGTH_LONG).show();
+			return;
+		}
 		item.setAnswered();
 		int position = adapter.findItemPosition(item);
 		if (position != INVALID_POSITION) {

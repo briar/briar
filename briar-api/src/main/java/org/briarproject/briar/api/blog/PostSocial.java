@@ -1,5 +1,6 @@
 package org.briarproject.briar.api.blog;
 
+import org.briarproject.bramble.api.sync.MessageId;
 import org.briarproject.bramble.api.identity.Author;
 import org.briarproject.nullsafety.NotNullByDefault;
 
@@ -40,14 +41,32 @@ public class PostSocial {
 	@NotNullByDefault
 	public static class Comment {
 
+		private final MessageId id;
 		private final Author author;
 		private final String text;
 		private final long timestamp;
+		private final boolean ours, edited;
 
-		public Comment(Author author, String text, long timestamp) {
+		public Comment(MessageId id, Author author, String text,
+				long timestamp, boolean ours, boolean edited) {
+			this.id = id;
 			this.author = author;
 			this.text = text;
 			this.timestamp = timestamp;
+			this.ours = ours;
+			this.edited = edited;
+		}
+
+		public MessageId getId() {
+			return id;
+		}
+
+		public boolean isOurs() {
+			return ours;
+		}
+
+		public boolean isEdited() {
+			return edited;
 		}
 
 		public Author getAuthor() {

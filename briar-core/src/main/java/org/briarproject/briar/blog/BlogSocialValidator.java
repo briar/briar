@@ -1,5 +1,7 @@
 package org.briarproject.briar.blog;
 
+import static org.briarproject.briar.blog.BlogSocialConstants.KEY_COMMENT_ID;
+import static org.briarproject.briar.blog.BlogSocialConstants.TYPE_EDIT;
 import org.briarproject.bramble.api.FormatException;
 import org.briarproject.bramble.api.client.BdfMessageContext;
 import org.briarproject.bramble.api.client.BdfMessageValidator;
@@ -69,6 +71,16 @@ class BlogSocialValidator extends BdfMessageValidator {
 			boolean liked = body.getBoolean(3);
 			meta.put(KEY_LIKED, liked);
 			content = liked;
+		} else if (type == TYPE_EDIT) {
+			BdfList edit = body.getList(3);
+			checkSize(edit, 2);
+			byte[] commentId = edit.getRaw(0);
+			checkLength(commentId, MessageId.LENGTH);
+			String text = edit.getString(1);
+			checkLength(text, 0, BlogSocialManager.MAX_COMMENT_LENGTH);
+			meta.put(KEY_COMMENT_ID, commentId);
+			meta.put(KEY_TEXT, text);
+			content = edit;
 		} else {
 			throw new FormatException();
 		}

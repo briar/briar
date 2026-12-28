@@ -1,5 +1,6 @@
 package app.kliq.lite.api.android;
 
+import org.briarproject.bramble.api.sync.MessageId;
 import android.app.Notification;
 
 import org.briarproject.bramble.api.contact.ContactId;
@@ -32,6 +33,7 @@ public interface AndroidNotificationManager {
 	int CONTACT_ADDED_NOTIFICATION_ID = 8;
 	int HOTSPOT_NOTIFICATION_ID = 9;
 	int MAILBOX_PROBLEM_NOTIFICATION_ID = 10;
+	int BLOG_COMMENT_NOTIFICATION_ID = 11;
 
 	// Channel IDs
 	String CONTACT_CHANNEL_ID = "contacts";
@@ -69,6 +71,13 @@ public interface AndroidNotificationManager {
 	void clearBlogPostNotification(GroupId g);
 
 	void clearAllBlogPostNotifications();
+
+	/**
+	 * Clears and suppresses comment notifications for the post being viewed.
+	 */
+	void blockBlogCommentNotification(MessageId postId);
+
+	void unblockBlogCommentNotification(MessageId postId);
 
 	void clearAllContactAddedNotifications();
 

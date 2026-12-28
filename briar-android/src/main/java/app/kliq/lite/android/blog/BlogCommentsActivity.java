@@ -1,5 +1,7 @@
 package app.kliq.lite.android.blog;
 
+import androidx.appcompat.app.AlertDialog;
+import app.kliq.lite.api.android.AndroidNotificationManager;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.format.DateUtils;
@@ -51,6 +53,8 @@ public class BlogCommentsActivity extends BriarActivity
 	@Inject
 	EventBus eventBus;
 	@Inject
+	AndroidNotificationManager notificationManager;
+	@Inject
 	@DatabaseExecutor
 	Executor dbExecutor;
 
@@ -84,6 +88,7 @@ public class BlogCommentsActivity extends BriarActivity
 	public void onStart() {
 		super.onStart();
 		eventBus.addListener(this);
+		notificationManager.blockBlogCommentNotification(postId);
 		load();
 	}
 
@@ -91,6 +96,7 @@ public class BlogCommentsActivity extends BriarActivity
 	public void onStop() {
 		super.onStop();
 		eventBus.removeListener(this);
+		notificationManager.unblockBlogCommentNotification(postId);
 	}
 
 	@Override
@@ -126,12 +132,18 @@ public class BlogCommentsActivity extends BriarActivity
 		for (PostSocial.Comment c : social.getComments()) {
 			CharSequence date =
 					DateUtils.getRelativeTimeSpanString(c.getTimestamp());
-			addLine(c.getAuthor().getName() + " · " + date + "\n"
-					+ c.getText());
+			String edited = c.isEdited() ?
+					" · " + getString(R.string.blog_comment_edited) : "";
+			TextView v = addLine(c.getAuthor().getName() + " · " + date +
+					edited + "\n" + c.getText());
+			if (c.isOurs()) {
+				v.setTextIsSelectable(false);
+				v.setOnClickListener(view -> showActions(c));
+			}
 		}
 	}
 
-	private void addLine(String text) {
+	private TextView addLine(String text) {
 		TextView v = new TextView(this);
 		int pad = getResources()
 				.getDimensionPixelSize(R.dimen.listitem_vertical_margin);
@@ -139,17 +151,74 @@ public class BlogCommentsActivity extends BriarActivity
 		v.setText(text);
 		v.setTextIsSelectable(true);
 		comments.addView(v);
+		return v;
 	}
 
-	private void send() {
-		String text = input.getText().toString().trim();
-		if (text.isEmpty()) return;
+	private void showActions(PostSocial.Comment c) {
+		String[] actions = {getString(R.string.blog_comment_edit),
+				getString(R.string.blog_comment_delete)};
+		new AlertDialog.Builder(this, R.style.BriarDialogTheme)
+				.setItems(actions, (d, which) -> {
+					if (which == 0) edit(c);
+					else confirmDelete(c);
+				})
+				.show();
+	}
+
+	private void edit(PostSocial.Comment c) {
+		EditText field = new EditText(this);
+		field.setText(c.getText());
+		new AlertDialog.Builder(this, R.style.BriarDialogTheme)
+				.setTitle(R.string.blog_comment_edit)
+				.setView(field)
+				.setPositiveButton(android.R.string.ok, (d, w) -> {
+					String text = field.getText().toString().trim();
+					if (!isValid(text)) return;
+					change(() -> blogSocialManager.editComment(blogId, postId,
+							c.getId(), text));
+				})
+				.setNegativeButton(android.R.string.cancel, null)
+				.show();
+	}
+
+	private void confirmDelete(PostSocial.Comment c) {
+		new AlertDialog.Builder(this, R.style.BriarDialogTheme)
+				.setMessage(R.string.blog_comment_delete_confirm)
+				.setPositiveButton(R.string.blog_comment_delete, (d, w) ->
+						change(() -> blogSocialManager.deleteComment(blogId,
+								postId, c.getId())))
+				.setNegativeButton(android.R.string.cancel, null)
+				.show();
+	}
+
+	private interface Change {
+		void run() throws DbException;
+	}
+
+	private void change(Change change) {
+		dbExecutor.execute(() -> {
+			try {
+				change.run();
+			} catch (DbException e) {
+				logException(LOG, WARNING, e);
+			}
+		});
+	}
+
+	private boolean isValid(String text) {
+		if (text.isEmpty()) return false;
 		if (text.getBytes(Charset.forName("UTF-8")).length
 				> BlogSocialManager.MAX_COMMENT_LENGTH) {
 			Toast.makeText(this, R.string.blog_comment_too_long,
 					Toast.LENGTH_SHORT).show();
-			return;
+			return false;
 		}
+		return true;
+	}
+
+	private void send() {
+		String text = input.getText().toString().trim();
+		if (!isValid(text)) return;
 		input.setText("");
 		dbExecutor.execute(() -> {
 			try {

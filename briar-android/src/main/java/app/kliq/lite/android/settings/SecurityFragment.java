@@ -70,6 +70,12 @@ public class SecurityFragment extends PreferenceFragmentCompat {
 	@Override
 	public void onViewCreated(View view, @Nullable Bundle savedInstanceState) {
 		super.onViewCreated(view, savedInstanceState);
+		SwitchPreferenceCompat strict =
+				requireNonNull(findPreference(StrictPq.PREF_STRICT_PQ));
+		viewModel.getStrictPq().observe(getViewLifecycleOwner(), on -> {
+			strict.setChecked(on);
+			enableAndPersist(strict);
+		});
 		// timeout depends on screenLock and gets disabled automatically
 		LifecycleOwner lifecycleOwner = getViewLifecycleOwner();
 		viewModel.getScreenLockTimeout().observe(lifecycleOwner, value -> {

@@ -1,5 +1,6 @@
 package app.kliq.lite.android.conversation;
 
+import app.kliq.lite.android.settings.StrictPq;
 import android.app.Application;
 import android.net.Uri;
 
@@ -89,6 +90,7 @@ public class ConversationViewModel extends DbViewModel
 			"showOnboardingImage";
 	private static final String SHOW_ONBOARDING_VOICE_EMOJI =
 			"showOnboardingVoiceEmoji";
+	private volatile boolean strictPq = true;
 	private static final String SHOW_ONBOARDING_INTRODUCTION =
 			"showOnboardingIntroduction";
 
@@ -308,6 +310,7 @@ public class ConversationViewModel extends DbViewModel
 
 		// we only show one onboarding dialog at a time
 		Settings settings = settingsManager.getSettings(SETTINGS_NAMESPACE);
+		strictPq = settings.getBoolean(StrictPq.PREF_STRICT_PQ, false);
 		if (format != TEXT_ONLY &&
 				settings.getBoolean(SHOW_ONBOARDING_IMAGE, true)) {
 			onOnboardingShown(SHOW_ONBOARDING_IMAGE);
@@ -430,6 +433,10 @@ public class ConversationViewModel extends DbViewModel
 
 	LiveData<PrivateMessageFormat> getPrivateMessageFormat() {
 		return privateMessageFormat;
+	}
+
+	boolean isStrictPq() {
+		return strictPq;
 	}
 
 	LiveEvent<Boolean> showImageOnboarding() {

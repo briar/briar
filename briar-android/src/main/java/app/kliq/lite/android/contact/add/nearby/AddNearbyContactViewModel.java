@@ -1,5 +1,7 @@
 package app.kliq.lite.android.contact.add.nearby;
 
+import org.briarproject.bramble.api.settings.SettingsManager;
+import app.kliq.lite.android.settings.StrictPq;
 import android.annotation.SuppressLint;
 import android.app.Application;
 import android.bluetooth.BluetoothAdapter;
@@ -181,6 +183,14 @@ class AddNearbyContactViewModel extends AndroidViewModel
 	@Nullable
 	private volatile KeyAgreementTask task;
 	private volatile boolean requirePq;
+	// Assume strict until the setting has been read
+	private volatile boolean strictPq = true;
+	private final MutableLiveData<Boolean> strictPqLive =
+			new MutableLiveData<>();
+
+	LiveData<Boolean> getStrictPq() {
+		return strictPqLive;
+	}
 
 	void setRequirePq(boolean required) {
 		requirePq = required;
@@ -198,8 +208,13 @@ class AddNearbyContactViewModel extends AndroidViewModel
 			PayloadParser payloadParser,
 			Provider<KeyAgreementTask> keyAgreementTaskProvider,
 			ContactExchangeManager contactExchangeManager,
-			ConnectionManager connectionManager) {
+			ConnectionManager connectionManager,
+			SettingsManager settingsManager) {
 		super(app);
+		ioExecutor.execute(() -> {
+			strictPq = StrictPq.isEnabled(settingsManager);
+			strictPqLive.postValue(strictPq);
+		});
 		this.eventBus = eventBus;
 		this.androidExecutor = androidExecutor;
 		this.ioExecutor = ioExecutor;
@@ -463,7 +478,8 @@ class AddNearbyContactViewModel extends AndroidViewModel
 		try {
 			Payload remotePayload = payloadParser.parse(result.getText());
 			gotRemotePayload = true;
-			currentTask.connectAndRunProtocol(remotePayload, requirePq);
+			currentTask.connectAndRunProtocol(remotePayload,
+					requirePq || strictPq);
 			state.postValue(new QrCodeScanned());
 		} catch (WrongQrCodeTypeException e) {
 			resetPayloadFlags();

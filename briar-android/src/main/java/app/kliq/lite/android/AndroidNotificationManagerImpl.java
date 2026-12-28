@@ -1,5 +1,10 @@
 package app.kliq.lite.android;
 
+import org.briarproject.bramble.api.sync.MessageId;
+import org.briarproject.briar.api.blog.event.BlogCommentReceivedEvent;
+import app.kliq.lite.android.activity.BriarActivity;
+import app.kliq.lite.android.blog.BlogCommentsActivity;
+import static android.app.PendingIntent.FLAG_UPDATE_CURRENT;
 import android.annotation.TargetApi;
 import android.app.Application;
 import android.app.Notification;
@@ -119,6 +124,8 @@ class AndroidNotificationManagerImpl implements AndroidNotificationManager,
 	@Nullable
 	private ContactId blockedContact = null;
 	@Nullable
+	private MessageId blockedCommentPost = null, commentNotificationPost = null;
+	@Nullable
 	private GroupId blockedGroup = null;
 	private boolean blockSignInReminder = false;
 	private boolean blockForums = false, blockGroups = false,
@@ -189,6 +196,7 @@ class AndroidNotificationManagerImpl implements AndroidNotificationManager,
 			clearGroupMessageNotification();
 			clearForumPostNotification();
 			clearBlogPostNotification();
+			notificationManager.cancel(BLOG_COMMENT_NOTIFICATION_ID);
 			clearContactAddedNotification();
 			clearMailboxProblemNotification();
 			return null;
@@ -252,6 +260,8 @@ class AndroidNotificationManagerImpl implements AndroidNotificationManager,
 		} else if (e instanceof ForumPostReceivedEvent) {
 			ForumPostReceivedEvent f = (ForumPostReceivedEvent) e;
 			showForumPostNotification(f.getGroupId());
+		} else if (e instanceof BlogCommentReceivedEvent) {
+			showBlogCommentNotification((BlogCommentReceivedEvent) e);
 		} else if (e instanceof BlogPostAddedEvent) {
 			BlogPostAddedEvent b = (BlogPostAddedEvent) e;
 			// Stories are marked on the contact's picture instead
@@ -603,6 +613,50 @@ class AndroidNotificationManagerImpl implements AndroidNotificationManager,
 	public void clearAllBlogPostNotifications() {
 		androidExecutor.runOnUiThread(
 				(Runnable) this::clearBlogPostNotification);
+	}
+
+	@UiThread
+	private void showBlogCommentNotification(BlogCommentReceivedEvent e) {
+		if (e.getPostId().equals(blockedCommentPost)) return;
+		if (!settings.getBoolean(PREF_NOTIFY_BLOG, true)) return;
+		BriarNotificationBuilder b =
+				new BriarNotificationBuilder(appContext, BLOG_CHANNEL_ID);
+		b.setSmallIcon(R.drawable.notification_blog);
+		b.setColorRes(R.color.briar_primary);
+		b.setContentTitle(appContext.getText(R.string.app_name));
+		b.setContentText(
+				appContext.getText(R.string.blog_new_comment_notification));
+		b.setNotificationCategory(CATEGORY_SOCIAL);
+		b.setAutoCancel(true);
+		setAlertProperties(b);
+		// Touching the notification opens the latest comments
+		Intent i = new Intent(appContext, BlogCommentsActivity.class);
+		i.putExtra(BriarActivity.GROUP_ID, e.getBlogId().getBytes());
+		i.putExtra("briar.POST_ID", e.getPostId().getBytes());
+		TaskStackBuilder t = TaskStackBuilder.create(appContext);
+		t.addNextIntent(new Intent(appContext, NavDrawerActivity.class));
+		t.addNextIntent(i);
+		b.setContentIntent(t.getPendingIntent(nextRequestId++,
+				getImmutableFlags(FLAG_UPDATE_CURRENT)));
+		commentNotificationPost = e.getPostId();
+		notificationManager.notify(BLOG_COMMENT_NOTIFICATION_ID, b.build());
+	}
+
+	@Override
+	public void blockBlogCommentNotification(MessageId postId) {
+		androidExecutor.runOnUiThread(() -> {
+			blockedCommentPost = postId;
+			if (postId.equals(commentNotificationPost)) {
+				notificationManager.cancel(BLOG_COMMENT_NOTIFICATION_ID);
+			}
+		});
+	}
+
+	@Override
+	public void unblockBlogCommentNotification(MessageId postId) {
+		androidExecutor.runOnUiThread(() -> {
+			if (postId.equals(blockedCommentPost)) blockedCommentPost = null;
+		});
 	}
 
 	@UiThread

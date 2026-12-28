@@ -66,6 +66,12 @@ public class AddNearbyContactIntroFragment extends BaseFragment {
 				false);
 		android.widget.CheckBox pq = v.findViewById(R.id.requirePq);
 		View button = v.findViewById(R.id.continueButton);
+		viewModel.getStrictPq().observe(getViewLifecycleOwner(), strict -> {
+			if (strict) {
+				pq.setChecked(true);
+				pq.setEnabled(false);
+			}
+		});
 		button.setOnClickListener(view -> {
 			viewModel.setRequirePq(pq.isChecked());
 			viewModel.stopDiscovery();

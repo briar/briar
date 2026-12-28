@@ -93,6 +93,12 @@ class SettingsViewModel extends DbViewModel implements EventListener {
 	private final MutableLiveData<String> screenLockTimeout =
 			new MutableLiveData<>();
 
+	private final MutableLiveData<Boolean> strictPq = new MutableLiveData<>();
+
+	LiveData<Boolean> getStrictPq() {
+		return strictPq;
+	}
+
 	@Inject
 	SettingsViewModel(Application application,
 			@DatabaseExecutor Executor dbExecutor,
@@ -205,6 +211,8 @@ class SettingsViewModel extends DbViewModel implements EventListener {
 		screenLockTimeout.postValue(String.valueOf(
 				settings.getInt(PREF_SCREEN_LOCK_TIMEOUT, defaultTimeout)
 		));
+		strictPq.postValue(
+				settings.getBoolean(StrictPq.PREF_STRICT_PQ, false));
 		notificationsManager.updateSettings(settings);
 	}
 

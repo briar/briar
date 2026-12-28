@@ -34,6 +34,15 @@
 			android:targetPackage="@string/app_package" />
 	</Preference>
 
+	<SwitchPreferenceCompat
+		android:enabled="false"
+		android:key="pref_key_strict_pq"
+		android:persistent="false"
+		android:summary="@string/pref_strict_pq_summary"
+		android:title="@string/pref_strict_pq_title"
+		app:iconSpaceReserved="false"
+		app:singleLineTitle="false" />
+
 	<PreferenceCategory
 		android:layout="@layout/preferences_category"
 		android:title="@string/panic_setting_title">

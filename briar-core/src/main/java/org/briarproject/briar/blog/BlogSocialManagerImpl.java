@@ -1,5 +1,10 @@
 package org.briarproject.briar.blog;
 
+import java.util.Arrays;
+import org.briarproject.briar.api.blog.BlogPostHeader;
+import org.briarproject.briar.api.blog.event.BlogCommentReceivedEvent;
+import static org.briarproject.briar.blog.BlogSocialConstants.KEY_COMMENT_ID;
+import static org.briarproject.briar.blog.BlogSocialConstants.TYPE_EDIT;
 import org.briarproject.bramble.api.FormatException;
 import org.briarproject.bramble.api.client.BdfIncomingMessageHook;
 import org.briarproject.bramble.api.client.ClientHelper;
@@ -97,9 +102,48 @@ class BlogSocialManagerImpl extends BdfIncomingMessageHook implements
 
 	@Override
 	protected DeliveryAction incomingMessage(Transaction txn, Message m,
-			BdfList body, BdfDictionary meta) {
+			BdfList body, BdfDictionary meta)
+			throws DbException, FormatException {
 		txn.attach(new BlogSocialChangedEvent());
+		if (meta.getInt(KEY_TYPE) == TYPE_COMMENT) notifyComment(txn, m, meta);
 		return ACCEPT_SHARE;
+	}
+
+	private void notifyComment(Transaction txn, Message m, BdfDictionary meta)
+			throws DbException, FormatException {
+		Author us = identityManager.getLocalAuthor(txn);
+		Author author = clientHelper.parseAndValidateAuthor(
+				meta.getList(KEY_AUTHOR));
+		if (author.equals(us)) return;
+		for (Blog b : blogManager.getBlogs(txn)) {
+			if (!getSocialGroup(b.getGroup()).getId().equals(m.getGroupId())) {
+				continue;
+			}
+			byte[] target = meta.getRaw(KEY_TARGET);
+			boolean concernsUs = b.getAuthor().equals(us);
+			if (!concernsUs) {
+				BdfDictionary query = BdfDictionary.of(
+						new BdfEntry(KEY_TARGET, target));
+				for (BdfDictionary d : clientHelper
+						.getMessageMetadataAsDictionary(txn, m.getGroupId(),
+								query).values()) {
+					if (d.getInt(KEY_TYPE) == TYPE_COMMENT &&
+							us.equals(clientHelper.parseAndValidateAuthor(
+									d.getList(KEY_AUTHOR)))) {
+						concernsUs = true;
+					}
+				}
+			}
+			if (!concernsUs) return;
+			// Find the post in this blog that the comment is about
+			for (BlogPostHeader h : blogManager.getPostHeaders(txn, b.getId())) {
+				if (Arrays.equals(target, getTarget(txn, h.getId()))) {
+					txn.attach(new BlogCommentReceivedEvent(b.getId(),
+							h.getId()));
+					return;
+				}
+			}
+		}
 	}
 
 	@Override
@@ -197,22 +241,57 @@ class BlogSocialManagerImpl extends BdfIncomingMessageHook implements
 				new BdfEntry(KEY_TARGET, getTarget(txn, postId)));
 		// The newest like message of each author wins
 		Map<Author, BdfDictionary> likes = new HashMap<>();
-		for (BdfDictionary d : clientHelper.getMessageMetadataAsDictionary(txn,
-				social.getId(), query).values()) {
-			Author a = clientHelper.parseAndValidateAuthor(
-					d.getList(KEY_AUTHOR));
-			long time = d.getLong(KEY_TIMESTAMP);
-			if (d.getInt(KEY_TYPE) == TYPE_COMMENT) {
-				comments.add(new PostSocial.Comment(a, d.getString(KEY_TEXT),
-						time));
+		Map<MessageId, BdfDictionary> added = new HashMap<>();
+		List<BdfDictionary> edits = new ArrayList<>();
+		for (Map.Entry<MessageId, BdfDictionary> entry : clientHelper
+				.getMessageMetadataAsDictionary(txn, social.getId(), query)
+				.entrySet()) {
+			BdfDictionary d = entry.getValue();
+			int type = d.getInt(KEY_TYPE);
+			if (type == TYPE_COMMENT) {
+				added.put(entry.getKey(), d);
+			} else if (type == TYPE_EDIT) {
+				edits.add(d);
 			} else {
+				Author a = clientHelper.parseAndValidateAuthor(
+						d.getList(KEY_AUTHOR));
 				BdfDictionary old = likes.get(a);
-				if (old == null || old.getLong(KEY_TIMESTAMP) < time) {
+				if (old == null || old.getLong(KEY_TIMESTAMP) <
+						d.getLong(KEY_TIMESTAMP)) {
 					likes.put(a, d);
 				}
 			}
 		}
 		Author us = identityManager.getLocalAuthor(txn);
+		for (Map.Entry<MessageId, BdfDictionary> entry : added.entrySet()) {
+			BdfDictionary d = entry.getValue();
+			Author a = clientHelper.parseAndValidateAuthor(
+					d.getList(KEY_AUTHOR));
+			String text = d.getString(KEY_TEXT);
+			boolean edited = false, deleted = false;
+			long latest = 0;
+			for (BdfDictionary e : edits) {
+				// Only the author of a comment can change it
+				if (!entry.getKey().equals(
+						new MessageId(e.getRaw(KEY_COMMENT_ID))) ||
+						!a.equals(clientHelper.parseAndValidateAuthor(
+								e.getList(KEY_AUTHOR)))) {
+					continue;
+				}
+				String newText = e.getString(KEY_TEXT);
+				if (newText.isEmpty()) {
+					deleted = true;
+				} else if (e.getLong(KEY_TIMESTAMP) > latest) {
+					latest = e.getLong(KEY_TIMESTAMP);
+					text = newText;
+					edited = true;
+				}
+			}
+			if (!deleted) {
+				comments.add(new PostSocial.Comment(entry.getKey(), a, text,
+						d.getLong(KEY_TIMESTAMP), a.equals(us), edited));
+			}
+		}
 		int count = 0;
 		boolean likedByUs = false;
 		for (Map.Entry<Author, BdfDictionary> e : likes.entrySet()) {
@@ -242,15 +321,50 @@ class BlogSocialManagerImpl extends BdfIncomingMessageHook implements
 	@Override
 	public void addComment(GroupId blogId, MessageId postId, String text)
 			throws DbException {
+		String trimmed = checkText(text);
+		db.transaction(false, txn -> {
+			try {
+				add(txn, blogId, postId, TYPE_COMMENT, trimmed);
+			} catch (FormatException e) {
+				throw new DbException(e);
+			}
+		});
+	}
+
+	@Override
+	public void editComment(GroupId blogId, MessageId postId,
+			MessageId commentId, String text) throws DbException {
+		change(blogId, postId, commentId, checkText(text));
+	}
+
+	@Override
+	public void deleteComment(GroupId blogId, MessageId postId,
+			MessageId commentId) throws DbException {
+		change(blogId, postId, commentId, "");
+	}
+
+	private String checkText(String text) {
 		String trimmed = text.trim();
 		int length = trimmed.getBytes(java.nio.charset.Charset.forName("UTF-8"))
 				.length;
 		if (length == 0 || length > MAX_COMMENT_LENGTH) {
 			throw new IllegalArgumentException();
 		}
+		return trimmed;
+	}
+
+	private void change(GroupId blogId, MessageId postId, MessageId commentId,
+			String text) throws DbException {
 		db.transaction(false, txn -> {
 			try {
-				add(txn, blogId, postId, TYPE_COMMENT, trimmed);
+				boolean ours = false;
+				for (PostSocial.Comment c :
+						load(txn, blogId, postId).getComments()) {
+					if (c.getId().equals(commentId) && c.isOurs()) ours = true;
+				}
+				if (!ours) throw new DbException();
+				add(txn, blogId, postId, TYPE_EDIT,
+						BdfList.of(commentId, text));
 			} catch (FormatException e) {
 				throw new DbException(e);
 			}
@@ -271,12 +385,13 @@ class BlogSocialManagerImpl extends BdfIncomingMessageHook implements
 		LocalAuthor author = identityManager.getLocalAuthor(txn);
 		BdfList authorList = clientHelper.toList(author);
 		long time = clock.currentTimeMillis();
-		if (type == TYPE_LIKE) {
+		// A newer like or edit must have a later timestamp than older ones
+		if (type != TYPE_COMMENT) {
 			BdfDictionary query = BdfDictionary.of(
 					new BdfEntry(KEY_TARGET, target));
 			for (BdfDictionary d : clientHelper.getMessageMetadataAsDictionary(
 					txn, social.getId(), query).values()) {
-				if (d.getInt(KEY_TYPE) == TYPE_LIKE) {
+				if (d.getInt(KEY_TYPE) == type) {
 					time = max(time, d.getLong(KEY_TIMESTAMP) + 1);
 				}
 			}
@@ -296,7 +411,13 @@ class BlogSocialManagerImpl extends BdfIncomingMessageHook implements
 		meta.put(KEY_TARGET, target);
 		meta.put(KEY_AUTHOR, authorList);
 		meta.put(KEY_TIMESTAMP, time);
-		meta.put(type == TYPE_LIKE ? KEY_LIKED : KEY_TEXT, content);
+		if (type == TYPE_EDIT) {
+			BdfList edit = (BdfList) content;
+			meta.put(KEY_COMMENT_ID, edit.getRaw(0));
+			meta.put(KEY_TEXT, edit.getString(1));
+		} else {
+			meta.put(type == TYPE_LIKE ? KEY_LIKED : KEY_TEXT, content);
+		}
 		clientHelper.addLocalMessage(txn, m, meta, true, false);
 		txn.attach(new BlogSocialChangedEvent());
 	}

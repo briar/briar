@@ -1,5 +1,9 @@
 package app.kliq.lite.android.contact.add.remote;
 
+import org.briarproject.bramble.api.db.DatabaseExecutor;
+import org.briarproject.bramble.api.settings.SettingsManager;
+import app.kliq.lite.android.settings.StrictPq;
+import java.util.concurrent.Executor;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
@@ -31,6 +35,12 @@ public class AddContactActivity extends BriarActivity implements
 	ViewModelProvider.Factory viewModelFactory;
 	private AddContactViewModel viewModel;
 
+	@Inject
+	SettingsManager settingsManager;
+	@Inject
+	@DatabaseExecutor
+	Executor dbExecutor;
+
 	@Override
 	public void injectActivity(ActivityComponent component) {
 		component.inject(this);
@@ -43,6 +53,16 @@ public class AddContactActivity extends BriarActivity implements
 		super.onCreate(state);
 		setContentView(R.layout.activity_fragment_container_toolbar);
 		setUpCustomToolbar(false);
+
+		dbExecutor.execute(() -> {
+			if (StrictPq.isEnabled(settingsManager)) {
+				runOnUiThread(() -> {
+					Toast.makeText(this, R.string.strict_pq_blocked,
+							LENGTH_LONG).show();
+					finish();
+				});
+			}
+		});
 
 		viewModel.onCreate();
 		viewModel.getRemoteLinkEntered().observeEvent(this, entered -> {

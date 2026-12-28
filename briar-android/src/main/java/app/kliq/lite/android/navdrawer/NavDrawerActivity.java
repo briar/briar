@@ -1,5 +1,6 @@
 package app.kliq.lite.android.navdrawer;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.drawable.Drawable;
@@ -124,6 +125,7 @@ public class NavDrawerActivity extends BriarActivity implements
 
 	private DrawerLayout drawerLayout;
 	private NavigationView navigation;
+	private BottomNavigationView bottomNavigation;
 
 	private BaseAdapter transportsAdapter;
 
@@ -192,6 +194,12 @@ public class NavDrawerActivity extends BriarActivity implements
 		Toolbar toolbar = setUpCustomToolbar(false);
 		drawerLayout = findViewById(R.id.drawer_layout);
 		navigation = findViewById(R.id.navigation);
+		bottomNavigation = findViewById(R.id.bottomNavigation);
+		bottomNavigation.setOnItemSelectedListener(item -> {
+			loadFragment(item.getItemId());
+			navigation.setCheckedItem(item.getItemId());
+			return true;
+		});
 		GridView transportsView = findViewById(R.id.transportsView);
 		LinearLayout transportsLayout = findViewById(R.id.transports);
 		transportsLayout.setOnClickListener(v -> {
@@ -370,7 +378,21 @@ public class NavDrawerActivity extends BriarActivity implements
 		startFragment(fragment);
 	}
 
+	// Keeps the bottom bar in step with the screen that is shown
+	private void updateBottomNavigation(BaseFragment f) {
+		bottomNavigation.setVisibility(
+				f instanceof SignOutFragment ? GONE : VISIBLE);
+		int id = 0;
+		if (f instanceof ContactListFragment) id = R.id.nav_btn_contacts;
+		else if (f instanceof GroupListFragment) id = R.id.nav_btn_groups;
+		else if (f instanceof ForumListFragment) id = R.id.nav_btn_forums;
+		else if (f instanceof FeedFragment) id = R.id.nav_btn_blogs;
+		// Checking the item doesn't call the selection listener
+		if (id != 0) bottomNavigation.getMenu().findItem(id).setChecked(true);
+	}
+
 	private void startFragment(BaseFragment f) {
+		updateBottomNavigation(f);
 		getSupportFragmentManager().beginTransaction()
 				.setCustomAnimations(R.anim.fade_in, R.anim.fade_out,
 						R.anim.fade_in, R.anim.fade_out)

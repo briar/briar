@@ -18,7 +18,7 @@ public interface BlogSocialManager {
 
 	int MAJOR_VERSION = 0;
 
-	int MINOR_VERSION = 0;
+	int MINOR_VERSION = 1;
 
 	int MAX_COMMENT_LENGTH = 4000;
 
@@ -34,6 +34,19 @@ public interface BlogSocialManager {
 	void toggleLike(GroupId blogId, MessageId postId) throws DbException;
 
 	void addComment(GroupId blogId, MessageId postId, String text)
+			throws DbException;
+
+	/**
+	 * Changes the text of one of our comments.
+	 */
+	void editComment(GroupId blogId, MessageId postId, MessageId commentId,
+			String text) throws DbException;
+
+	/**
+	 * Deletes one of our comments. Followers hide it when the deletion
+	 * reaches them.
+	 */
+	void deleteComment(GroupId blogId, MessageId postId, MessageId commentId)
 			throws DbException;
 
 }
