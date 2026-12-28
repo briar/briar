@@ -17,6 +17,7 @@
 
 		<app.kliq.lite.android.view.BriarRecyclerView
 			android:id="@+id/list"
+			android:background="@drawable/chat_doodle"
 			android:layout_width="match_parent"
 			android:layout_height="match_parent"
 			app:emptyText="@string/no_forum_posts"
