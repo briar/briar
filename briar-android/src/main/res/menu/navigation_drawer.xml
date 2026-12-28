@@ -23,6 +23,8 @@
 	</group>
 
 	<group android:checkableBehavior="single">
+		<item android:id="@+id/nav_btn_social" android:visible="false"
+			android:icon="@drawable/ic_group" android:title="@string/social_chat" />
 		<item
 			android:id="@+id/nav_btn_settings"
 			android:icon="@drawable/ic_settings_black"

@@ -29,7 +29,7 @@ import okhttp3.ResponseBody;
 class AudiusClient {
 
 	private static final String BASE = "https://api.audius.co/v1/tracks/";
-	private static final String APP = "briar-stories";
+	private static final String APP = "kliq-stories";
 
 	static class Track {
 		final String id, title, artist, artwork;
@@ -54,6 +54,15 @@ class AudiusClient {
 	}
 
 	List<Track> search(String query) throws IOException {
+		String clean = ArabicSearch.clean(query);
+		if (clean.isEmpty()) return new ArrayList<>();
+		List<Track> tracks = fetchTracks(clean);
+		String folded = ArabicSearch.fold(clean);
+		if (tracks.isEmpty() && !folded.equals(clean)) return fetchTracks(folded);
+		return tracks;
+	}
+
+	private List<Track> fetchTracks(String query) throws IOException {
 		HttpUrl url = HttpUrl.get(BASE + "search").newBuilder()
 				.addQueryParameter("query", query)
 				.addQueryParameter("app_name", APP)

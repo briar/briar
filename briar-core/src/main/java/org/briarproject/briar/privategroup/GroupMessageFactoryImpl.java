@@ -122,11 +122,25 @@ class GroupMessageFactoryImpl implements GroupMessageFactory {
 	public GroupImageMessage createImageMessage(GroupId groupId,
 			long timestamp, @Nullable MessageId parentId, LocalAuthor member,
 			String caption, MessageId previousMsgId, byte[] image) {
+		return createMedia(groupId, timestamp, parentId, member, caption,
+				previousMsgId, image, 'i');
+	}
+
+	@Override
+	public GroupImageMessage createVoiceMessage(GroupId groupId, long timestamp,
+			LocalAuthor member, MessageId previousMsgId, byte[] audio) {
+		return createMedia(groupId, timestamp, null, member, "🎙",
+				previousMsgId, audio, 'a');
+	}
+
+	private GroupImageMessage createMedia(GroupId groupId, long timestamp,
+			@Nullable MessageId parentId, LocalAuthor member, String caption,
+			MessageId previousMsgId, byte[] image, char kind) {
 		if (image.length == 0 || image.length > MediaManifest.LIMIT)
 			throw new IllegalArgumentException();
 		try {
 			BdfList memberList = clientHelper.toList(member);
-			MediaManifest manifest = new MediaManifest('i', caption);
+			MediaManifest manifest = new MediaManifest(kind, caption);
 			List<Message> parts = new ArrayList<>();
 			for (int start = 0; start < image.length;
 					start += MediaManifest.PART) {

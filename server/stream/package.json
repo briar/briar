@@ -1,0 +1,1 @@
+{"name":"kliq-social","private":true,"type":"module","engines":{"node":">=22"},"dependencies":{"@stream-io/node-sdk":"0.9.12","firebase-admin":"14.7.0"},"scripts":{"start":"node server.mjs","test":"node --test"}}

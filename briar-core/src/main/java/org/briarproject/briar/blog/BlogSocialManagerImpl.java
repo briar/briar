@@ -104,7 +104,7 @@ class BlogSocialManagerImpl extends BdfIncomingMessageHook implements
 	protected DeliveryAction incomingMessage(Transaction txn, Message m,
 			BdfList body, BdfDictionary meta)
 			throws DbException, FormatException {
-		txn.attach(new BlogSocialChangedEvent());
+		txn.attach(new BlogSocialChangedEvent(meta.getInt(KEY_TYPE) != TYPE_LIKE));
 		if (meta.getInt(KEY_TYPE) == TYPE_COMMENT) notifyComment(txn, m, meta);
 		return ACCEPT_SHARE;
 	}
@@ -419,6 +419,6 @@ class BlogSocialManagerImpl extends BdfIncomingMessageHook implements
 			meta.put(type == TYPE_LIKE ? KEY_LIKED : KEY_TEXT, content);
 		}
 		clientHelper.addLocalMessage(txn, m, meta, true, false);
-		txn.attach(new BlogSocialChangedEvent());
+		txn.attach(new BlogSocialChangedEvent(type != TYPE_LIKE));
 	}
 }

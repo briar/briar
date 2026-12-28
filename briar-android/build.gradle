@@ -18,6 +18,10 @@ if (upload.values().any() && !upload.values().every()) {
 	throw new GradleException('Incomplete KLIQ upload signing configuration')
 }
 
+def socialUrl = providers.gradleProperty('kliqSocialUrl').orNull
+if (socialUrl && !(socialUrl ==~ /https:\/\/[A-Za-z0-9.-]+(\/[A-Za-z0-9_-]+)*/)) {
+	throw new GradleException('Expected an HTTPS social token endpoint')
+}
 android {
 	buildToolsVersion "37.0.0"
 	compileSdk 37
@@ -28,7 +32,11 @@ android {
 	}
 
 	defaultConfig {
-		minSdk 21
+		minSdk socialUrl ? 23 : 21
+		buildConfigField 'boolean', 'SOCIAL', socialUrl ? 'true' : 'false'
+		if (socialUrl) {
+			buildConfigField 'String', 'SOCIAL_URL', '"' + socialUrl + '"'
+		}
 		targetSdk 37
 		versionCode 4
 		versionName "0.1.3"
@@ -87,6 +95,11 @@ android {
 	}
 	testBuildType = "debugTest"
 	sourceSets {
+		if (socialUrl) {
+			official.kotlin.srcDir 'src/social/kotlin'
+			official.manifest.srcFile 'src/social/AndroidManifest.xml'
+			official.res.srcDir 'src/social/res'
+		}
 		debugTest {
 			java.srcDirs += ['src/debug/java']
 		}
@@ -131,6 +144,13 @@ androidComponents {
 }
 
 dependencies {
+	if (socialUrl) {
+		implementation 'io.getstream:stream-chat-android-ui-components:7.13.0'
+		implementation 'io.getstream:stream-android-push-firebase:1.3.4'
+		implementation platform('com.google.firebase:firebase-bom:33.16.0')
+		implementation 'com.google.firebase:firebase-auth'
+		implementation 'com.google.firebase:firebase-messaging'
+	}
 	// In theory this dependency shouldn't be needed, but without it Android Studio's linter will
 	// complain about unresolved symbols for bramble-api test classes in briar-android tests,
 	// even though the bramble-api test classes are provided by the testImplementation dependency

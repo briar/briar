@@ -27,3 +27,6 @@ build/
 captures
 *.iml
 projectFilesBackup/
+/briar-android/src/social/res/values/firebase_local.xml
+/server/stream/node_modules/
+/server/stream/.env*

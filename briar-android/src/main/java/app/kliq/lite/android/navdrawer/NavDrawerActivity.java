@@ -194,6 +194,8 @@ public class NavDrawerActivity extends BriarActivity implements
 		Toolbar toolbar = setUpCustomToolbar(false);
 		drawerLayout = findViewById(R.id.drawer_layout);
 		navigation = findViewById(R.id.navigation);
+		navigation.getMenu().findItem(R.id.nav_btn_social)
+				.setVisible(BuildConfig.SOCIAL);
 		bottomNavigation = findViewById(R.id.bottomNavigation);
 		bottomNavigation.setOnItemSelectedListener(item -> {
 			loadFragment(item.getItemId());
@@ -339,6 +341,11 @@ public class NavDrawerActivity extends BriarActivity implements
 	@Override
 	public boolean onNavigationItemSelected(@NonNull MenuItem item) {
 		drawerLayout.closeDrawer(START);
+		if (item.getItemId() == R.id.nav_btn_social && BuildConfig.SOCIAL) {
+			startActivity(new Intent().setClassName(this,
+					"app.kliq.lite.android.social.SocialActivity"));
+			return false;
+		}
 		if (item.getItemId() == R.id.nav_btn_lock) {
 			lockManager.setLocked(true);
 			ActivityCompat.finishAfterTransition(this);

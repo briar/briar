@@ -1,0 +1,10 @@
+<resources>
+	<string name="group_voice_play">تشغيل أو إيقاف الرسالة الصوتية</string>
+	<string name="social_chat">الدردشة الاجتماعية · Stream</string>
+	<string name="social_notice">الدردشة السحابية بتستخدم Firebase وStream خارج شبكة KLIQ الخاصة. الرسائل والمرفقات ممكن يراجعها الذكاء الاصطناعي والمشرفون. استخدم حساب اجتماعي موثّق، مش كلمة سر KLIQ.</string>
+	<string name="social_email">البريد الإلكتروني للحساب الاجتماعي</string>
+	<string name="social_password">كلمة سر الحساب الاجتماعي</string>
+	<string name="social_enter">متابعة إلى Stream</string>
+	<string name="social_exit">خروج من الدردشة السحابية</string>
+	<string name="social_failed">تعذّر الاتصال. تأكد من توثيق البريد والاتصال بالإنترنت.</string>
+</resources>

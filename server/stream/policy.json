@@ -1,0 +1,10 @@
+{
+  "key": "chat:messaging",
+  "ai_text_config": {"rules": [
+    {"label": "SPAM", "action": "flag"},
+    {"label": "HATRED", "action": "flag"}
+  ]},
+  "ai_image_config": {"rules": [
+    {"label": "Non-Explicit Nudity", "action": "flag", "min_confidence": 80}
+  ]}
+}
