@@ -18,6 +18,8 @@ import app.kliq.lite.android.viewmodel.LiveResult;
 import app.kliq.lite.api.android.AndroidNotificationManager;
 import org.briarproject.briar.api.blog.Blog;
 import org.briarproject.briar.api.blog.BlogManager;
+import org.briarproject.briar.api.blog.BlogSocialManager;
+import org.briarproject.briar.api.blog.event.BlogSocialChangedEvent;
 import org.briarproject.briar.api.blog.event.BlogPostAddedEvent;
 import org.briarproject.nullsafety.NotNullByDefault;
 
@@ -54,15 +56,18 @@ class FeedViewModel extends BaseViewModel {
 			EventBus eventBus,
 			IdentityManager identityManager,
 			AndroidNotificationManager notificationManager,
-			BlogManager blogManager) {
+			BlogManager blogManager,
+			BlogSocialManager blogSocialManager) {
 		super(application, dbExecutor, lifecycleManager, db, androidExecutor,
-				eventBus, identityManager, notificationManager, blogManager);
+				eventBus, identityManager, notificationManager, blogManager,
+				blogSocialManager);
 		loadPersonalBlog();
 		loadAllBlogPosts();
 	}
 
 	@Override
 	public void eventOccurred(Event e) {
+		if (e instanceof BlogSocialChangedEvent) onSocialChanged();
 		if (e instanceof BlogPostAddedEvent) {
 			BlogPostAddedEvent b = (BlogPostAddedEvent) e;
 			LOG.info("Blog post added");

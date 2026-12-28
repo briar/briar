@@ -1,5 +1,6 @@
 package app.kliq.lite.android.blog;
 
+import java.util.List;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,6 +15,8 @@ import androidx.recyclerview.widget.ListAdapter;
 @MethodsNotNullByDefault
 @ParametersNotNullByDefault
 class BlogPostAdapter extends ListAdapter<BlogPostItem, BlogPostViewHolder> {
+
+	private static final Object SOCIAL = new Object();
 
 	private final boolean authorClickable;
 	private final OnBlogPostClickListener listener;
@@ -40,6 +43,17 @@ class BlogPostAdapter extends ListAdapter<BlogPostItem, BlogPostViewHolder> {
 		View v = LayoutInflater.from(parent.getContext()).inflate(
 				R.layout.list_item_blog_post, parent, false);
 		return new BlogPostViewHolder(v, false, listener, authorClickable);
+	}
+
+	void refreshSocial() {
+		notifyItemRangeChanged(0, getItemCount(), SOCIAL);
+	}
+
+	@Override
+	public void onBindViewHolder(BlogPostViewHolder ui, int position,
+			List<Object> payloads) {
+		if (payloads.contains(SOCIAL)) ui.bindSocial(getItem(position));
+		else super.onBindViewHolder(ui, position, payloads);
 	}
 
 	@Override

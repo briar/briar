@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="blog_like">إعجاب</string>
+	<string name="blog_like_count">♡ إعجاب (%d)</string>
+	<string name="blog_liked_count">♥ أعجبك (%d)</string>
+	<string name="blog_comment">تعليق</string>
+	<string name="blog_comment_count">تعليق (%d)</string>
+	<string name="blog_share">مشاركة</string>
+	<string name="blog_comments_title">التعليقات</string>
+	<string name="blog_comment_hint">اكتب تعليقًا</string>
+	<string name="blog_comment_send">إرسال</string>
+	<string name="blog_no_comments">لا توجد تعليقات بعد</string>
+	<string name="blog_comment_too_long">التعليق طويل جدًا</string>
+</resources>

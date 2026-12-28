@@ -1,5 +1,6 @@
 package app.kliq.lite.android.blog;
 
+import org.briarproject.briar.api.blog.BlogSocialManager;
 import android.app.Application;
 
 import org.briarproject.bramble.api.db.DatabaseExecutor;
@@ -53,6 +54,18 @@ abstract class BaseViewModel extends DbViewModel implements EventListener {
 	protected final AndroidNotificationManager notificationManager;
 	protected final BlogManager blogManager;
 
+	private final BlogSocialManager blogSocialManager;
+
+	private final MutableLiveData<Long> socialChanges = new MutableLiveData<>();
+
+	LiveData<Long> getSocialChanges() {
+		return socialChanges;
+	}
+
+	protected void onSocialChanged() {
+		socialChanges.postValue(System.nanoTime());
+	}
+
 	protected final MutableLiveData<LiveResult<ListUpdate>> blogPosts =
 			new MutableLiveData<>();
 
@@ -64,12 +77,14 @@ abstract class BaseViewModel extends DbViewModel implements EventListener {
 			EventBus eventBus,
 			IdentityManager identityManager,
 			AndroidNotificationManager notificationManager,
-			BlogManager blogManager) {
+			BlogManager blogManager,
+			BlogSocialManager blogSocialManager) {
 		super(application, dbExecutor, lifecycleManager, db, androidExecutor);
 		this.eventBus = eventBus;
 		this.identityManager = identityManager;
 		this.notificationManager = notificationManager;
 		this.blogManager = blogManager;
+		this.blogSocialManager = blogSocialManager;
 		eventBus.addListener(this);
 	}
 
@@ -126,6 +141,15 @@ abstract class BaseViewModel extends DbViewModel implements EventListener {
 
 	private void attachMedia(BlogPostItem item) {
 		MessageId id = item.getPostHeader().getId();
+		GroupId blogId = item.getGroupId();
+		item.social = (toggle, callback) -> runOnDbThread(() -> {
+			try {
+				if (toggle) blogSocialManager.toggleLike(blogId, id);
+				callback.loaded(blogSocialManager.getPostSocial(blogId, id));
+			} catch (DbException e) {
+				logException(LOG, WARNING, e);
+			}
+		});
 		item.loader = (play, callback) -> runOnDbThread(() -> {
 			try {
 				String type = blogManager.getPostMediaType(id);

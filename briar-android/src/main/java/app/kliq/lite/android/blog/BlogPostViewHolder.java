@@ -7,7 +7,6 @@ import android.text.util.Linkify;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.Button;
 import android.widget.Toast;
@@ -46,7 +45,9 @@ class BlogPostViewHolder extends RecyclerView.ViewHolder {
 	private final ViewGroup layout;
 	private final AuthorView reblogger;
 	private final AuthorView author;
-	private final ImageButton reblogButton;
+	private final View actions;
+	private final Button likeButton, commentButton, reblogButton;
+	private int socialBinding;
 	private final ImageView image;
 	private final Button play;
 	private int binding;
@@ -68,7 +69,10 @@ class BlogPostViewHolder extends RecyclerView.ViewHolder {
 		layout = v.findViewById(R.id.postLayout);
 		reblogger = v.findViewById(R.id.rebloggerView);
 		author = v.findViewById(R.id.authorView);
-		reblogButton = v.findViewById(R.id.commentView);
+		actions = v.findViewById(R.id.postActions);
+		likeButton = v.findViewById(R.id.likeButton);
+		commentButton = v.findViewById(R.id.postCommentButton);
+		reblogButton = v.findViewById(R.id.shareButton);
 		image = v.findViewById(R.id.blogImage);
 		play = v.findViewById(R.id.blogPlay);
 		text = v.findViewById(R.id.textView);
@@ -78,7 +82,7 @@ class BlogPostViewHolder extends RecyclerView.ViewHolder {
 	}
 
 	void hideReblogButton() {
-		reblogButton.setVisibility(GONE);
+		actions.setVisibility(GONE);
 	}
 
 	void updateDate(long time) {
@@ -96,6 +100,7 @@ class BlogPostViewHolder extends RecyclerView.ViewHolder {
 	void bindItem(BlogPostItem item) {
 		setTransitionName(item.getId());
 		bindMedia(item);
+		bindSocial(item);
 		if (!fullText) {
 			layout.setClickable(true);
 			layout.setOnClickListener(v -> listener.onBlogPostClick(item));
@@ -137,6 +142,13 @@ class BlogPostViewHolder extends RecyclerView.ViewHolder {
 			ctx.startActivity(i);
 		});
 
+		commentButton.setOnClickListener(v -> {
+			Intent i = new Intent(ctx, BlogCommentsActivity.class);
+			i.putExtra(GROUP_ID, item.getGroupId().getBytes());
+			i.putExtra(POST_ID, item.getPostHeader().getId().getBytes());
+			ctx.startActivity(i);
+		});
+
 		// comments
 		commentContainer.removeAllViews();
 		if (isReblog) {
@@ -144,6 +156,31 @@ class BlogPostViewHolder extends RecyclerView.ViewHolder {
 		} else {
 			reblogger.setVisibility(GONE);
 		}
+	}
+
+	void bindSocial(BlogPostItem item) {
+		int token = ++socialBinding;
+		likeButton.setText(R.string.blog_like);
+		likeButton.setSelected(false);
+		commentButton.setText(R.string.blog_comment);
+		BlogPostItem.Social social = item.social;
+		if (social == null) return;
+		BlogPostItem.SocialCallback callback = result -> likeButton.post(() -> {
+			if (socialBinding != token) return;
+			likeButton.setEnabled(true);
+			likeButton.setSelected(result.isLikedByUs());
+			likeButton.setText(ctx.getString(result.isLikedByUs() ?
+					R.string.blog_liked_count : R.string.blog_like_count,
+					result.getLikes()));
+			commentButton.setText(ctx.getString(R.string.blog_comment_count,
+					result.getComments().size()));
+		});
+		likeButton.setEnabled(true);
+		likeButton.setOnClickListener(v -> {
+			likeButton.setEnabled(false);
+			social.load(true, callback);
+		});
+		social.load(false, callback);
 	}
 
 	void clearMedia() {

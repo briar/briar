@@ -66,6 +66,7 @@ import org.briarproject.briar.api.attachment.AttachmentReader;
 import org.briarproject.briar.api.autodelete.AutoDeleteManager;
 import org.briarproject.briar.api.blog.BlogManager;
 import org.briarproject.briar.api.blog.BlogPostFactory;
+import org.briarproject.briar.api.blog.BlogSocialManager;
 import org.briarproject.briar.api.blog.BlogSharingManager;
 import org.briarproject.briar.api.client.MessageTracker;
 import org.briarproject.briar.api.conversation.ConversationManager;
@@ -170,6 +171,8 @@ public interface AndroidComponent
 	BlogManager blogManager();
 
 	BlogPostFactory blogPostFactory();
+
+	BlogSocialManager blogSocialManager();
 
 	SettingsManager settingsManager();
 

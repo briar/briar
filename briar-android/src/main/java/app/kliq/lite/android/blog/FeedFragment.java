@@ -82,6 +82,8 @@ public class FeedFragment extends BaseFragment
 		list.setEmptyText(R.string.blogs_feed_empty_state);
 		list.setEmptyAction(R.string.blogs_feed_empty_state_action);
 
+		viewModel.getSocialChanges().observe(getViewLifecycleOwner(),
+				time -> adapter.refreshSocial());
 		viewModel.getBlogPosts().observe(getViewLifecycleOwner(), result ->
 				result.onError(this::handleException)
 						.onSuccess(this::onBlogPostsLoaded)

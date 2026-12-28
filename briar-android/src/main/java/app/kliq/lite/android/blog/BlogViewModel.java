@@ -21,6 +21,8 @@ import app.kliq.lite.api.android.AndroidNotificationManager;
 import org.briarproject.briar.api.blog.Blog;
 import org.briarproject.briar.api.blog.BlogInvitationResponse;
 import org.briarproject.briar.api.blog.BlogManager;
+import org.briarproject.briar.api.blog.BlogSocialManager;
+import org.briarproject.briar.api.blog.event.BlogSocialChangedEvent;
 import org.briarproject.briar.api.blog.BlogSharingManager;
 import org.briarproject.briar.api.blog.event.BlogInvitationResponseReceivedEvent;
 import org.briarproject.briar.api.blog.event.BlogPostAddedEvent;
@@ -70,16 +72,19 @@ class BlogViewModel extends BaseViewModel {
 			IdentityManager identityManager,
 			AndroidNotificationManager notificationManager,
 			BlogManager blogManager,
+			BlogSocialManager blogSocialManager,
 			BlogSharingManager blogSharingManager,
 			SharingController sharingController) {
 		super(application, dbExecutor, lifecycleManager, db, androidExecutor,
-				eventBus, identityManager, notificationManager, blogManager);
+				eventBus, identityManager, notificationManager, blogManager,
+				blogSocialManager);
 		this.blogSharingManager = blogSharingManager;
 		this.sharingController = sharingController;
 	}
 
 	@Override
 	public void eventOccurred(Event e) {
+		if (e instanceof BlogSocialChangedEvent) onSocialChanged();
 		if (e instanceof BlogPostAddedEvent) {
 			BlogPostAddedEvent b = (BlogPostAddedEvent) e;
 			if (b.getGroupId().equals(groupId)) {

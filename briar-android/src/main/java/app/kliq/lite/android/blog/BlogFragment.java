@@ -92,6 +92,8 @@ public class BlogFragment extends BaseFragment
 		list.showProgressBar();
 		list.setEmptyText(getString(R.string.blogs_other_blog_empty_state));
 
+		viewModel.getSocialChanges().observe(getViewLifecycleOwner(),
+				time -> adapter.refreshSocial());
 		viewModel.getBlogPosts().observe(getViewLifecycleOwner(), result ->
 				result.onError(this::handleException)
 						.onSuccess(this::onBlogPostsLoaded)

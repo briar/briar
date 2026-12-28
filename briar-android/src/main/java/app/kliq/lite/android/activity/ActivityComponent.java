@@ -134,6 +134,7 @@ public interface ActivityComponent {
 	void inject(BlogPostFragment fragment);
 	void inject(ReblogFragment fragment);
 	void inject(ReblogActivity activity);
+	void inject(app.kliq.lite.android.blog.BlogCommentsActivity activity);
 	void inject(SettingsActivity activity);
 	void inject(TransportsActivity activity);
 	void inject(TestDataActivity activity);

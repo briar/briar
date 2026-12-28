@@ -328,6 +328,13 @@
 		</activity>
 
 		<activity
+			android:name="app.kliq.lite.android.blog.BlogCommentsActivity"
+			android:exported="false"
+			android:label="@string/blog_comments_title"
+			android:parentActivityName="app.kliq.lite.android.navdrawer.NavDrawerActivity"
+			android:windowSoftInputMode="adjustResize|stateHidden" />
+
+		<activity
 			android:name="app.kliq.lite.android.blog.ReblogActivity"
 			android:exported="false"
 			android:label="@string/blogs_reblog_button"

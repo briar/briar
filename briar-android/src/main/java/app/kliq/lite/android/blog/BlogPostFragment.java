@@ -93,6 +93,9 @@ public class BlogPostFragment extends BaseFragment
 				result.onError(this::handleException)
 						.onSuccess(this::onBlogPostLoaded)
 		);
+		viewModel.getSocialChanges().observe(owner, time -> {
+			if (post != null) ui.bindSocial(post);
+		});
 		return view;
 	}
 

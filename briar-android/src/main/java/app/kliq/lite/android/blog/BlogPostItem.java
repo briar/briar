@@ -1,5 +1,6 @@
 package app.kliq.lite.android.blog;
 
+import org.briarproject.briar.api.blog.PostSocial;
 import org.briarproject.bramble.api.identity.Author;
 import org.briarproject.bramble.api.sync.GroupId;
 import org.briarproject.bramble.api.sync.MessageId;
@@ -22,7 +23,16 @@ public class BlogPostItem implements Comparable<BlogPostItem> {
 		void load(boolean play, MediaCallback callback);
 	}
 
+	interface SocialCallback {
+		void loaded(PostSocial social);
+	}
+
+	interface Social {
+		void load(boolean toggleLike, SocialCallback callback);
+	}
+
 	@Nullable MediaLoader loader;
+	@Nullable Social social;
 	private final BlogPostHeader header;
 	@Nullable
 	protected String text;
