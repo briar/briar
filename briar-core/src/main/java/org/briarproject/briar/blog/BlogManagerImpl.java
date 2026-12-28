@@ -771,7 +771,7 @@ class BlogManagerImpl extends BdfIncomingMessageHook implements BlogManager,
 
 	@Override
 	public void setReadFlag(MessageId m, boolean read) throws DbException {
-		db.transaction(true, txn -> {
+		db.transaction(false, txn -> {
 			setReadFlag(txn, m, read);
 		});
 	}
