@@ -25,6 +25,8 @@ public abstract class ThreadItem implements MessageNode {
 	private final AuthorInfo authorInfo;
 	private int level = UNDEFINED;
 	private boolean isRead, highlighted;
+	@Nullable
+	private byte[] image;
 
 	public ThreadItem(MessageId messageId, @Nullable MessageId parentId,
 			String text, long timestamp, Author author, AuthorInfo authorInfo,
@@ -37,6 +39,15 @@ public abstract class ThreadItem implements MessageNode {
 		this.authorInfo = authorInfo;
 		this.isRead = isRead;
 		this.highlighted = false;
+	}
+
+	@Nullable
+	public byte[] getImage() {
+		return image;
+	}
+
+	public void setImage(@Nullable byte[] image) {
+		this.image = image;
 	}
 
 	public String getText() {

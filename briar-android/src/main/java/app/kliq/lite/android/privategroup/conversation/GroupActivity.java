@@ -1,5 +1,6 @@
 package app.kliq.lite.android.privategroup.conversation;
 
+import android.widget.Toast;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
@@ -36,6 +37,8 @@ import static org.briarproject.nullsafety.NullSafety.requireNonNull;
 @ParametersNotNullByDefault
 public class GroupActivity extends
 		ThreadListActivity<GroupMessageItem, GroupMessageAdapter> {
+
+	private static final int REQUEST_GROUP_PHOTO = 7201;
 
 	@Inject
 	ViewModelProvider.Factory viewModelFactory;
@@ -108,7 +111,10 @@ public class GroupActivity extends
 	@Override
 	public boolean onOptionsItemSelected(MenuItem item) {
 		int itemId = item.getItemId();
-		if (itemId == R.id.action_group_member_list) {
+		if (itemId == R.id.action_group_photo) {
+			pickPhoto();
+			return true;
+		} else if (itemId == R.id.action_group_member_list) {
 			Intent i = new Intent(this, GroupMemberListActivity.class);
 			i.putExtra(GROUP_ID, groupId.getBytes());
 			startActivity(i);
@@ -144,9 +150,22 @@ public class GroupActivity extends
 	@Override
 	protected void onActivityResult(int request, int result,
 			@Nullable Intent data) {
-		if (request == REQUEST_GROUP_INVITE && result == RESULT_OK) {
+		if (request == REQUEST_GROUP_PHOTO) {
+			if (result == RESULT_OK && data != null && data.getData() != null) {
+				viewModel.sendPhoto(data.getData(), () -> Toast.makeText(this,
+						R.string.group_photo_failed, Toast.LENGTH_LONG).show());
+			}
+		} else if (request == REQUEST_GROUP_INVITE && result == RESULT_OK) {
 			displaySnackbar(R.string.groups_invitation_sent);
 		} else super.onActivityResult(request, result, data);
+	}
+
+	private void pickPhoto() {
+		if (!Boolean.FALSE.equals(viewModel.isDissolved().getValue())) return;
+		Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+		i.setType("image/*");
+		i.addCategory(Intent.CATEGORY_OPENABLE);
+		startActivityForResult(i, REQUEST_GROUP_PHOTO);
 	}
 
 	@Override

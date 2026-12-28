@@ -9,28 +9,28 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 // The ordinary post signature authenticates the ordered message IDs and caption.
-final class MediaManifest {
+public final class MediaManifest {
 	static final String KEY_MEDIA = "hasMedia";
 	static final String LABEL = "org.briarproject.briar.blog/MEDIA_PART/1";
-	static final int PART = 24 * 1024, LIMIT = 2 * 1024 * 1024;
-	static final int COUNT = (LIMIT + PART - 1) / PART;
+	public static final int PART = 24 * 1024, LIMIT = 2 * 1024 * 1024;
+	public static final int COUNT = (LIMIT + PART - 1) / PART;
 	private static final String PREFIX = "<!--briar-media-v1:";
-	final List<MessageId> ids = new ArrayList<>();
-	final char kind; // 'i' image, 'v' video, 'a' audio, 's' story
-	final String caption;
+	public final List<MessageId> ids = new ArrayList<>();
+	public final char kind; // 'i' image, 'v' video, 'a' audio, 's' story
+	public final String caption;
 
-	MediaManifest(char kind, String caption) {
+	public MediaManifest(char kind, String caption) {
 		this.kind = kind;
 		this.caption = caption;
 	}
 
-	String encode() {
+	public String encode() {
 		StringBuilder s = new StringBuilder(PREFIX).append(kind);
 		for (MessageId id : ids) s.append(StringUtils.toHexString(id.getBytes()));
 		return s.append("-->").append(caption).toString();
 	}
 
-	@Nullable static MediaManifest parse(String s) throws FormatException {
+	@Nullable public static MediaManifest parse(String s) throws FormatException {
 		if (!s.startsWith(PREFIX)) return null;
 		int off = PREFIX.length() + 1, end = s.indexOf("-->", off);
 		int width = MessageId.LENGTH * 2;

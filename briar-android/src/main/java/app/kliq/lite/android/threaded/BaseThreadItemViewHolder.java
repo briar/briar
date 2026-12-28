@@ -1,5 +1,9 @@
 package app.kliq.lite.android.threaded;
 
+import androidx.annotation.Nullable;
+import android.widget.ImageView;
+import com.bumptech.glide.Glide;
+import androidx.appcompat.app.AlertDialog;
 import android.animation.Animator;
 import android.animation.ArgbEvaluator;
 import android.animation.ValueAnimator;
@@ -20,6 +24,10 @@ import androidx.annotation.CallSuper;
 import androidx.annotation.UiThread;
 import androidx.recyclerview.widget.RecyclerView;
 
+import static android.view.View.GONE;
+import static android.view.View.VISIBLE;
+import static android.view.WindowManager.LayoutParams.FLAG_SECURE;
+import static java.util.Objects.requireNonNull;
 import static androidx.core.content.ContextCompat.getColor;
 import static app.kliq.lite.android.util.UiUtils.makeLinksClickable;
 
@@ -31,6 +39,9 @@ public abstract class BaseThreadItemViewHolder<I extends ThreadItem>
 	private final static int ANIMATION_DURATION = 5000;
 
 	protected final TextView textView;
+	// Null for layouts without images, such as join notices
+	@Nullable
+	private final ImageView imageView;
 	private final ViewGroup layout;
 	private final AuthorView author;
 
@@ -39,6 +50,7 @@ public abstract class BaseThreadItemViewHolder<I extends ThreadItem>
 
 		layout = v.findViewById(R.id.layout);
 		textView = v.findViewById(R.id.text);
+		imageView = v.findViewById(R.id.image);
 		author = v.findViewById(R.id.author);
 	}
 
@@ -48,6 +60,17 @@ public abstract class BaseThreadItemViewHolder<I extends ThreadItem>
 		Linkify.addLinks(textView, Linkify.WEB_URLS);
 		makeLinksClickable(textView, listener::onLinkClick);
 
+		byte[] image = item.getImage();
+		if (imageView == null) {
+			// Nothing to show
+		} else if (image == null) {
+			Glide.with(imageView).clear(imageView);
+			imageView.setVisibility(GONE);
+		} else {
+			imageView.setVisibility(VISIBLE);
+			Glide.with(imageView).load(image).into(imageView);
+			imageView.setOnClickListener(v -> showImage(image));
+		}
 		author.setAuthor(item.getAuthor(), item.getAuthorInfo());
 		author.setDate(item.getTimestamp());
 
@@ -59,6 +82,16 @@ public abstract class BaseThreadItemViewHolder<I extends ThreadItem>
 		} else {
 			layout.setActivated(false);
 		}
+	}
+
+	private void showImage(byte[] image) {
+		ImageView full = new ImageView(getContext());
+		full.setAdjustViewBounds(true);
+		AlertDialog dialog =
+				new AlertDialog.Builder(getContext()).setView(full).create();
+		requireNonNull(dialog.getWindow()).addFlags(FLAG_SECURE);
+		Glide.with(full).load(image).into(full);
+		dialog.show();
 	}
 
 	private void animateFadeOut() {

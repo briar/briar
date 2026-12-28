@@ -1,5 +1,15 @@
 package app.kliq.lite.android.privategroup.conversation;
 
+import android.graphics.Bitmap;
+import android.net.Uri;
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
+import com.bumptech.glide.request.FutureTarget;
+import org.briarproject.briar.api.privategroup.GroupImageMessage;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.util.concurrent.ExecutionException;
+import androidx.annotation.UiThread;
 import android.app.Application;
 
 import org.briarproject.bramble.api.contact.ContactId;
@@ -100,7 +110,16 @@ class GroupViewModel extends ThreadListViewModel<GroupMessageItem> {
 			if (!g.isLocal() && g.getGroupId().equals(groupId)) {
 				LOG.info("Group message received, adding...");
 				GroupMessageItem item = buildItem(g.getHeader(), g.getText());
-				addItem(item, false);
+				if (item instanceof JoinMessageItem) {
+					addItem(item, false);
+				} else {
+					// The image, if any, has to be loaded first
+					runOnDbThread(true, txn -> {
+						item.setImage(privateGroupManager
+								.getMessageImage(txn, item.getId()));
+						txn.attach(() -> addItem(item, false));
+					}, this::handleException);
+				}
 				// In case the join message comes from the creator,
 				// we need to reload the sharing contacts
 				// in case it was delayed and the sharing count is wrong (#850).
@@ -186,7 +205,12 @@ class GroupViewModel extends ThreadListViewModel<GroupMessageItem> {
 		} else {
 			text = privateGroupManager.getMessageText(txn, header.getId());
 		}
-		return buildItem(header, text);
+		GroupMessageItem item = buildItem(header, text);
+		if (!(header instanceof JoinMessageHeader)) {
+			item.setImage(privateGroupManager
+					.getMessageImage(txn, header.getId()));
+		}
+		return item;
 	}
 
 	private GroupMessageItem buildItem(GroupMessageHeader header, String text) {
@@ -235,6 +259,67 @@ class GroupViewModel extends ThreadListViewModel<GroupMessageItem> {
 					addItem(buildItem(header, text), true)
 			);
 		}, this::handleException);
+	}
+
+	@UiThread
+	void sendPhoto(Uri uri, Runnable onError) {
+		cryptoExecutor.execute(() -> {
+			try {
+				byte[] image = compress(uri);
+				storePhoto(image);
+			} catch (IOException e) {
+				androidExecutor.runOnUiThread(onError);
+			}
+		});
+	}
+
+	// Small images, so they can be sent over slow networks
+	private byte[] compress(Uri uri) throws IOException {
+		Application app = getApplication();
+		FutureTarget<Bitmap> target = Glide.with(app).asBitmap().load(uri)
+				.diskCacheStrategy(DiskCacheStrategy.NONE)
+				.skipMemoryCache(true).fitCenter().submit(1024, 1024);
+		try {
+			ByteArrayOutputStream out = new ByteArrayOutputStream();
+			if (!target.get().compress(Bitmap.CompressFormat.JPEG, 70, out))
+				throw new IOException();
+			return out.toByteArray();
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+			throw new IOException(e);
+		} catch (ExecutionException e) {
+			throw new IOException(e);
+		} finally {
+			Glide.with(app).clear(target);
+		}
+	}
+
+	private void storePhoto(byte[] image) {
+		runOnDbThread(() -> {
+			try {
+				LocalAuthor author = identityManager.getLocalAuthor();
+				MessageId previousMsgId =
+						privateGroupManager.getPreviousMsgId(groupId);
+				GroupCount count = privateGroupManager.getGroupCount(groupId);
+				long timestamp = max(clock.currentTimeMillis(),
+						count.getLatestMsgTime() + 1);
+				cryptoExecutor.execute(() -> {
+					String caption = "\uD83D\uDCF7";
+					GroupImageMessage msg = groupMessageFactory
+							.createImageMessage(groupId, timestamp, null,
+									author, caption, previousMsgId, image);
+					runOnDbThread(false, txn -> {
+						GroupMessageHeader header = privateGroupManager
+								.addLocalImageMessage(txn, msg);
+						GroupMessageItem item = buildItem(header, caption);
+						item.setImage(image);
+						txn.attach(() -> addItem(item, true));
+					}, this::handleException);
+				});
+			} catch (DbException e) {
+				handleException(e);
+			}
+		});
 	}
 
 	@Override
