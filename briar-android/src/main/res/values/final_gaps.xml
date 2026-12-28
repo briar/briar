@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="blog_comment_edit">Edit</string>
+	<string name="blog_comment_delete">Delete</string>
+	<string name="blog_comment_delete_confirm">Delete this comment?</string>
+	<string name="blog_comment_edited">edited</string>
+	<string name="blog_new_comment_notification">New comment</string>
+	<string name="pref_strict_pq_title">Strict post-quantum mode</string>
+	<string name="pref_strict_pq_summary">Nearby pairing requires hybrid ML-KEM. Adding by link and accepting introductions are blocked, as they use classical cryptography only. Existing contacts are not affected.</string>
+	<string name="strict_pq_blocked">Strict post-quantum mode is on. Add this contact nearby instead.</string>
+</resources>

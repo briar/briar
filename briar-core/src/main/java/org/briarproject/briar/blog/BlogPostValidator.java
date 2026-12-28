@@ -21,7 +21,9 @@ import org.briarproject.briar.api.blog.MessageType;
 import org.briarproject.nullsafety.NotNullByDefault;
 
 import java.security.GeneralSecurityException;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 
 import javax.annotation.concurrent.Immutable;
 
@@ -46,6 +48,7 @@ import static org.briarproject.briar.api.blog.BlogManager.MAJOR_VERSION;
 import static org.briarproject.briar.api.blog.BlogPostFactory.SIGNING_LABEL_COMMENT;
 import static org.briarproject.briar.api.blog.BlogPostFactory.SIGNING_LABEL_POST;
 import static org.briarproject.briar.api.blog.MessageType.COMMENT;
+import static org.briarproject.briar.api.blog.MessageType.MEDIA_PART;
 import static org.briarproject.briar.api.blog.MessageType.POST;
 
 @Immutable
@@ -75,6 +78,27 @@ class BlogPostValidator extends BdfMessageValidator {
 		int type = body.getInt(0);
 		body.remove(0);
 		switch (MessageType.valueOf(type)) {
+			case MEDIA_PART:
+				checkSize(body, 3);
+				int index = body.getInt(0);
+				if (index < 0 || index >= MediaManifest.COUNT) throw new FormatException();
+				byte[] bytes = body.getRaw(1);
+				checkLength(bytes, 1, MediaManifest.PART);
+				byte[] sig = body.getRaw(2);
+				checkLength(sig, 1, MAX_SIGNATURE_LENGTH);
+				try {
+					clientHelper.verifySignature(sig, MediaManifest.LABEL,
+							BdfList.of(g.getId(), m.getTimestamp(), index, bytes),
+							blogFactory.parseBlog(g).getAuthor().getPublicKey());
+				} catch (GeneralSecurityException e) {
+					throw new InvalidMessageException(e);
+				}
+				c = new BdfMessageContext(new BdfDictionary());
+				c.getDictionary().put(KEY_READ, true);
+				break;
+			case WRAPPED_MEDIA_PART:
+				c = validateWrappedMediaPart(m, body);
+				break;
 			case POST:
 				c = validatePost(m, g, body);
 				addMessageMetadata(c, m.getTimestamp());
@@ -122,7 +146,10 @@ class BlogPostValidator extends BdfMessageValidator {
 		meta.put(KEY_ORIGINAL_MSG_ID, m.getId());
 		meta.put(KEY_AUTHOR, clientHelper.toList(a));
 		meta.put(KEY_RSS_FEED, b.isRssFeed());
-		return new BdfMessageContext(meta);
+		MediaManifest media = MediaManifest.parse(text);
+		if (media == null) return new BdfMessageContext(meta);
+		meta.put(MediaManifest.KEY_MEDIA, true);
+		return new BdfMessageContext(meta, media.ids);
 	}
 
 	private BdfMessageContext validateComment(Message m, Group g, BdfList body)
@@ -178,8 +205,8 @@ class BlogPostValidator extends BdfMessageValidator {
 			throws InvalidMessageException, FormatException {
 
 		// Copied group descriptor, copied timestamp, copied text, copied
-		// signature
-		checkSize(body, 4);
+		// signature, and for media posts, IDs of the wrapped media parts
+		checkSize(body, 4, 5);
 
 		// Copied group descriptor of original post
 		byte[] descriptor = body.getRaw(0);
@@ -190,6 +217,8 @@ class BlogPostValidator extends BdfMessageValidator {
 
 		// Copied text of original post
 		String text = body.getString(2);
+		MediaManifest media = MediaManifest.parse(text);
+		if ((media == null) != (body.size() == 4)) throw new FormatException();
 		checkLength(text, 0, MAX_BLOG_POST_TEXT_LENGTH);
 
 		// Copied signature of original post
@@ -213,6 +242,52 @@ class BlogPostValidator extends BdfMessageValidator {
 		meta.put(KEY_TIMESTAMP, wTimestamp);
 		meta.put(KEY_AUTHOR, c.getDictionary().getList(KEY_AUTHOR));
 		meta.put(KEY_RSS_FEED, wBlog.isRssFeed());
+		if (media == null) return new BdfMessageContext(meta);
+
+		BdfList partList = body.getList(4);
+		checkSize(partList, media.ids.size());
+		List<MessageId> partIds = new ArrayList<>(partList.size());
+		for (int i = 0; i < partList.size(); i++) {
+			byte[] id = partList.getRaw(i);
+			checkLength(id, MessageId.LENGTH);
+			partIds.add(new MessageId(id));
+		}
+		meta.put(MediaManifest.KEY_MEDIA, true);
+		return new BdfMessageContext(meta, partIds);
+	}
+
+	private BdfMessageContext validateWrappedMediaPart(Message m, BdfList body)
+			throws InvalidMessageException, FormatException {
+
+		// Copied group descriptor, index, bytes, copied signature
+		checkSize(body, 4);
+		byte[] descriptor = body.getRaw(0);
+		int index = body.getInt(1);
+		if (index < 0 || index >= MediaManifest.COUNT)
+			throw new FormatException();
+		byte[] bytes = body.getRaw(2);
+		checkLength(bytes, 1, MediaManifest.PART);
+		byte[] sig = body.getRaw(3);
+		checkLength(sig, 1, MAX_SIGNATURE_LENGTH);
+
+		// Reconstruct the original part and verify the author's signature
+		Group wGroup = groupFactory.createGroup(CLIENT_ID, MAJOR_VERSION,
+				descriptor);
+		try {
+			clientHelper.verifySignature(sig, MediaManifest.LABEL,
+					BdfList.of(wGroup.getId(), m.getTimestamp(), index, bytes),
+					blogFactory.parseBlog(wGroup).getAuthor().getPublicKey());
+		} catch (GeneralSecurityException e) {
+			throw new InvalidMessageException(e);
+		}
+		byte[] wBody = clientHelper.toByteArray(
+				BdfList.of(MEDIA_PART.getInt(), index, bytes, sig));
+		Message wMessage = messageFactory.createMessage(wGroup.getId(),
+				m.getTimestamp(), wBody);
+
+		BdfDictionary meta = new BdfDictionary();
+		meta.put(KEY_ORIGINAL_MSG_ID, wMessage.getId());
+		meta.put(KEY_READ, true);
 		return new BdfMessageContext(meta);
 	}
 

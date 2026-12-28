@@ -5,7 +5,11 @@
 	android:id="@+id/linearLayout4"
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
-	android:background="?attr/selectableItemBackground"
+	android:layout_marginStart="@dimen/margin_medium"
+	android:layout_marginTop="@dimen/margin_small"
+	android:layout_marginEnd="@dimen/margin_medium"
+	android:layout_marginBottom="@dimen/margin_small"
+	android:background="@drawable/list_card"
 	android:clickable="true"
 	android:focusable="true">
 
@@ -44,6 +48,7 @@
 
 	<com.vanniktech.emoji.EmojiTextView
 		android:id="@+id/nameView"
+		android:fontFamily="sans-serif-medium"
 		android:layout_width="0dp"
 		android:layout_height="wrap_content"
 		android:layout_marginStart="@dimen/margin_medium"
@@ -63,7 +68,7 @@
 		app:layout_constraintVertical_chainStyle="packed"
 		tools:text="This is a name of a contact" />
 
-	<org.briarproject.briar.android.view.TrustIndicatorView
+	<app.kliq.lite.android.view.TrustIndicatorView
 		android:id="@+id/trustIndicator"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
@@ -124,6 +129,7 @@
 
 	<View
 		android:id="@+id/divider"
+		android:alpha="0"
 		style="@style/Divider.ContactList"
 		android:layout_width="0dp"
 		app:layout_constraintBottom_toBottomOf="parent"

@@ -165,7 +165,7 @@ class ClientVersioningManagerImpl implements ClientVersioningManager,
 		// Create and store the first local update
 		List<ClientVersion> versions = new ArrayList<>(clients);
 		Collections.sort(versions);
-		storeFirstUpdate(txn, g.getId(), versions);
+		storeFirstUpdate(txn, g.getId(), c, versions);
 	}
 
 	@Override
@@ -209,14 +209,6 @@ class ClientVersioningManagerImpl implements ClientVersioningManager,
 			// Update the local states from the remote states if necessary
 			List<ClientState> newLocalStates = updateStatesFromRemoteStates(
 					oldLocalStates, newRemoteStates);
-			if (!oldLocalStates.equals(newLocalStates)) {
-				// Delete the latest local update
-				db.deleteMessage(txn, latest.local.messageId);
-				db.deleteMessageMetadata(txn, latest.local.messageId);
-				// Store a new local update
-				storeUpdate(txn, m.getGroupId(), newLocalStates,
-						oldLocalUpdateVersion + 1);
-			}
 			// Calculate the old and new client visibilities
 			Map<ClientMajorVersion, Visibility> before =
 					getVisibilities(oldLocalStates, oldRemoteStates);
@@ -224,9 +216,17 @@ class ClientVersioningManagerImpl implements ClientVersioningManager,
 					getVisibilities(newLocalStates, newRemoteStates);
 			// Call hooks for any visibilities that have changed
 			ContactId c = clientHelper.getContactId(txn, m.getGroupId());
-			if (!before.equals(after)) {
+			boolean changed = !oldLocalStates.equals(newLocalStates);
+			if (changed || !before.equals(after)) {
 				Contact contact = db.getContact(txn, c);
-				callVisibilityHooks(txn, contact, before, after);
+				if (changed) {
+					db.deleteMessage(txn, latest.local.messageId);
+					db.deleteMessageMetadata(txn, latest.local.messageId);
+					storeUpdate(txn, m.getGroupId(), contact, newLocalStates,
+							oldLocalUpdateVersion + 1);
+				}
+				if (!before.equals(after))
+					callVisibilityHooks(txn, contact, before, after);
 			}
 			// Broadcast events for any client version update
 			for (ClientState cs : newRemoteStates) {
@@ -333,7 +333,7 @@ class ClientVersioningManagerImpl implements ClientVersioningManager,
 				db.deleteMessage(txn, latest.local.messageId);
 				db.deleteMessageMetadata(txn, latest.local.messageId);
 				// Store a new local update
-				storeUpdate(txn, g.getId(), newLocalStates,
+				storeUpdate(txn, g.getId(), c, newLocalStates,
 						oldLocalUpdateVersion + 1);
 			}
 			// Calculate the old and new client visibilities
@@ -435,10 +435,18 @@ class ClientVersioningManagerImpl implements ClientVersioningManager,
 		return newStates;
 	}
 
-	private void storeUpdate(Transaction txn, GroupId g,
+	private void storeUpdate(Transaction txn, GroupId g, Contact contact,
 			List<ClientState> states, long updateVersion) throws DbException {
 		try {
-			BdfList body = encodeUpdate(states, updateVersion);
+			// The group and timestamp can be identical at both ends. Encode
+			// multi-client lists in opposite canonical orders so the two
+			// updates have distinct IDs even on synchronised clocks.
+			List<ClientState> ordered = new ArrayList<>(states);
+			Collections.sort(ordered, (a, b) ->
+					a.clientVersion.compareTo(b.clientVersion));
+			if (contact.getLocalAuthorId().compareTo(contact.getAuthor().getId()) > 0)
+				Collections.reverse(ordered);
+			BdfList body = encodeUpdate(ordered, updateVersion);
 			long now = clock.currentTimeMillis();
 			Message m = clientHelper.createMessage(g, now, body);
 			BdfDictionary meta = new BdfDictionary();
@@ -502,13 +510,13 @@ class ClientVersioningManagerImpl implements ClientVersioningManager,
 		if (hook != null) hook.onClientVisibilityChanging(txn, c, v);
 	}
 
-	private void storeFirstUpdate(Transaction txn, GroupId g,
+	private void storeFirstUpdate(Transaction txn, GroupId g, Contact c,
 			List<ClientVersion> versions) throws DbException {
 		List<ClientState> states = new ArrayList<>(versions.size());
 		for (ClientVersion cv : versions) {
 			states.add(new ClientState(cv, false));
 		}
-		storeUpdate(txn, g, states, 1);
+		storeUpdate(txn, g, c, states, 1);
 	}
 
 	private List<ClientState> updateStatesFromRemoteStates(

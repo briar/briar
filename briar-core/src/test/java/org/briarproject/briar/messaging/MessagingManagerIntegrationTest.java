@@ -89,6 +89,34 @@ public class MessagingManagerIntegrationTest
 	}
 
 	@Test
+	public void kliqQueuedArabicMessagesAndReply() throws Exception {
+		GroupId group = messagingManager0.getConversationId(contactId);
+		String[] texts = {"مرحبًا يا مروان 👋", "KLIQ 123 — وصلت الرسالة؟"};
+		List<MessageId> ids = new java.util.ArrayList<>();
+		for (String text : texts) {
+			PrivateMessage message = messageFactory.createPrivateMessage(group,
+					c0.getClock().currentTimeMillis(), text, emptyList(),
+					NO_AUTO_DELETE_TIMER);
+			messagingManager0.addLocalMessage(message);
+			ids.add(message.getMessage().getId());
+		}
+		assertEquals(2, getMessages(c0).size());
+		assertTrue(getMessages(c1).isEmpty());
+		sync0To1(2, true);
+		assertEquals(2, getMessages(c1).size());
+		for (int i = 0; i < texts.length; i++) {
+			assertEquals(texts[i], messagingManager1.getMessageText(ids.get(i)));
+		}
+		String reply = "وصلت الرسالتان ✅";
+		PrivateMessage response = sendMessage(c1, c0, reply);
+		assertEquals(reply, messagingManager0.getMessageText(
+				response.getMessage().getId()));
+		sync0To1(0, true);
+		assertEquals(3, getMessages(c0).size());
+		assertEquals(3, getMessages(c1).size());
+	}
+
+	@Test
 	public void testSimpleConversation() throws Exception {
 		// conversation starts out empty
 		Collection<ConversationMessageHeader> messages0 = getMessages(c0);

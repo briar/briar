@@ -60,4 +60,18 @@ public interface GroupMessageFactory {
 			@Nullable MessageId parentId, LocalAuthor author, String text,
 			MessageId previousMsgId);
 
+	/**
+	 * Creates a private group post with a JPEG image.
+	 *
+	 * @param image At most 2 MiB
+	 * @throws IllegalArgumentException if the image is empty or too large
+	 */
+	@CryptoExecutor
+	GroupImageMessage createImageMessage(GroupId groupId, long timestamp,
+			@Nullable MessageId parentId, LocalAuthor author, String caption,
+			MessageId previousMsgId, byte[] image);
+
+	@CryptoExecutor
+	GroupImageMessage createVoiceMessage(GroupId groupId, long timestamp,
+			LocalAuthor author, MessageId previousMsgId, byte[] audio);
 }

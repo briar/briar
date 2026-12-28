@@ -19,6 +19,7 @@ import org.briarproject.bramble.api.identity.LocalAuthor;
 import org.briarproject.bramble.api.sync.Group;
 import org.briarproject.bramble.api.sync.Message;
 import org.briarproject.bramble.api.sync.MessageId;
+import org.briarproject.bramble.api.system.Clock;
 import org.briarproject.bramble.test.BrambleMockTestCase;
 import org.briarproject.bramble.test.DbExpectations;
 import org.briarproject.briar.api.blog.Blog;
@@ -91,7 +92,8 @@ public class BlogManagerImplTest extends BrambleMockTestCase {
 	public BlogManagerImplTest() {
 		MetadataParser metadataParser = context.mock(MetadataParser.class);
 		blogManager = new BlogManagerImpl(db, identityManager, authorManager,
-				clientHelper, metadataParser, blogFactory, blogPostFactory);
+				clientHelper, metadataParser, blogFactory, blogPostFactory,
+				context.mock(Clock.class));
 
 		localAuthor1 = getLocalAuthor();
 		localAuthor2 = getLocalAuthor();

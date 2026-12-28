@@ -29,13 +29,16 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 
+import static org.briarproject.bramble.contact.HandshakeConstants.KLIQ_NETWORK_ID;
 import static org.briarproject.bramble.contact.HandshakeConstants.PROOF_BYTES;
 import static org.briarproject.bramble.contact.HandshakeConstants.PROTOCOL_MAJOR_VERSION;
 import static org.briarproject.bramble.contact.HandshakeConstants.PROTOCOL_MINOR_VERSION;
 import static org.briarproject.bramble.contact.HandshakeRecordTypes.RECORD_TYPE_EPHEMERAL_PUBLIC_KEY;
 import static org.briarproject.bramble.contact.HandshakeRecordTypes.RECORD_TYPE_MINOR_VERSION;
+import static org.briarproject.bramble.contact.HandshakeRecordTypes.RECORD_TYPE_NETWORK_ID;
 import static org.briarproject.bramble.contact.HandshakeRecordTypes.RECORD_TYPE_PROOF_OF_OWNERSHIP;
 import static org.briarproject.bramble.test.TestUtils.getAgreementPrivateKey;
 import static org.briarproject.bramble.test.TestUtils.getAgreementPublicKey;
@@ -89,6 +92,25 @@ public class HandshakeManagerImplTest extends BrambleMockTestCase {
 					transportCrypto, handshakeCrypto, recordReaderFactory,
 					recordWriterFactory);
 
+	@Test(expected = FormatException.class)
+	public void testRejectsLegacyBriarHandshakeRecord() throws Exception {
+		expectPrepareForHandshake(true);
+		expectSendNetworkId();
+		// Briar starts with a minor-version record, not a KLIQ network ID.
+		expectReadRecordFormatException();
+		handshakeManager.handshake(pendingContact.getId(), in, streamWriter);
+	}
+
+	@Test(expected = FormatException.class)
+	public void testRejectsDifferentNetworkId() throws Exception {
+		expectPrepareForHandshake(true);
+		expectSendNetworkId();
+		expectReadRecord(new Record(PROTOCOL_MAJOR_VERSION,
+				RECORD_TYPE_NETWORK_ID,
+				"org.briarproject.bramble".getBytes(StandardCharsets.UTF_8)));
+		handshakeManager.handshake(pendingContact.getId(), in, streamWriter);
+	}
+
 	@Test
 	public void testHandshakeAsAliceWithPeerVersion_0_1() throws Exception {
 		testHandshakeWithPeerVersion_0_1(true);
@@ -102,6 +124,8 @@ public class HandshakeManagerImplTest extends BrambleMockTestCase {
 	private void testHandshakeWithPeerVersion_0_1(boolean alice)
 			throws Exception {
 		expectPrepareForHandshake(alice);
+		expectSendNetworkId();
+		expectReceiveNetworkId();
 		expectSendMinorVersion();
 		expectSendKey();
 		// Remote peer sends minor version, so use new key derivation
@@ -136,6 +160,8 @@ public class HandshakeManagerImplTest extends BrambleMockTestCase {
 	private void testHandshakeWithPeerVersion_0_0(boolean alice)
 			throws Exception {
 		expectPrepareForHandshake(alice);
+		expectSendNetworkId();
+		expectReceiveNetworkId();
 		expectSendMinorVersion();
 		expectSendKey();
 		// Remote peer does not send minor version, so use old key derivation
@@ -169,6 +195,8 @@ public class HandshakeManagerImplTest extends BrambleMockTestCase {
 	private void testProofOfOwnershipNotVerified(boolean alice)
 			throws Exception {
 		expectPrepareForHandshake(alice);
+		expectSendNetworkId();
+		expectReceiveNetworkId();
 		expectSendMinorVersion();
 		expectSendKey();
 		expectReceiveMinorVersion();
@@ -206,6 +234,26 @@ public class HandshakeManagerImplTest extends BrambleMockTestCase {
 			oneOf(handshakeCrypto).generateEphemeralKeyPair();
 			will(returnValue(ourEphemeralKeyPair));
 		}});
+	}
+
+	private void expectReadRecordFormatException() throws Exception {
+		context.checking(new Expectations() {{
+			oneOf(recordReader).readRecord(with(any(RecordPredicate.class)),
+					with(any(RecordPredicate.class)));
+			will(throwException(new FormatException()));
+		}});
+	}
+
+	private void expectSendNetworkId() throws Exception {
+		expectWriteRecord(new Record(PROTOCOL_MAJOR_VERSION,
+				RECORD_TYPE_NETWORK_ID,
+				KLIQ_NETWORK_ID.getBytes(StandardCharsets.UTF_8)));
+	}
+
+	private void expectReceiveNetworkId() throws Exception {
+		expectReadRecord(new Record(PROTOCOL_MAJOR_VERSION,
+				RECORD_TYPE_NETWORK_ID,
+				KLIQ_NETWORK_ID.getBytes(StandardCharsets.UTF_8)));
 	}
 
 	private void expectSendMinorVersion() throws Exception {

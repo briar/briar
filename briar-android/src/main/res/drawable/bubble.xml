@@ -12,7 +12,7 @@
 		android:bottom="1px"/>
 
 	<solid
-		android:color="@color/briar_accent"/>
+		android:color="@color/send_fill"/>
 
 	<stroke
 		android:color="@color/briar_text_primary_inverse"

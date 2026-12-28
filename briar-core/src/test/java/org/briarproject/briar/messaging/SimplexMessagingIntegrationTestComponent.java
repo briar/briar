@@ -12,6 +12,7 @@ import org.briarproject.bramble.test.BrambleCoreIntegrationTestModule;
 import org.briarproject.bramble.test.TestDnsModule;
 import org.briarproject.bramble.test.TestPluginConfigModule;
 import org.briarproject.bramble.test.TestSocksModule;
+import org.briarproject.bramble.test.TimeTravel;
 import org.briarproject.briar.api.messaging.MessagingManager;
 import org.briarproject.briar.api.messaging.PrivateMessageFactory;
 import org.briarproject.briar.autodelete.AutoDeleteModule;
@@ -53,6 +54,8 @@ interface SimplexMessagingIntegrationTestComponent
 	EventBus getEventBus();
 
 	ConnectionManager getConnectionManager();
+
+	TimeTravel getTimeTravel();
 
 	class Helper {
 

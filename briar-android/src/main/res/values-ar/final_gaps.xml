@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="blog_comment_edit">تعديل</string>
+	<string name="blog_comment_delete">مسح</string>
+	<string name="blog_comment_delete_confirm">تمسح التعليق ده؟</string>
+	<string name="blog_comment_edited">معدّل</string>
+	<string name="blog_new_comment_notification">تعليق جديد</string>
+	<string name="pref_strict_pq_title">الوضع الصارم المقاوم للكم</string>
+	<string name="pref_strict_pq_summary">الإضافة القريبة لازم تكون بـ ML-KEM. الإضافة بالرابط وقبول التعارف ممنوعين لأنهم تشفير تقليدي بس. جهات الاتصال الحالية ما بتتأثرش.</string>
+	<string name="strict_pq_blocked">الوضع الصارم مفعّل. ضيف جهة الاتصال دي من قريب.</string>
+</resources>

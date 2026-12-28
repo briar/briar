@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+	<item
+		android:id="@+id/nav_btn_contacts"
+		android:icon="@drawable/ic_contacts"
+		android:title="@string/contact_list_button" />
+	<item
+		android:id="@+id/nav_btn_groups"
+		android:icon="@drawable/ic_group"
+		android:title="@string/groups_button" />
+	<item
+		android:id="@+id/nav_btn_forums"
+		android:icon="@drawable/ic_forums_black_24dp"
+		android:title="@string/forums_button" />
+	<item
+		android:id="@+id/nav_btn_blogs"
+		android:icon="@drawable/blogs"
+		android:title="@string/blogs_button" />
+</menu>

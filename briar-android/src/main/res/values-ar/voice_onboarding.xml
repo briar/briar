@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="voice_onboarding_title">سجّل رسالة صوتية</string>
+	<string name="voice_onboarding_text">اضغط على الميكروفون لبدء التسجيل، ثم اضغط مرة أخرى للإرسال.</string>
+	<string name="emoji_onboarding_title">أضف إيموجي</string>
+	<string name="emoji_onboarding_text">اضغط على زر الإيموجي لفتح لوحة الإيموجي.</string>
+</resources>

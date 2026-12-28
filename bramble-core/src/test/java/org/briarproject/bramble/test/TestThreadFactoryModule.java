@@ -41,9 +41,7 @@ public class TestThreadFactoryModule {
 		private final String namePrefix;
 
 		private TestThreadFactory(String prefix) {
-			SecurityManager s = System.getSecurityManager();
-			this.group = s != null ? s.getThreadGroup() :
-					Thread.currentThread().getThreadGroup();
+			this.group = Thread.currentThread().getThreadGroup();
 			this.namePrefix =
 					prefix + "-p-" + poolNumber.getAndIncrement() + "-t-";
 		}
