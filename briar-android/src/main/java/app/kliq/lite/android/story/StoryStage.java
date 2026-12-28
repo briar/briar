@@ -55,7 +55,7 @@ class StoryStage extends FrameLayout {
 	StoryStage(Context ctx) {
 		super(ctx);
 		setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-				new int[] {0xff833ab4, 0xfffd1d1d, 0xfffcb045}));
+				new int[] {0xff0c2141, 0xff1359ae, 0xff00695f}));
 		setLayoutDirection(LAYOUT_DIRECTION_LTR);
 	}
 

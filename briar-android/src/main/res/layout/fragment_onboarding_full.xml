@@ -4,7 +4,7 @@
 	xmlns:tools="http://schemas.android.com/tools"
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
-	android:background="@color/briar_primary"
+	android:background="@drawable/klio_hero"
 	android:orientation="vertical">
 
 	<com.google.android.material.appbar.MaterialToolbar
@@ -12,7 +12,7 @@
 		style="@style/BriarToolbar"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:elevation="4dp"
+		android:elevation="0dp"
 		app:navigationIcon="@drawable/abc_ic_ab_back_material"
 		tools:title="Onboarding Fullscreen Dialog" />
 

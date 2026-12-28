@@ -1,0 +1,10 @@
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#40FFFFFF">
+	<item>
+		<inset android:inset="4dp">
+			<selector>
+				<item android:state_enabled="false"><shape android:shape="oval"><solid android:color="@color/nav_muted"/></shape></item>
+				<item><shape android:shape="oval"><solid android:color="@color/send_fill"/></shape></item>
+			</selector>
+		</inset>
+	</item>
+</ripple>

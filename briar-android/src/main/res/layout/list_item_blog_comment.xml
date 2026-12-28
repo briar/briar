@@ -4,6 +4,7 @@
 	xmlns:tools="http://schemas.android.com/tools"
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
+	android:background="@color/card_background"
 	tools:showIn="@layout/list_item_blog_post">
 
 	<View
@@ -32,7 +33,7 @@
 		android:paddingRight="@dimen/listitem_vertical_margin"
 		android:paddingBottom="@dimen/listitem_vertical_margin"
 		android:textColor="?android:attr/textColorSecondary"
-		android:textSize="@dimen/text_size_small"
+		android:textSize="15sp"
 		android:textColorLink="@color/briar_text_link"
 		app:layout_constraintEnd_toEndOf="parent"
 		app:layout_constraintStart_toStartOf="parent"

@@ -23,7 +23,7 @@
 		<item name="android:textSize">@dimen/text_size_medium</item>
 		<item name="android:padding">@dimen/margin_large</item>
 		<item name="android:minHeight">@dimen/button_size</item>
-		<item name="cornerRadius">5dp</item>
+		<item name="cornerRadius">18dp</item>
 	</style>
 
 	<style name="BriarButtonFlat" parent="Widget.Material3.Button.TextButton">
@@ -58,7 +58,7 @@
 		<item name="android:padding">@dimen/margin_large</item>
 		<item name="android:backgroundTint">@color/window_background</item>
 		<item name="android:minHeight">@dimen/button_size</item>
-		<item name="cornerRadius">5dp</item>
+		<item name="cornerRadius">18dp</item>
 	</style>
 
 	<style name="BriarButtonOutline.Negative" parent="BriarButtonOutline">
@@ -139,6 +139,8 @@
 	</style>
 
 	<style name="BriarCard" parent="CardView">
+		<item name="cardCornerRadius">18dp</item>
+		<item name="cardElevation">1dp</item>
 		<item name="cardUseCompatPadding">true</item>
 		<item name="cardBackgroundColor">@color/card_background</item>
 		<item name="android:layout_margin">@dimen/margin_small</item>

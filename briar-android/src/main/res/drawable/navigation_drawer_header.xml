@@ -7,8 +7,8 @@
 	<group android:scaleX="0.4902" android:scaleY="0.4902" android:translateX="-1.47" android:translateY="-1.47">
 		<path android:fillColor="#FFFFFF"
 			android:pathData="M20,3H88Q105,3 105,20V88Q105,105 88,105H20Q3,105 3,88V20Q3,3 20,3Z" />
-		<path android:fillColor="#7B2D9E" android:pathData="M27,24h15v24l23,-24h19L57,51l28,33H65L48,62l-6,6v16H27z" />
-		<path android:fillColor="#C99F0A" android:pathData="M70,70h12v14H70z" />
+		<path android:fillColor="#005AC5" android:pathData="M27,24h15v24l23,-24h19L57,51l28,33H65L48,62l-6,6v16H27z" />
+		<path android:fillColor="#008277" android:pathData="M70,70h12v14H70z" />
 	</group>
 	<!-- KLIQ -->
 	<path android:fillColor="#FFFFFF"
@@ -17,5 +17,5 @@
 	<path android:fillColor="#FFFFFF" android:pathData="M110,11h5v28h-5z" />
 	<path android:fillColor="#FFFFFF" android:fillType="evenOdd"
 		android:pathData="M133,10.5a12,14.5 0 1,1 -0.1,0zM133,15.5a7,9.5 0 1,0 0.1,0z" />
-	<path android:fillColor="#FCD72E" android:pathData="M134,32l4,-2.5l8,10l-4,2.5z" />
+	<path android:fillColor="#61E5D1" android:pathData="M134,32l4,-2.5l8,10l-4,2.5z" />
 </vector>

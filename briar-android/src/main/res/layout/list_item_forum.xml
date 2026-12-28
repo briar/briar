@@ -21,6 +21,7 @@
 
 	<com.vanniktech.emoji.EmojiTextView
 		android:id="@+id/forumNameView"
+		android:fontFamily="sans-serif-medium"
 		android:layout_width="0dp"
 		android:layout_height="wrap_content"
 		android:layout_marginStart="@dimen/listitem_horizontal_margin"

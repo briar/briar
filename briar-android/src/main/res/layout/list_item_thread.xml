@@ -101,7 +101,8 @@
 			android:paddingEnd="@dimen/margin_medium"
 			android:paddingRight="@dimen/margin_medium"
 			android:text="@string/btn_reply"
-			android:textSize="@dimen/text_size_tiny"
+			android:textSize="14sp"
+			android:fontFamily="sans-serif-medium"
 			app:layout_constraintEnd_toEndOf="parent"
 			app:layout_constraintTop_toBottomOf="@+id/divider" />
 
@@ -124,7 +125,7 @@
 			android:id="@+id/text"
 			android:layout_width="0dp"
 			android:layout_height="wrap_content"
-			android:padding="@dimen/margin_medium"
+			android:padding="12dp"
 			android:textColor="?android:attr/textColorPrimary"
 			android:textIsSelectable="true"
 			android:textSize="@dimen/text_size_medium"

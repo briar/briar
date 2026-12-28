@@ -12,11 +12,11 @@
         android:id="@+id/playVoice"
         android:layout_width="48dp"
         android:layout_height="48dp"
-        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:background="@drawable/kliq_send"
         android:contentDescription="@string/play_voice_message"
         android:padding="9dp"
         android:src="@android:drawable/ic_media_play"
-        android:tint="?android:attr/textColorPrimary" />
+        android:tint="@android:color/white" />
 
     <LinearLayout
         android:layout_width="0dp"

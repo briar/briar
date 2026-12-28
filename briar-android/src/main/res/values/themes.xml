@@ -4,8 +4,8 @@
 	<style name="BriarTheme" parent="Theme.Material3.DayNight.NoActionBar">
 		<item name="colorPrimary">@color/md_theme_primary</item>
 		<item name="colorOnPrimary">@color/md_theme_onPrimary</item>
-		<item name="colorPrimaryContainer">@color/md_theme_primary</item>
-		<item name="colorOnPrimaryContainer">@color/md_theme_onPrimary</item>
+		<item name="colorPrimaryContainer">@color/md_theme_primaryContainer</item>
+		<item name="colorOnPrimaryContainer">@color/md_theme_onPrimaryContainer</item>
 		<item name="colorSecondary">@color/md_theme_secondary</item>
 		<item name="colorOnSecondary">@color/md_theme_onSecondary</item>
 		<item name="colorTertiary">@color/md_theme_tertiary</item>
@@ -48,7 +48,8 @@
 	</style>
 
 	<style name="BriarDialogTheme" parent="Theme.Material3.DayNight.Dialog">
-		<item name="colorPrimary">@color/briar_primary</item>
+		<item name="colorPrimary">@color/md_theme_primary</item>
+		<item name="colorSurface">@color/card_background</item>
 		<item name="buttonBarPositiveButtonStyle">@style/BriarButtonFlat.Positive</item>
 		<item name="buttonBarNeutralButtonStyle">@style/BriarButtonFlat.Neutral</item>
 		<item name="buttonBarNegativeButtonStyle">@style/BriarButtonFlat.Negative</item>
