@@ -97,6 +97,8 @@ public final class ResumableDownload {
 				} catch (TooLargeException e) {
 					throw e;
 				} catch (IOException e) {
+					// The connection may drop after the last byte
+					if (transfer != null && transfer.isComplete()) return;
 					// Only progress beyond the furthest point resets the count
 					if (offset > furthest) {
 						furthest = offset;

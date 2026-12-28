@@ -66,7 +66,7 @@ public class ResumableDownloadTest {
 		File file = folder.newFile();
 		ResumableDownload.download(offset -> {
 			offsets.add(offset);
-			int bytes = offsets.size() == 1 ? 4000 : data.length;
+			int bytes = offsets.size() == 1 ? 4000 : data.length + 1;
 			return new ResumableDownload.Part(dropping(0, bytes), 0,
 					data.length);
 		}, file, data.length, status, ms -> {

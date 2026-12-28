@@ -1,5 +1,6 @@
 package app.kliq.lite.android.view;
 
+import android.view.View;
 import android.animation.LayoutTransition;
 import android.content.Context;
 import android.content.res.TypedArray;
