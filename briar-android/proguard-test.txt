@@ -1,5 +1,6 @@
 -keep,includedescriptorclasses class org.briarproject.bramble.** { *; }
 -keep,includedescriptorclasses class org.briarproject.briar.** { *; }
+-keep,includedescriptorclasses class app.kliq.lite.** { *; }
 
 -dontwarn android.test.**
 -dontwarn android.support.test.**
@@ -15,7 +16,7 @@
 -keep class junit.** { *; }
 -dontwarn junit.**
 
--dontwarn org.briarproject.briar.android.**
+-dontwarn app.kliq.lite.android.**
 
 -dontwarn org.jmock.Mockery
 -dontwarn org.jmock.api.ThreadingPolicy

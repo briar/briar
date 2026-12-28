@@ -2,7 +2,7 @@ package org.briarproject.bramble.api.plugin;
 
 public interface LanTcpConstants {
 
-	TransportId ID = new TransportId("org.briarproject.bramble.lan");
+	TransportId ID = new TransportId("app.kliq.protocol/transport/lan");
 
 	// Transport properties (shared with contacts)
 	String PROP_IP_PORTS = "ipPorts";

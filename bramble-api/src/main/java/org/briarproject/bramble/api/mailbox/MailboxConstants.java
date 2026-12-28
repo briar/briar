@@ -18,14 +18,14 @@ public interface MailboxConstants {
 	/**
 	 * The transport ID of the mailbox plugin.
 	 */
-	TransportId ID = new TransportId("org.briarproject.bramble.mailbox");
+	TransportId ID = new TransportId("app.kliq.protocol/transport/mailbox");
 
 	/**
 	 * The QR code format identifier, used to distinguish mailbox QR codes
 	 * from QR codes used for other purposes. See
 	 * {@link KeyAgreementConstants#QR_FORMAT_ID};
 	 */
-	byte QR_FORMAT_ID = 1;
+	byte QR_FORMAT_ID = 3;
 
 	/**
 	 * The QR code format version.

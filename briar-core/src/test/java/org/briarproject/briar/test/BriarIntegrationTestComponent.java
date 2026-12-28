@@ -112,6 +112,8 @@ public interface BriarIntegrationTestComponent
 
 	BlogManager getBlogManager();
 
+	org.briarproject.briar.api.blog.BlogSocialManager getBlogSocialManager();
+
 	BlogSharingManager getBlogSharingManager();
 
 	ForumSharingManager getForumSharingManager();

@@ -21,7 +21,7 @@
 		app:cardCornerRadius="0dp"
 		app:cardUseCompatPadding="false">
 
-		<org.briarproject.briar.android.view.EmojiTextInputView
+		<app.kliq.lite.android.view.EmojiTextInputView
 			android:id="@+id/emojiTextInput"
 			android:layout_width="match_parent"
 			android:layout_height="match_parent"

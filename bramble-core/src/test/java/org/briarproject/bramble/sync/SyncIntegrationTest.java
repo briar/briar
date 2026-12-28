@@ -1,6 +1,7 @@
 package org.briarproject.bramble.sync;
 
 import org.briarproject.bramble.BrambleCoreIntegrationTestEagerSingletons;
+import org.briarproject.bramble.api.FormatException;
 import org.briarproject.bramble.api.contact.ContactId;
 import org.briarproject.bramble.api.crypto.SecretKey;
 import org.briarproject.bramble.api.crypto.TransportCrypto;
@@ -95,6 +96,38 @@ public class SyncIntegrationTest extends BrambleTestCase {
 		message = messageFactory.createMessage(group.getId(), timestamp, body);
 		message1 = messageFactory.createMessage(group.getId(), timestamp, body);
 		messageIds = Arrays.asList(message.getId(), message1.getId());
+	}
+
+	private byte[] encodedAck() throws Exception {
+		ByteArrayOutputStream out = new ByteArrayOutputStream();
+		recordWriterFactory.createRecordWriter(out).writeAck(new Ack(messageIds));
+		return out.toByteArray();
+	}
+
+	@Test
+	public void kliqAckRoundTripsAtVersionOne() throws Exception {
+		byte[] data = encodedAck();
+		assertEquals(1, data[0]);
+		SyncRecordReader reader = recordReaderFactory.createRecordReader(
+				new ByteArrayInputStream(data));
+		assertEquals(messageIds, reader.readAck().getMessageIds());
+		assertTrue(reader.eof());
+	}
+
+	@Test(expected = FormatException.class)
+	public void rejectsBriarVersionZeroBeforeDelivery() throws Exception {
+		byte[] data = encodedAck();
+		data[0] = 0;
+		recordReaderFactory.createRecordReader(new ByteArrayInputStream(data))
+				.hasAck();
+	}
+
+	@Test(expected = FormatException.class)
+	public void rejectsUnsupportedVersionTwoBeforeDelivery() throws Exception {
+		byte[] data = encodedAck();
+		data[0] = 2;
+		recordReaderFactory.createRecordReader(new ByteArrayInputStream(data))
+				.hasAck();
 	}
 
 	@Test

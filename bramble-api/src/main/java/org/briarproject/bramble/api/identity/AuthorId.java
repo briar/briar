@@ -16,7 +16,7 @@ public class AuthorId extends UniqueId {
 	/**
 	 * Label for hashing authors to calculate their identities.
 	 */
-	public static final String LABEL = "org.briarproject.bramble/AUTHOR_ID";
+	public static final String LABEL = "app.kliq.protocol/identity/AUTHOR_ID/v1";
 
 	public AuthorId(byte[] id) {
 		super(id);

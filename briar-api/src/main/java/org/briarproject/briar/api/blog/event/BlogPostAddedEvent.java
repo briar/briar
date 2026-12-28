@@ -16,14 +16,20 @@ public class BlogPostAddedEvent extends Event {
 
 	private final GroupId groupId;
 	private final BlogPostHeader header;
-	private final boolean local;
+	private final boolean local, story;
 
 	public BlogPostAddedEvent(GroupId groupId, BlogPostHeader header,
 			boolean local) {
+		this(groupId, header, local, false);
+	}
+
+	public BlogPostAddedEvent(GroupId groupId, BlogPostHeader header,
+			boolean local, boolean story) {
 
 		this.groupId = groupId;
 		this.header = header;
 		this.local = local;
+		this.story = story;
 	}
 
 	public GroupId getGroupId() {
@@ -36,5 +42,10 @@ public class BlogPostAddedEvent extends Event {
 
 	public boolean isLocal() {
 		return local;
+	}
+
+	/** Returns true if the post is a story received from a contact. */
+	public boolean isStory() {
+		return story;
 	}
 }

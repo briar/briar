@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="story_new">New story</string>
+	<string name="story_mine">My story</string>
+	<string name="story_add_visual">Add photo or video</string>
+	<string name="story_add_music">Music from this phone (MP3)</string>
+	<string name="story_search_music">Search music online</string>
+	<string name="story_search_notice">Searches Audius through Tor. Only share music you are allowed to share.</string>
+	<string name="story_title">Song title</string>
+	<string name="story_artist">Artist</string>
+	<string name="story_start">Start at second</string>
+	<string name="story_length">Length in seconds (5 to 30)</string>
+	<string name="story_preview">Preview</string>
+	<string name="story_publish">Share to story</string>
+	<string name="story_published">Story shared</string>
+	<string name="story_failed">Something went wrong</string>
+	<string name="story_loading">Loading… this can be slow over Tor</string>
+	<string name="story_no_results">No results</string>
+	<string name="story_empty">Add a photo, video or music first</string>
+	<string name="story_too_large">Too large. Use a shorter video or clip (2 MiB in total)</string>
+	<string name="story_none">No stories in the last 24 hours</string>
+	<string name="story_reply">Reply privately</string>
+	<string name="story_reply_prefix">Reply to your story</string>
+	<string name="story_reply_sent">Sent</string>
+</resources>
