@@ -111,7 +111,7 @@
 			app:layout_constraintTop_toBottomOf="@+id/progressBar"
 			tools:visibility="visible" />
 
-		<org.briarproject.briar.android.view.LargeTextInputView
+		<app.kliq.lite.android.view.LargeTextInputView
 			android:id="@+id/introductionMessageView"
 			android:layout_width="0dp"
 			android:layout_height="wrap_content"

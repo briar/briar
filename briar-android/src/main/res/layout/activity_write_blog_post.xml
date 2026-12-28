@@ -30,7 +30,7 @@
 			android:text="@string/blog_pick" />
 	</LinearLayout>
 
-	<org.briarproject.briar.android.view.LargeTextInputView
+	<app.kliq.lite.android.view.LargeTextInputView
 		android:id="@+id/textInput"
 		android:layout_width="match_parent"
 		android:layout_height="match_parent"
@@ -41,7 +41,7 @@
 
 		<requestFocus />
 
-	</org.briarproject.briar.android.view.LargeTextInputView>
+	</app.kliq.lite.android.view.LargeTextInputView>
 
 	<com.google.android.material.progressindicator.CircularProgressIndicator
 		android:id="@+id/progressBar"

@@ -33,7 +33,7 @@
 
 	</ScrollView>
 
-	<org.briarproject.briar.android.view.LargeTextInputView
+	<app.kliq.lite.android.view.LargeTextInputView
 		android:id="@+id/inputText"
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content"

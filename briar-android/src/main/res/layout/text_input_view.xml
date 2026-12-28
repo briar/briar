@@ -16,7 +16,7 @@
 		android:layout_height="wrap_content"
 		android:background="@color/card_background">
 
-		<org.briarproject.briar.android.view.EmojiTextInputView
+		<app.kliq.lite.android.view.EmojiTextInputView
 			android:id="@+id/emojiTextInput"
 			android:layout_width="0dp"
 			android:layout_height="wrap_content"
@@ -34,7 +34,7 @@
 			android:src="@android:drawable/ic_btn_speak_now"
 			android:tint="?attr/colorControlNormal" />
 
-		<org.briarproject.briar.android.view.CompositeSendButton
+		<app.kliq.lite.android.view.CompositeSendButton
 			android:id="@+id/compositeSendButton"
 			android:layout_width="@dimen/text_input_height"
 			android:layout_height="@dimen/text_input_height"
