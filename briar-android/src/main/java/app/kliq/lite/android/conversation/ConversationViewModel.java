@@ -87,6 +87,8 @@ public class ConversationViewModel extends DbViewModel
 
 	private static final String SHOW_ONBOARDING_IMAGE =
 			"showOnboardingImage";
+	private static final String SHOW_ONBOARDING_VOICE_EMOJI =
+			"showOnboardingVoiceEmoji";
 	private static final String SHOW_ONBOARDING_INTRODUCTION =
 			"showOnboardingIntroduction";
 
@@ -309,7 +311,14 @@ public class ConversationViewModel extends DbViewModel
 		if (format != TEXT_ONLY &&
 				settings.getBoolean(SHOW_ONBOARDING_IMAGE, true)) {
 			onOnboardingShown(SHOW_ONBOARDING_IMAGE);
+			// The voice and emoji prompts follow the image prompt
+			onOnboardingShown(SHOW_ONBOARDING_VOICE_EMOJI);
 			showImageOnboarding.postEvent(true);
+		} else if (format != TEXT_ONLY &&
+				settings.getBoolean(SHOW_ONBOARDING_VOICE_EMOJI, true)) {
+			// For users who saw the image prompt in an older version
+			onOnboardingShown(SHOW_ONBOARDING_VOICE_EMOJI);
+			showImageOnboarding.postEvent(false);
 		} else if (introductionSupported &&
 				settings.getBoolean(SHOW_ONBOARDING_INTRODUCTION, true)) {
 			onOnboardingShown(SHOW_ONBOARDING_INTRODUCTION);

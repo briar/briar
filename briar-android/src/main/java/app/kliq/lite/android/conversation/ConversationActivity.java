@@ -937,18 +937,17 @@ public class ConversationActivity extends BriarActivity
 		});
 	}
 
-	private void showImageOnboarding(Boolean show) {
-		if (!show) return;
+	private void showImageOnboarding(Boolean includeImage) {
 		// show onboarding only after the enter transition has ended
 		// otherwise the tap target animation won't play
-		textInputView.postDelayed(this::showImageOnboarding,
-				TRANSITION_DURATION_MS + ONBOARDING_DELAY_MS);
-	}
-
-	private void showImageOnboarding() {
-		// TODO: remove cast when removing feature flag
-		((TextAttachmentController) sendController)
-				.showImageOnboarding(this);
+		textInputView.postDelayed(() -> {
+			if (isFinishing() || isDestroyed()) return;
+			// TODO: remove cast when removing feature flag
+			TextAttachmentController c =
+					(TextAttachmentController) sendController;
+			if (includeImage) c.showImageOnboarding(this);
+			else c.showVoiceOnboarding(this);
+		}, TRANSITION_DURATION_MS + ONBOARDING_DELAY_MS);
 	}
 
 	private void showIntroductionOnboarding(@Nullable Boolean show) {

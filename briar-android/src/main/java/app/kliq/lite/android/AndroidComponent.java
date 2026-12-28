@@ -174,6 +174,8 @@ public interface AndroidComponent
 
 	BlogSocialManager blogSocialManager();
 
+	org.briarproject.bramble.api.network.NetworkManager networkManager();
+
 	SettingsManager settingsManager();
 
 	ContactExchangeManager contactExchangeManager();

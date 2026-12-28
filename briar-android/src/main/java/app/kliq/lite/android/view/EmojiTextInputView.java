@@ -1,5 +1,6 @@
 package app.kliq.lite.android.view;
 
+import android.view.View;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.Rect;
@@ -193,6 +194,10 @@ public class EmojiTextInputView extends LinearLayout implements
 	public void onDetachedFromWindow() {
 		super.onDetachedFromWindow();
 		if (emojiPopup.isShowing()) emojiPopup.dismiss();
+	}
+
+	View getEmojiToggleView() {
+		return emojiToggle;
 	}
 
 	void setTextInputListener(@Nullable TextInputListener listener) {

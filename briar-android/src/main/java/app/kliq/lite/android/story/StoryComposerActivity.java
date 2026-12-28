@@ -1,5 +1,6 @@
 package app.kliq.lite.android.story;
 
+import org.briarproject.bramble.api.network.NetworkManager;
 import android.graphics.Bitmap;
 import android.media.MediaMetadataRetriever;
 import android.net.Uri;
@@ -62,6 +63,8 @@ public class StoryComposerActivity extends BriarActivity {
 	volatile BlogManager blogManager;
 	@Inject
 	WeakSingletonProvider<OkHttpClient> httpClientProvider;
+	@Inject
+	volatile NetworkManager networkManager;
 
 	private final StoryData story = new StoryData();
 	private final ActivityResultLauncher<String[]> visualPicker =
@@ -299,10 +302,15 @@ public class StoryComposerActivity extends BriarActivity {
 	private void download(AudiusClient audius, AudiusClient.Track track) {
 		toast(R.string.story_loading);
 		work(() -> {
-			File file;
-			try (Response r = audius.stream(track)) {
-				file = StoryFiles.copyToCache(this, AudiusClient.stream(r),
-						MAX_SONG);
+			File file = File.createTempFile("story", ".tmp", getCacheDir());
+			boolean downloaded = false;
+			try {
+				audius.download(track, file, MAX_SONG,
+						networkManager.getNetworkStatus());
+				downloaded = true;
+			} finally {
+				if (!downloaded) //noinspection ResultOfMethodCallIgnored
+					file.delete();
 			}
 			byte[] art = new byte[0];
 			if (!track.artwork.isEmpty()) {

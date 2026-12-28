@@ -1,5 +1,8 @@
 package app.kliq.lite.android.view;
 
+import androidx.annotation.StringRes;
+import android.widget.ImageView;
+import android.view.View;
 import android.app.Activity;
 import android.content.Context;
 import android.graphics.drawable.Drawable;
@@ -208,9 +211,51 @@ public class TextAttachmentController extends TextSendController implements Imag
 	@Override public void onCancel() { textInput.clearText(); cancelVoice(); attachmentManager.cancel(); reset(); }
 	@UiThread private void onError(@Nullable String errorMsg) { if (errorMsg == null) errorMsg = imagePreview.getContext().getString(R.string.image_attach_error); Toast.makeText(textInput.getContext(), errorMsg, LENGTH_LONG).show(); onCancel(); }
 	public void showImageOnboarding(Activity activity) {
-		int color = ContextCompat.getColor(activity, R.color.briar_primary); Drawable drawable = VectorDrawableCompat.create(activity.getResources(), R.drawable.ic_image, null);
-		new MaterialTapTargetPrompt.Builder(activity, R.style.OnboardingDialogTheme).setTarget(sendButton).setPrimaryText(R.string.dialog_title_image_support).setSecondaryText(R.string.dialog_message_image_support).setBackgroundColour(color).setIconDrawable(drawable).show();
+		Drawable drawable = VectorDrawableCompat.create(
+				activity.getResources(), R.drawable.ic_image, null);
+		showPrompt(activity, sendButton, R.string.dialog_title_image_support,
+				R.string.dialog_message_image_support, drawable,
+				() -> showVoiceOnboarding(activity));
 	}
+
+	public void showVoiceOnboarding(Activity activity) {
+		showPrompt(activity, inputView.getVoiceButton(),
+				R.string.voice_onboarding_title,
+				R.string.voice_onboarding_text,
+				ContextCompat.getDrawable(activity,
+						android.R.drawable.ic_btn_speak_now),
+				() -> showEmojiOnboarding(activity));
+	}
+
+	private void showEmojiOnboarding(Activity activity) {
+		View toggle = inputView.getEmojiTextInputView().getEmojiToggleView();
+		showPrompt(activity, toggle, R.string.emoji_onboarding_title,
+				R.string.emoji_onboarding_text,
+				((ImageView) toggle).getDrawable(), null);
+	}
+
+	private void showPrompt(Activity activity, View target,
+			@StringRes int title, @StringRes int text,
+			@Nullable Drawable icon, @Nullable Runnable next) {
+		if (activity.isFinishing() || activity.isDestroyed()) return;
+		int color = ContextCompat.getColor(activity, R.color.briar_primary);
+		new MaterialTapTargetPrompt.Builder(activity,
+				R.style.OnboardingDialogTheme)
+				.setTarget(target)
+				.setPrimaryText(title)
+				.setSecondaryText(text)
+				.setBackgroundColour(color)
+				.setIconDrawable(icon)
+				.setPromptStateChangeListener((prompt, state) -> {
+					if (next != null && (state ==
+							MaterialTapTargetPrompt.STATE_DISMISSED ||
+							state == MaterialTapTargetPrompt.STATE_FINISHED)) {
+						target.post(next);
+					}
+				})
+				.show();
+	}
+
 	private static class SavedState extends AbsSavedState {
 		@Nullable private List<Uri> imageUris; private SavedState(Parcelable superState) { super(superState); }
 		private SavedState(Parcel in) { super(in); //noinspection unchecked

@@ -75,6 +75,7 @@ public class TextInputView extends LinearLayout {
 		voiceButton.setContentDescription(getContext().getString(recording ?
 				R.string.kliq_voice_send : R.string.kliq_voice_record));
 	}
+	View getVoiceButton() { return voiceButton; }
 	public void showVoiceButton() { voiceButton.setVisibility(VISIBLE); }
 	public void setVoiceEnabled(boolean enabled) { voiceButton.setEnabled(enabled); }
 	@Override public void setEnabled(boolean enabled) { throw new RuntimeException("Use controllers to enable/disable"); }
