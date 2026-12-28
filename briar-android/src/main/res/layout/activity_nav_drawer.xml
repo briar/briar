@@ -62,13 +62,25 @@
 
 		<androidx.fragment.app.FragmentContainerView
 			android:id="@+id/fragmentContainer"
-			android:name="org.briarproject.briar.android.contact.ContactListFragment"
+			android:name="app.kliq.lite.android.contact.ContactListFragment"
 			android:layout_width="0dp"
 			android:layout_height="0dp"
-			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintBottom_toTopOf="@+id/bottomNavigation"
 			app:layout_constraintEnd_toEndOf="parent"
 			app:layout_constraintStart_toStartOf="parent"
 			app:layout_constraintTop_toBottomOf="@+id/expiryWarning" />
+
+		<com.google.android.material.bottomnavigation.BottomNavigationView
+			android:id="@+id/bottomNavigation"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:background="@color/card_background"
+			android:fitsSystemWindows="false"
+			app:labelVisibilityMode="labeled"
+			app:layout_constraintBottom_toBottomOf="parent"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintStart_toStartOf="parent"
+			app:menu="@menu/bottom_navigation" />
 
 	</androidx.constraintlayout.widget.ConstraintLayout>
 

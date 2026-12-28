@@ -2,26 +2,26 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto">
 
-	<org.briarproject.briar.android.settings.AvatarPreference android:key="pref_key_avatar" />
+	<app.kliq.lite.android.settings.AvatarPreference android:key="pref_key_avatar" />
 
 	<Preference
 		android:title="@string/display_settings_title"
-		app:fragment="org.briarproject.briar.android.settings.DisplayFragment"
+		app:fragment="app.kliq.lite.android.settings.DisplayFragment"
 		app:icon="@drawable/ic_settings_brightness" />
 
 	<Preference
 		android:title="@string/network_settings_title"
-		app:fragment="org.briarproject.briar.android.settings.ConnectionsFragment"
+		app:fragment="app.kliq.lite.android.settings.ConnectionsFragment"
 		app:icon="@drawable/ic_connect_without_contact" />
 
 	<Preference
 		android:title="@string/security_settings_title"
-		app:fragment="org.briarproject.briar.android.settings.SecurityFragment"
+		app:fragment="app.kliq.lite.android.settings.SecurityFragment"
 		app:icon="@drawable/ic_settings_security" />
 
 	<Preference
 		android:title="@string/notification_settings_title"
-		app:fragment="org.briarproject.briar.android.settings.NotificationsFragment"
+		app:fragment="app.kliq.lite.android.settings.NotificationsFragment"
 		app:icon="@drawable/ic_notifications" />
 
 	<Preference
@@ -39,7 +39,7 @@
 			android:title="@string/hotspot_title"
 			app:icon="@drawable/ic_settings_share">
 			<intent
-				android:targetClass="org.briarproject.briar.android.hotspot.HotspotActivity"
+				android:targetClass="app.kliq.lite.android.hotspot.HotspotActivity"
 				android:targetPackage="@string/app_package" />
 		</Preference>
 		<Preference
@@ -64,7 +64,7 @@
 			android:title="Create test data">
 
 			<intent
-				android:targetClass="org.briarproject.briar.android.test.TestDataActivity"
+				android:targetClass="app.kliq.lite.android.test.TestDataActivity"
 				android:targetPackage="@string/app_package" />
 		</Preference>
 
@@ -77,7 +77,7 @@
 	<Preference
 		android:title="@string/about_title"
 		app:allowDividerAbove="true"
-		app:fragment="org.briarproject.briar.android.settings.AboutFragment"
+		app:fragment="app.kliq.lite.android.settings.AboutFragment"
 		app:icon="@drawable/ic_info_dark" />
 
 </PreferenceScreen>

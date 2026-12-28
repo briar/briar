@@ -5,16 +5,16 @@ import org.briarproject.bramble.api.mailbox.MailboxConstants;
 public interface KeyAgreementConstants {
 
 	/**
-	 * The current version of the BQP protocol.
+	 * The current version of the KLIQ contact-introduction protocol.
 	 */
-	byte PROTOCOL_VERSION = 4;
+	byte PROTOCOL_VERSION = 1;
 
 	/**
 	 * The QR code format identifier, used to distinguish BQP QR codes from
 	 * QR codes used for other purposes. See
 	 * {@link MailboxConstants#QR_FORMAT_ID}.
 	 */
-	byte QR_FORMAT_ID = 0;
+	byte QR_FORMAT_ID = 2;
 
 	/**
 	 * The QR code format version.
@@ -22,7 +22,7 @@ public interface KeyAgreementConstants {
 	byte QR_FORMAT_VERSION = PROTOCOL_VERSION;
 
 	/**
-	 * The length of the BQP key commitment in bytes.
+	 * The length of the KLIQ key commitment in bytes.
 	 */
 	int COMMIT_LENGTH = 16;
 
@@ -45,11 +45,11 @@ public interface KeyAgreementConstants {
 	 * Label for deriving the shared secret.
 	 */
 	String SHARED_SECRET_LABEL =
-			"org.briarproject.bramble.keyagreement/SHARED_SECRET";
+			"app.kliq.protocol/key-agreement/SHARED_SECRET/v1";
 
 	/**
 	 * Label for deriving the master key.
 	 */
 	String MASTER_KEY_LABEL =
-			"org.briarproject.bramble.keyagreement/MASTER_SECRET";
+			"app.kliq.protocol/key-agreement/MASTER_SECRET/v1";
 }

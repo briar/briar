@@ -29,15 +29,16 @@ platform :android do
 
   desc "Updates Google Play metadata (title, descriptions, video, etc.)"
   lane :metadata do
-    system './update-metadata.sh'
+
     upload_to_play_store(
+      metadata_path: File.expand_path("kliq-metadata/android", __dir__),
       skip_upload_apk: true,
 	  skip_upload_aab: true,
 	  skip_upload_metadata: false,
 	  skip_upload_changelogs: true,
 	  skip_upload_images: true,
 	  skip_upload_screenshots: true,
-	  validate_only: false,
+	  validate_only: true,
 	)
   end
 

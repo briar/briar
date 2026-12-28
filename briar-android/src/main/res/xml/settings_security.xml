@@ -30,9 +30,18 @@
 		app:iconSpaceReserved="false">
 
 		<intent
-			android:targetClass="org.briarproject.briar.android.login.ChangePasswordActivity"
+			android:targetClass="app.kliq.lite.android.login.ChangePasswordActivity"
 			android:targetPackage="@string/app_package" />
 	</Preference>
+
+	<SwitchPreferenceCompat
+		android:enabled="false"
+		android:key="pref_key_strict_pq"
+		android:persistent="false"
+		android:summary="@string/pref_strict_pq_summary"
+		android:title="@string/pref_strict_pq_title"
+		app:iconSpaceReserved="false"
+		app:singleLineTitle="false" />
 
 	<PreferenceCategory
 		android:layout="@layout/preferences_category"
@@ -44,7 +53,7 @@
 			app:iconSpaceReserved="false">
 
 			<intent
-				android:targetClass="org.briarproject.briar.android.panic.PanicPreferencesActivity"
+				android:targetClass="app.kliq.lite.android.panic.PanicPreferencesActivity"
 				android:targetPackage="@string/app_package" />
 
 		</Preference>

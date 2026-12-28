@@ -1,36 +1,47 @@
+import java.nio.file.StandardCopyOption
 import groovy.xml.XmlParser
 
 apply plugin: 'com.android.application'
 
 def getStdout = { command, defaultValue ->
-	def stdout = new ByteArrayOutputStream()
 	try {
-		exec {
-			commandLine = command
-			standardOutput = stdout
-		}
-		return stdout.toString().trim()
+		return providers.exec { commandLine(command) }.standardOutput.asText.get().trim()
 	} catch (Exception ignored) {
 		return defaultValue
 	}
 }
 
+def upload = ['STORE_FILE', 'STORE_PASSWORD', 'KEY_ALIAS', 'KEY_PASSWORD'].collectEntries {
+	[(it): System.getenv("KLIQ_" + it)]
+}
+if (upload.values().any() && !upload.values().every()) {
+	throw new GradleException('Incomplete KLIQ upload signing configuration')
+}
+
+def socialUrl = providers.gradleProperty('kliqSocialUrl').orNull
+if (socialUrl && !(socialUrl ==~ /https:\/\/[A-Za-z0-9.-]+(\/[A-Za-z0-9_-]+)*/)) {
+	throw new GradleException('Expected an HTTPS social token endpoint')
+}
 android {
-	compileSdkVersion 37
-	buildToolsVersion '37.0.0'
-	packagingOptions {
+	buildToolsVersion "37.0.0"
+	compileSdk 37
+	packaging {
 		jniLibs {
 			keepDebugSymbols += ['**/*.so']
 		}
 	}
 
 	defaultConfig {
-		minSdkVersion 21
-		targetSdkVersion 37
-		versionCode 10524
-		versionName "1.5.24"
-		applicationId "org.briarproject.briar.android"
-		buildConfigField "String", "TorVersion", "\"$tor_version\""
+		minSdk socialUrl ? 23 : 21
+		buildConfigField 'boolean', 'SOCIAL', socialUrl ? 'true' : 'false'
+		if (socialUrl) {
+			buildConfigField 'String', 'SOCIAL_URL', '"' + socialUrl + '"'
+		}
+		targetSdk 37
+		versionCode 4
+		versionName "0.1.3"
+		applicationId "app.kliq.lite"
+		buildConfigField "String", "TorVersion", "\"${rootProject.ext.tor_version}\""
 
 		vectorDrawables.useSupportLibrary = true
 		buildConfigField "String", "GitHash",
@@ -38,21 +49,32 @@ android {
 		def now = (long) (System.currentTimeMillis() / 1000)
 		buildConfigField "Long", "BuildTimestamp",
 			"${getStdout(['git', 'log', '-n', '1', '--format=%ct'], now)}000L"
-		testInstrumentationRunner 'org.briarproject.briar.android.BriarTestRunner'
+		testInstrumentationRunner 'app.kliq.lite.android.BriarTestRunner'
 		testInstrumentationRunnerArguments disableAnalytics: 'true'
 	}
 
 	buildFeatures {
-		buildConfig true
+		buildConfig = true
+	}
+
+	if (upload.values().every()) {
+		signingConfigs {
+			kliqUpload {
+				storeFile file(upload.STORE_FILE)
+				storePassword upload.STORE_PASSWORD
+				keyAlias upload.KEY_ALIAS
+				keyPassword upload.KEY_PASSWORD
+			}
+		}
 	}
 
 	buildTypes {
 		debug {
 			applicationIdSuffix ".debug"
 			//noinspection NotShrinkingResources
-			shrinkResources false
-			minifyEnabled true
-			crunchPngs false
+			shrinkResources = false
+			minifyEnabled false
+			crunchPngs = false
 			proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.txt'
 			testProguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.txt', 'proguard-test.txt'
 		}
@@ -63,15 +85,21 @@ android {
 			matchingFallbacks = ['debug']
 		}
 		release {
+			if (upload.values().every()) signingConfig signingConfigs.kliqUpload
 			//noinspection NotShrinkingResources
-			shrinkResources false
+			shrinkResources = false
 			minifyEnabled true
-			crunchPngs false
+			crunchPngs = false
 			proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.txt'
 		}
 	}
-	testBuildType "debugTest"
+	testBuildType = "debugTest"
 	sourceSets {
+		if (socialUrl) {
+			official.kotlin.srcDir 'src/social/kotlin'
+			official.manifest.srcFile 'src/social/AndroidManifest.xml'
+			official.res.srcDir 'src/social/res'
+		}
 		debugTest {
 			java.srcDirs += ['src/debug/java']
 		}
@@ -81,7 +109,7 @@ android {
 	productFlavors {
 		screenshot {
 			dimension "version"
-			applicationIdSuffix ".screenshot" // = org.briarproject.briar.android.screenshot.debug
+			applicationIdSuffix ".screenshot" // = app.kliq.lite.screenshot.debug
 			proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.txt', 'proguard-test.txt'
 		}
 		official {
@@ -95,12 +123,12 @@ android {
 	}
 
 	testOptions {
-		execution 'ANDROIDX_TEST_ORCHESTRATOR'
+		execution = 'ANDROIDX_TEST_ORCHESTRATOR'
 		unitTests {
 			includeAndroidResources = true
 		}
 	}
-	namespace 'org.briarproject.briar'
+	namespace = 'app.kliq.lite'
 	lint {
 		warning 'MissingTranslation', 'MissingDefaultResource', 'ImpliedQuantity', 'ExtraTranslation', 'InvalidPackage'
 	}
@@ -116,6 +144,13 @@ androidComponents {
 }
 
 dependencies {
+	if (socialUrl) {
+		implementation 'io.getstream:stream-chat-android-ui-components:7.13.0'
+		implementation 'io.getstream:stream-android-push-firebase:1.3.4'
+		implementation platform('com.google.firebase:firebase-bom:33.16.0')
+		implementation 'com.google.firebase:firebase-auth'
+		implementation 'com.google.firebase:firebase-messaging'
+	}
 	// In theory this dependency shouldn't be needed, but without it Android Studio's linter will
 	// complain about unresolved symbols for bramble-api test classes in briar-android tests,
 	// even though the bramble-api test classes are provided by the testImplementation dependency
@@ -139,15 +174,14 @@ dependencies {
 	implementation "androidx.tracing:tracing:1.3.0" // needed same version for espresso tests
 
 	// force kotlin standard lib to latest version to prevent jetifier issues
-	implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
-	implementation "com.squareup.okhttp3:okhttp:$okhttp_version"
-	implementation "org.jsoup:jsoup:$jsoup_version"
+	implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:${rootProject.ext.kotlin_version}"
+	implementation "com.squareup.okhttp3:okhttp:${rootProject.ext.okhttp_version}"
+	implementation "org.jsoup:jsoup:${rootProject.ext.jsoup_version}"
 	implementation 'info.guardianproject.panic:panic:1.0'
 	implementation 'de.hdodenhof:circleimageview:3.1.0'
 	implementation 'com.google.zxing:core:3.3.3'  // newer version need minSdk 24
 	implementation 'uk.co.samuelwall:material-tap-target-prompt:3.3.2'
 	implementation 'com.vanniktech:emoji-google:0.9.0' // newer versions are more work to adapt
-	implementation 'com.github.kobakei:MaterialFabSpeedDial:1.2.1'
 	implementation 'com.github.chrisbanes:PhotoView:2.3.0'
 	def glideVersion = '4.16.0' // last version with minSdk 21
 	implementation("com.github.bumptech.glide:glide:$glideVersion") {
@@ -156,7 +190,7 @@ dependencies {
 	}
 	implementation 'org.nanohttpd:nanohttpd:2.3.1'
 
-	annotationProcessor "com.google.dagger:dagger-compiler:$dagger_version"
+	annotationProcessor "com.google.dagger:dagger-compiler:${rootProject.ext.dagger_version}"
 	annotationProcessor "com.github.bumptech.glide:compiler:$glideVersion"
 
 	compileOnly 'javax.annotation:jsr250-api:1.0'
@@ -172,28 +206,28 @@ dependencies {
 	testImplementation "androidx.test.espresso:espresso-core:$espressoVersion"
 	testImplementation 'org.robolectric:robolectric:4.17'
 	testImplementation 'org.mockito:mockito-core:5.24.0'
-	testImplementation "junit:junit:$junit_version"
-	testImplementation "org.jmock:jmock:$jmock_version"
-	testImplementation "org.jmock:jmock-junit4:$jmock_version"
-	testImplementation "org.jmock:jmock-imposters:$jmock_version"
+	testImplementation "junit:junit:${rootProject.ext.junit_version}"
+	testImplementation "org.jmock:jmock:${rootProject.ext.jmock_version}"
+	testImplementation "org.jmock:jmock-junit4:${rootProject.ext.jmock_version}"
+	testImplementation "org.jmock:jmock-imposters:${rootProject.ext.jmock_version}"
 
-	testAnnotationProcessor "com.google.dagger:dagger-compiler:$dagger_version"
+	testAnnotationProcessor "com.google.dagger:dagger-compiler:${rootProject.ext.dagger_version}"
 
 	androidTestImplementation project(path: ':bramble-api', configuration: 'testOutput')
 
-	androidTestImplementation "org.jetbrains.kotlin:kotlin-reflect:$kotlin_version"
+	androidTestImplementation "org.jetbrains.kotlin:kotlin-reflect:${rootProject.ext.kotlin_version}"
 	androidTestImplementation 'androidx.test.ext:junit:1.3.0'
 	androidTestImplementation "androidx.test.espresso:espresso-core:$espressoVersion"
 	androidTestImplementation "androidx.test.espresso:espresso-contrib:$espressoVersion"
 	androidTestImplementation "androidx.test.espresso:espresso-intents:$espressoVersion"
 	androidTestImplementation "androidx.tracing:tracing:1.3.0"
 	androidTestImplementation 'androidx.test:runner:1.7.0'
-	androidTestImplementation "junit:junit:$junit_version"
+	androidTestImplementation "junit:junit:${rootProject.ext.junit_version}"
 	androidTestImplementation "org.hamcrest:hamcrest-core:2.2"
 
 	androidTestUtil 'androidx.test:orchestrator:1.6.1'
 
-	androidTestAnnotationProcessor "com.google.dagger:dagger-compiler:$dagger_version"
+	androidTestAnnotationProcessor "com.google.dagger:dagger-compiler:${rootProject.ext.dagger_version}"
 
 	androidTestCompileOnly 'javax.annotation:jsr250-api:1.0'
 
@@ -202,9 +236,10 @@ dependencies {
 	androidTestScreenshotImplementation 'androidx.test.uiautomator:uiautomator:2.4.0'
 }
 
-task verifyTranslations {
+def resourcesDir = layout.projectDirectory.dir("src/main/res").asFile
+def verifyTranslations = tasks.register("verifyTranslations") {
 	doLast {
-		def file = project.file("src/main/res/values/arrays.xml")
+		def file = new File(resourcesDir, "values/arrays.xml")
 		def arrays = new XmlParser().parse(file)
 		def lc = arrays.children().find { it.@name == "pref_language_values" }
 		def translations = []
@@ -212,7 +247,7 @@ task verifyTranslations {
 
 		def folders = ["default", "en-US"]
 		def exceptions = ["values-night", "values-v21", "values-v31", "values-ldrtl"]
-		project.file("src/main/res").eachDir { dir ->
+		resourcesDir.eachDir { dir ->
 			if (dir.name.startsWith("values-") && !exceptions.contains(dir.name)) {
 				folders.add(dir.name.substring(7).replace("-r", "-"))
 			}
@@ -227,14 +262,13 @@ task verifyTranslations {
 				+ "\nhave no matching value folder")
 
 		// Some devices use iw instead of he for hebrew
-		def hebrew_legacy = project.file("src/main/res/values-iw")
-		def hebrew = project.file("src/main/res/values-he")
+		def hebrew_legacy = new File(resourcesDir, "values-iw")
+		def hebrew = new File(resourcesDir, "values-he")
 		// Copy values-he to values-iw
 		if (hebrew.exists()) {
 			hebrew_legacy.mkdir()
-			copy {
-				from hebrew.getAbsolutePath()
-				into hebrew_legacy.getAbsolutePath()
+			hebrew.eachFile { source ->
+				java.nio.file.Files.copy(source.toPath(), new File(hebrew_legacy, source.name).toPath(), StandardCopyOption.REPLACE_EXISTING)
 			}
 		}
 	}
@@ -242,6 +276,28 @@ task verifyTranslations {
 
 // Force evaluation of bramble-android before briar-android
 project.evaluationDependsOn(project.getRootProject().findProject("bramble-android").getPath())
-project.afterEvaluate {
-	preBuild.dependsOn.add(verifyTranslations)
+tasks.named("preBuild").configure {
+	dependsOn(verifyTranslations)
+}
+
+// Record selected external runtime components, not the buildscript classpath.
+tasks.register('kliqRuntimeInventory') {
+	def output = layout.buildDirectory.file('reports/kliq/runtime.txt')
+	doLast {
+		def graphs = [configurations.officialReleaseRuntimeClasspath,
+			project(':bramble-android').configurations.tor].collect { it.incoming.resolutionResult }
+		graphs.each { graph ->
+		graph.allDependencies.each { dep ->
+			if (dep instanceof org.gradle.api.artifacts.result.UnresolvedDependencyResult)
+				throw new GradleException("Unresolved: ${dep.requested}", dep.failure)
+		}
+		}
+		def modules = graphs.collectMany { it.allComponents }.collect { it.id }
+			.findAll { it instanceof org.gradle.api.artifacts.component.ModuleComponentIdentifier }
+			.collect { it.displayName }.unique().sort()
+		if (!modules) throw new GradleException('Empty release graph')
+		def report = output.get().asFile
+		report.parentFile.mkdirs()
+		report.setText(modules.join('\n') + '\n', 'UTF-8')
+	}
 }

@@ -10,13 +10,13 @@ dependencies {
 	api 'org.briarproject:null-safety:0.1'
 	api 'com.google.code.findbugs:jsr305:3.0.2'
 	api 'javax.inject:javax.inject:1'
-	api "com.google.dagger:dagger:$dagger_version"
+	api "com.google.dagger:dagger:${rootProject.ext.dagger_version}"
 
-	implementation "com.fasterxml.jackson.core:jackson-annotations:$jackson_version"
+	implementation "com.fasterxml.jackson.core:jackson-annotations:${rootProject.ext.jackson_version}"
 
-	testImplementation "junit:junit:$junit_version"
-	testImplementation "org.jmock:jmock:$jmock_version"
-	testImplementation "org.jmock:jmock-junit4:$jmock_version"
+	testImplementation "junit:junit:${rootProject.ext.junit_version}"
+	testImplementation "org.jmock:jmock:${rootProject.ext.jmock_version}"
+	testImplementation "org.jmock:jmock-junit4:${rootProject.ext.jmock_version}"
 
 	signature 'org.codehaus.mojo.signature:java16:1.1@signature'
 }

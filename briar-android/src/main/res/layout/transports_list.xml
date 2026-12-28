@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<org.briarproject.briar.android.widget.TouchInterceptingLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<app.kliq.lite.android.widget.TouchInterceptingLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:tools="http://schemas.android.com/tools"
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
@@ -17,4 +17,4 @@
 		android:numColumns="3"
 		tools:listitem="@layout/list_item_transport" />
 
-</org.briarproject.briar.android.widget.TouchInterceptingLinearLayout>
+</app.kliq.lite.android.widget.TouchInterceptingLinearLayout>

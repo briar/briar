@@ -1,0 +1,10 @@
+<resources>
+	<string name="group_voice_play">Play or stop voice message</string>
+	<string name="social_chat">Social chat · Stream</string>
+	<string name="social_notice">Cloud chat uses Firebase and Stream, outside the private KLIQ network. Messages and uploads may be reviewed by AI and moderators. Use a verified social account, never your KLIQ password.</string>
+	<string name="social_email">Social email</string>
+	<string name="social_password">Social password</string>
+	<string name="social_enter">Continue to Stream</string>
+	<string name="social_exit">Sign out of cloud chat</string>
+	<string name="social_failed">Could not connect. Check your verified email and connection.</string>
+</resources>

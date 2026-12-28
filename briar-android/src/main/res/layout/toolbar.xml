@@ -3,7 +3,7 @@
 	xmlns:tools="http://schemas.android.com/tools"
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
-	tools:context="org.briarproject.briar.android.navdrawer.NavDrawerActivity">
+	tools:context="app.kliq.lite.android.navdrawer.NavDrawerActivity">
 
 	<com.google.android.material.appbar.MaterialToolbar
 		android:id="@+id/toolbar"

@@ -4,9 +4,13 @@
 	xmlns:tools="http://schemas.android.com/tools"
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
-	android:background="?attr/selectableItemBackground">
+	android:layout_marginStart="@dimen/margin_medium"
+	android:layout_marginTop="@dimen/margin_small"
+	android:layout_marginEnd="@dimen/margin_medium"
+	android:layout_marginBottom="@dimen/margin_small"
+	android:background="@drawable/list_card">
 
-	<org.briarproject.briar.android.view.TextAvatarView
+	<app.kliq.lite.android.view.TextAvatarView
 		android:id="@+id/avatarView"
 		android:layout_width="@dimen/listitem_picture_frame_size"
 		android:layout_height="@dimen/listitem_picture_frame_size"
@@ -101,6 +105,7 @@
 
 	<View
 		android:id="@+id/divider"
+		android:alpha="0"
 		style="@style/Divider.ThreadItem"
 		android:layout_width="0dp"
 		android:layout_marginStart="@dimen/margin_medium"
