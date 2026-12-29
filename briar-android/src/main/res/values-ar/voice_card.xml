@@ -1,0 +1,4 @@
+<resources>
+	<string name="voice_message">رسالة صوتية</string>
+	<string name="play_voice_message">تشغيل الرسالة الصوتية</string>
+</resources>

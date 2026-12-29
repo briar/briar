@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="story_new">استوري جديدة</string>
+	<string name="story_mine">استوري بتاعتي</string>
+	<string name="story_add_visual">إضافة صورة أو فيديو</string>
+	<string name="story_add_music">موسيقى من الموبايل (MP3)</string>
+	<string name="story_search_music">بحث عن موسيقى أونلاين</string>
+	<string name="story_search_notice">البحث في Audius عن طريق Tor. شارك بس الموسيقى المسموح لك تشاركها.</string>
+	<string name="story_title">اسم الأغنية</string>
+	<string name="story_artist">المغني</string>
+	<string name="story_start">ابدأ من الثانية</string>
+	<string name="story_length">المدة بالثواني (من 5 إلى 30)</string>
+	<string name="story_preview">معاينة</string>
+	<string name="story_publish">نشر في الاستوري</string>
+	<string name="story_published">الاستوري اتنشرت</string>
+	<string name="story_failed">حصلت مشكلة</string>
+	<string name="story_loading">جاري التحميل… ممكن يتأخر على Tor</string>
+	<string name="story_no_results">مفيش نتايج</string>
+	<string name="story_empty">ضيف صورة أو فيديو أو موسيقى الأول</string>
+	<string name="story_too_large">الحجم كبير. قصّر الفيديو أو المقطع (2 ميجابايت بالكل)</string>
+	<string name="story_none">مفيش استوري في آخر 24 ساعة</string>
+	<string name="story_reply">رد برسالة خاصة</string>
+	<string name="story_reply_prefix">رد على الاستوري</string>
+	<string name="story_reply_sent">اتبعت</string>
+</resources>

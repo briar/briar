@@ -16,8 +16,8 @@ interface ConnectionChooser {
 	/**
 	 * Returns a connection returned by any of the tasks submitted to the
 	 * chooser, waiting up to the given amount of time for a connection if
-	 * necessary. Returns null if the time elapses without a connection
-	 * becoming available.
+	 * necessary. Submit all candidate tasks before polling. Returns null
+	 * on timeout, stop, or when no pending task can return a connection.
 	 *
 	 * @param timeout the timeout in milliseconds
 	 * @throws InterruptedException if the thread is interrupted while waiting

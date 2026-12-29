@@ -153,6 +153,10 @@
 		</activity>
 
 		<activity
+			android:name="org.briarproject.briar.android.conversation.VoiceActivity"
+			android:exported="false" />
+
+		<activity
 			android:name=".android.conversation.ImageActivity"
 			android:exported="false"
 			android:parentActivityName="org.briarproject.briar.android.conversation.ConversationActivity"
@@ -316,6 +320,19 @@
 				android:name="android.support.PARENT_ACTIVITY"
 				android:value="org.briarproject.briar.android.navdrawer.NavDrawerActivity" />
 		</activity>
+
+		<activity
+			android:name="org.briarproject.briar.android.story.StoryComposerActivity"
+			android:configChanges="orientation|screenSize|keyboardHidden"
+			android:exported="false"
+			android:label="@string/story_new"
+			android:windowSoftInputMode="adjustResize" />
+
+		<activity
+			android:name="org.briarproject.briar.android.story.StoryViewerActivity"
+			android:exported="false"
+			android:label="@string/story_mine"
+			android:windowSoftInputMode="adjustResize" />
 
 		<activity
 			android:name="org.briarproject.briar.android.blog.WriteBlogPostActivity"

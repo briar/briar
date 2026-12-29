@@ -180,6 +180,12 @@ class AddNearbyContactViewModel extends AndroidViewModel
 
 	@Nullable
 	private volatile KeyAgreementTask task;
+	private volatile boolean requirePq;
+
+	void setRequirePq(boolean required) {
+		requirePq = required;
+	}
+
 	private volatile boolean gotLocalPayload = false, gotRemotePayload = false;
 
 	@Inject
@@ -457,7 +463,7 @@ class AddNearbyContactViewModel extends AndroidViewModel
 		try {
 			Payload remotePayload = payloadParser.parse(result.getText());
 			gotRemotePayload = true;
-			currentTask.connectAndRunProtocol(remotePayload);
+			currentTask.connectAndRunProtocol(remotePayload, requirePq);
 			state.postValue(new QrCodeScanned());
 		} catch (WrongQrCodeTypeException e) {
 			resetPayloadFlags();

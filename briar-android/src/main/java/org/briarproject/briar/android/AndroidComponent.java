@@ -4,6 +4,7 @@ import org.briarproject.android.dontkillmelib.wakelock.AndroidWakeLockManager;
 import org.briarproject.bramble.BrambleAndroidEagerSingletons;
 import org.briarproject.bramble.BrambleAndroidModule;
 import org.briarproject.bramble.BrambleAppComponent;
+import org.briarproject.bramble.api.WeakSingletonProvider;
 import org.briarproject.bramble.BrambleCoreEagerSingletons;
 import org.briarproject.bramble.BrambleCoreModule;
 import org.briarproject.bramble.account.BriarAccountModule;
@@ -91,6 +92,7 @@ import javax.inject.Singleton;
 
 import androidx.lifecycle.ViewModelProvider;
 import dagger.Component;
+import okhttp3.OkHttpClient;
 
 @Singleton
 @Component(modules = {
@@ -110,6 +112,8 @@ public interface AndroidComponent
 		BriarCoreEagerSingletons, AndroidEagerSingletons, BrambleAppComponent {
 
 	// Exposed objects
+	WeakSingletonProvider<OkHttpClient> httpClientProvider();
+
 	@CryptoExecutor
 	Executor cryptoExecutor();
 
