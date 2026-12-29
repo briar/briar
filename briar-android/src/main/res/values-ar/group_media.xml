@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="group_photo">صورة</string>
+	<string name="group_send_photo">إرسال صورة</string>
+	<string name="group_photo_failed">تعذّر إرسال هذه الصورة</string>
+</resources>

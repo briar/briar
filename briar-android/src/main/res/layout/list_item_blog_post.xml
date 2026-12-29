@@ -3,6 +3,7 @@
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	xmlns:tools="http://schemas.android.com/tools"
 	android:id="@+id/postLayout"
+	android:layout_margin="6dp"
 	style="@style/BriarCard"
 	android:layout_width="match_parent"
 	android:layout_height="wrap_content"
@@ -12,36 +13,25 @@
 		android:layout_width="match_parent"
 		android:layout_height="wrap_content">
 
-		<org.briarproject.briar.android.view.AuthorView
+		<app.kliq.lite.android.view.AuthorView
 			android:id="@+id/rebloggerView"
 			android:layout_width="0dp"
 			android:layout_height="wrap_content"
 			android:padding="@dimen/listitem_vertical_margin"
-			app:layout_constraintEnd_toStartOf="@+id/commentView"
+			app:layout_constraintEnd_toEndOf="parent"
 			app:layout_constraintStart_toStartOf="parent"
 			app:layout_constraintTop_toTopOf="parent"
 			app:persona="reblogger"
 			tools:visibility="visible" />
 
-		<org.briarproject.briar.android.view.AuthorView
+		<app.kliq.lite.android.view.AuthorView
 			android:id="@+id/authorView"
 			android:layout_width="0dp"
 			android:layout_height="wrap_content"
 			android:padding="@dimen/listitem_vertical_margin"
-			app:layout_constraintEnd_toStartOf="@+id/commentView"
+			app:layout_constraintEnd_toEndOf="parent"
 			app:layout_constraintStart_toStartOf="parent"
 			app:layout_constraintTop_toBottomOf="@+id/rebloggerView" />
-
-		<androidx.appcompat.widget.AppCompatImageButton
-			android:id="@+id/commentView"
-			android:layout_width="@dimen/button_size"
-			android:layout_height="@dimen/button_size"
-			android:background="?attr/selectableItemBackgroundBorderless"
-			android:contentDescription="@string/blogs_reblog_comment_hint"
-			app:layout_constraintEnd_toEndOf="parent"
-			app:layout_constraintTop_toTopOf="parent"
-			app:srcCompat="@drawable/ic_repeat"
-			app:tint="?attr/colorControlNormal" />
 
 		<com.vanniktech.emoji.EmojiTextView
 			android:id="@+id/textView"
@@ -55,6 +45,32 @@
 			app:layout_constraintTop_toBottomOf="@+id/authorView"
 			tools:text="This is a body text that shows the content of a blog post.\n\nThis one is not short, but it is also not too long." />
 
+		<LinearLayout
+			android:id="@+id/blogMedia"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:gravity="center"
+			android:orientation="vertical"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintTop_toBottomOf="@id/textView">
+
+			<ImageView
+				android:id="@+id/blogImage"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:adjustViewBounds="true"
+				android:contentDescription="@string/blog_preview"
+				android:visibility="gone" />
+
+			<Button
+				android:id="@+id/blogPlay"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="@string/blog_play"
+				android:visibility="gone" />
+		</LinearLayout>
+
 		<!-- TODO replace with RecyclerView -->
 		<LinearLayout
 			android:id="@+id/commentContainer"
@@ -62,13 +78,45 @@
 			android:layout_height="wrap_content"
 			android:layout_marginTop="@dimen/listitem_vertical_margin"
 			android:orientation="vertical"
-			app:layout_constraintTop_toBottomOf="@+id/textView">
+			app:layout_constraintTop_toBottomOf="@id/blogMedia">
 
 			<include
 				layout="@layout/list_item_blog_comment"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content" />
 
+		</LinearLayout>
+
+		<LinearLayout
+			android:id="@+id/postActions"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="horizontal"
+			app:layout_constraintTop_toBottomOf="@id/commentContainer">
+
+			<Button
+				android:id="@+id/likeButton"
+				style="?attr/borderlessButtonStyle"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_weight="1"
+				android:text="@string/blog_like" />
+
+			<Button
+				android:id="@+id/postCommentButton"
+				style="?attr/borderlessButtonStyle"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_weight="1"
+				android:text="@string/blog_comment" />
+
+			<Button
+				android:id="@+id/shareButton"
+				style="?attr/borderlessButtonStyle"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:layout_weight="1"
+				android:text="@string/blog_share" />
 		</LinearLayout>
 
 	</androidx.constraintlayout.widget.ConstraintLayout>

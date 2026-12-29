@@ -1,5 +1,6 @@
 package org.briarproject.briar.privategroup;
 
+import org.briarproject.briar.blog.MediaManifest;
 import org.briarproject.bramble.api.FormatException;
 import org.briarproject.bramble.api.client.BdfMessageContext;
 import org.briarproject.bramble.api.client.BdfMessageValidator;
@@ -24,6 +25,7 @@ import java.util.Collection;
 
 import javax.annotation.concurrent.Immutable;
 
+import static org.briarproject.briar.api.privategroup.MessageType.MEDIA_PART;
 import static org.briarproject.bramble.api.identity.AuthorConstants.MAX_SIGNATURE_LENGTH;
 import static org.briarproject.bramble.util.ValidationUtils.checkLength;
 import static org.briarproject.bramble.util.ValidationUtils.checkSize;
@@ -64,6 +66,10 @@ class GroupMessageValidator extends BdfMessageValidator {
 
 		// Message type (int)
 		int type = body.getInt(0);
+
+		if (type == MEDIA_PART.getInt()) {
+			return validateMediaPart(m, g, body);
+		}
 
 		// Member (author)
 		BdfList memberList = body.getList(1);
@@ -173,8 +179,11 @@ class GroupMessageValidator extends BdfMessageValidator {
 		}
 
 		// The parent post, if any, and the member's previous message are
-		// dependencies
+		// dependencies. So are the parts of an image, so that the post is
+		// only delivered once the whole image has arrived
 		Collection<MessageId> dependencies = new ArrayList<>();
+		MediaManifest media = MediaManifest.parse(text);
+		if (media != null) dependencies.addAll(media.ids);
 		if (parentId != null) dependencies.add(new MessageId(parentId));
 		dependencies.add(new MessageId(previousMessageId));
 
@@ -183,6 +192,32 @@ class GroupMessageValidator extends BdfMessageValidator {
 		if (parentId != null) meta.put(KEY_PARENT_MSG_ID, parentId);
 		meta.put(KEY_PREVIOUS_MSG_ID, previousMessageId);
 		return new BdfMessageContext(meta, dependencies);
+	}
+
+	private BdfMessageContext validateMediaPart(Message m, Group g,
+			BdfList body) throws InvalidMessageException, FormatException {
+		// Message type, member, index, bytes, signature
+		checkSize(body, 5);
+		BdfList memberList = body.getList(1);
+		Author member = clientHelper.parseAndValidateAuthor(memberList);
+		int index = body.getInt(2);
+		if (index < 0 || index >= MediaManifest.COUNT)
+			throw new FormatException();
+		byte[] bytes = body.getRaw(3);
+		checkLength(bytes, 1, MediaManifest.PART);
+		byte[] signature = body.getRaw(4);
+		checkLength(signature, 1, MAX_SIGNATURE_LENGTH);
+		BdfList signed = BdfList.of(g.getId(), m.getTimestamp(), memberList,
+				index, bytes);
+		try {
+			clientHelper.verifySignature(signature, GroupMedia.LABEL_PART,
+					signed, member.getPublicKey());
+		} catch (GeneralSecurityException e) {
+			throw new FormatException();
+		}
+		BdfDictionary meta = new BdfDictionary();
+		meta.put(KEY_TYPE, MEDIA_PART.getInt());
+		return new BdfMessageContext(meta);
 	}
 
 	private void addMessageMetadata(BdfMessageContext c, BdfList member,

@@ -5,7 +5,7 @@
 -dontobfuscate
 -keepattributes SourceFile, LineNumberTable, *Annotation*, Signature, InnerClasses, EnclosingMethod
 
--keep,includedescriptorclasses class org.briarproject.briar.android.**,org.briarproject.briar.api.android.** { *; }
+-keep,includedescriptorclasses class app.kliq.lite.android.**,app.kliq.lite.api.android.** { *; }
 -keep class org.briarproject.bramble.system.UnixSecureRandomSpi { *; }
 
 # QR codes

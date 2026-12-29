@@ -44,28 +44,28 @@
 	<color name="briar_gray_200_new">#E5E7EB</color>
 	<color name="briar_gray_100">#f2f2f2</color>
 
-	<color name="briar_brand_blue">@color/briar_night_700</color>
-	<color name="briar_brand_green">@color/briar_lime_400</color>
+	<color name="briar_brand_blue">#005BCC</color>
+	<color name="briar_brand_green">#00A987</color>
 
-	<color name="briar_primary">@color/briar_brand_blue</color>
-	<color name="briar_primary_dark">@color/briar_night_950</color>
-	<color name="briar_accent">@color/briar_brand_blue</color>
+	<color name="briar_primary">#0759BE</color>
+	<color name="briar_primary_dark">#083976</color>
+	<color name="briar_accent">#005AC5</color>
 
-	<color name="window_background">@color/briar_gray_100</color>
-	<color name="card_background">@color/cardview_light_background</color>
-	<color name="item_background_highlight">@color/briar_gray_200</color>
+	<color name="window_background">#F4F7FB</color>
+	<color name="card_background">#FFFFFF</color>
+	<color name="item_background_highlight">#DFEDFF</color>
 	<color name="briar_warning_background">@color/briar_red_500</color>
 	<color name="action_bar_text">@android:color/white</color>
-	<color name="private_message_date_inverse">@color/briar_gray_200</color>
+	<color name="private_message_date_inverse">#F1F7FF</color>
 	<color name="forum_avatar_shadow">#99000000</color>
 
-	<color name="color_primary">#dd000000</color>
+	<color name="color_primary">#111827</color>
 
 	<color name="msg_in">@android:color/white</color>
-	<color name="msg_out">@color/briar_blue_400</color>
-	<color name="notice_in">@color/briar_night_50</color>
-	<color name="notice_out">@color/briar_blue_600</color>
-	<color name="msg_stroke_light">@color/briar_gray_300</color>
+	<color name="msg_out">#0961CE</color>
+	<color name="notice_in">#E8EFF9</color>
+	<color name="notice_out">#124D9D</color>
+	<color name="msg_stroke_light">#DFE6F0</color>
 	<color name="msg_stroke_dark">@color/briar_gray_900</color>
 	<color name="msg_stroke">@color/msg_stroke_light</color>
 	<color name="msg_status_bubble_background">#66000000</color>
@@ -74,46 +74,51 @@
 
 	<color name="il_border">#9CA3AF</color>
 	<color name="il_background">#E5E7EB</color>
-	<color name="il_lime">@color/briar_lime_600_new</color>
+	<color name="il_lime">#1369D5</color>
 	<color name="il_orange">@color/briar_orange_500_new</color>
 	<color name="il_red">@color/briar_red_600</color>
 
 	<!-- text colors -->
-	<color name="briar_text_link">@color/briar_blue_400</color>
+	<color name="briar_text_link">#0057BF</color>
 	<color name="briar_text_link_inverse">@android:color/white</color>
-	<color name="briar_text_primary">#df000000</color>
+	<color name="briar_text_primary">#142137</color>
 	<color name="briar_text_primary_inverse">@android:color/white</color>
-	<color name="briar_text_secondary_inverse">#b4ffffff</color>
+	<color name="briar_text_secondary_inverse">#F1F7FF</color>
 	<color name="briar_text_tertiary_inverse">#80ffffff</color>
 
-	<color name="preference_category_background">@color/window_background</color>
+	<color name="preference_category_background">#EAF2FD</color>
 
-	<color name="briar_button_text_positive">@color/briar_blue_400</color>
+	<color name="briar_button_text_positive">#005AC5</color>
 	<color name="briar_button_text_neutral">@color/briar_night_500</color>
 	<color name="briar_button_text_negative">@color/briar_red_500</color>
 	<color name="briar_button_text_disabled">#28000000</color>
 
-	<color name="thread_indicator">@color/briar_gray_500</color>
-	<color name="thread_item_background">@color/window_background</color>
-	<color name="thread_item_highlight">@android:color/white</color>
+	<color name="thread_indicator">#93B6DF</color>
+	<color name="thread_item_background">@color/card_background</color>
+	<color name="thread_item_highlight">@color/item_background_highlight</color>
 
-	<color name="divider">@color/briar_gray_200</color>
+	<color name="divider">#DFE6EF</color>
 
 
 
-	<color name="md_theme_primary">@color/briar_lime_500</color>
-	<color name="md_theme_onPrimary">@color/briar_lime_950</color>
-	<color name="md_theme_primaryContainer">@color/briar_night_700</color>
-	<color name="md_theme_onPrimaryContainer">@android:color/white</color>
-	<color name="md_theme_inversePrimary">#98DA27</color>
-	<color name="md_theme_secondary">@color/briar_night_700</color>
+	<color name="md_theme_primary">#005AC5</color>
+	<color name="md_theme_onPrimary">#FFFFFF</color>
+	<color name="md_theme_primaryContainer">#DCEBFF</color>
+	<color name="md_theme_onPrimaryContainer">#073975</color>
+	<color name="md_theme_inversePrimary">#A4CAFF</color>
+	<color name="md_theme_secondary">#1553A1</color>
 	<color name="md_theme_onSecondary">@android:color/white</color>
-	<color name="md_theme_tertiaryContainer">@color/briar_blue_100</color>
-	<color name="md_theme_onTertiaryContainer">@color/briar_blue_600_new</color>
-	<color name="md_theme_tertiary">@color/briar_blue_600_new</color>
-	<color name="md_theme_onTertiary">@android:color/white</color>
-	<color name="md_theme_onBackground">#191D12</color>
-	<color name="md_theme_onSurface">#191D12</color>
-	<color name="md_theme_surfaceDim">@color/briar_gray_200_new</color>
+	<color name="md_theme_tertiaryContainer">#C7F7F0</color>
+	<color name="md_theme_onTertiaryContainer">#004C42</color>
+	<color name="md_theme_tertiary">#006D62</color>
+	<color name="md_theme_onTertiary">#FFFFFF</color>
+	<color name="md_theme_onBackground">#142137</color>
+	<color name="md_theme_onSurface">#142137</color>
+	<color name="md_theme_surfaceDim">#E5E7EB</color>
 	<color name="md_theme_error">@color/briar_red_600</color>
+	<color name="chat_doodle">#E8EEF6</color>
+	<color name="composer_fill">#F0F4F9</color>
+	<color name="nav_muted">#52627A</color>
+	<color name="hero_end">#006795</color>
+	<color name="send_fill">#005AC5</color>
 </resources>

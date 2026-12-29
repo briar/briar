@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="blog_like">Like</string>
+	<string name="blog_like_count">♡ Like (%d)</string>
+	<string name="blog_liked_count">♥ Liked (%d)</string>
+	<string name="blog_comment">Comment</string>
+	<string name="blog_comment_count">Comment (%d)</string>
+	<string name="blog_share">Share</string>
+	<string name="blog_comments_title">Comments</string>
+	<string name="blog_comment_hint">Write a comment</string>
+	<string name="blog_comment_send">Send</string>
+	<string name="blog_no_comments">No comments yet</string>
+	<string name="blog_comment_too_long">Comment is too long</string>
+</resources>

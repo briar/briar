@@ -1,5 +1,10 @@
 package org.briarproject.briar.privategroup;
 
+import org.briarproject.briar.api.privategroup.GroupImageMessage;
+import org.briarproject.briar.blog.MediaManifest;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import org.briarproject.bramble.api.FormatException;
 import org.briarproject.bramble.api.client.ClientHelper;
 import org.briarproject.bramble.api.data.BdfList;
@@ -17,6 +22,7 @@ import javax.annotation.Nullable;
 import javax.annotation.concurrent.Immutable;
 import javax.inject.Inject;
 
+import static org.briarproject.briar.api.privategroup.MessageType.MEDIA_PART;
 import static org.briarproject.briar.api.privategroup.MessageType.JOIN;
 import static org.briarproject.briar.api.privategroup.MessageType.POST;
 
@@ -112,4 +118,52 @@ class GroupMessageFactoryImpl implements GroupMessageFactory {
 		}
 	}
 
+	@Override
+	public GroupImageMessage createImageMessage(GroupId groupId,
+			long timestamp, @Nullable MessageId parentId, LocalAuthor member,
+			String caption, MessageId previousMsgId, byte[] image) {
+		return createMedia(groupId, timestamp, parentId, member, caption,
+				previousMsgId, image, 'i');
+	}
+
+	@Override
+	public GroupImageMessage createVoiceMessage(GroupId groupId, long timestamp,
+			LocalAuthor member, MessageId previousMsgId, byte[] audio) {
+		return createMedia(groupId, timestamp, null, member, "🎙",
+				previousMsgId, audio, 'a');
+	}
+
+	private GroupImageMessage createMedia(GroupId groupId, long timestamp,
+			@Nullable MessageId parentId, LocalAuthor member, String caption,
+			MessageId previousMsgId, byte[] image, char kind) {
+		if (image.length == 0 || image.length > MediaManifest.LIMIT)
+			throw new IllegalArgumentException();
+		try {
+			BdfList memberList = clientHelper.toList(member);
+			MediaManifest manifest = new MediaManifest(kind, caption);
+			List<Message> parts = new ArrayList<>();
+			for (int start = 0; start < image.length;
+					start += MediaManifest.PART) {
+				int index = parts.size();
+				byte[] bytes = Arrays.copyOfRange(image, start,
+						Math.min(start + MediaManifest.PART, image.length));
+				BdfList toSign = BdfList.of(groupId, timestamp, memberList,
+						index, bytes);
+				byte[] signature = clientHelper.sign(GroupMedia.LABEL_PART,
+						toSign, member.getPrivateKey());
+				Message part = clientHelper.createMessage(groupId, timestamp,
+						BdfList.of(MEDIA_PART.getInt(), memberList, index,
+								bytes, signature));
+				manifest.ids.add(part.getId());
+				parts.add(part);
+			}
+			GroupMessage post = createGroupMessage(groupId, timestamp,
+					parentId, member, manifest.encode(), previousMsgId);
+			return new GroupImageMessage(post, parts);
+		} catch (GeneralSecurityException e) {
+			throw new IllegalArgumentException(e);
+		} catch (FormatException e) {
+			throw new AssertionError(e);
+		}
+	}
 }

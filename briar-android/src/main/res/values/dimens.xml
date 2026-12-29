@@ -41,10 +41,10 @@
 
 	<dimen name="unread_bubble_text_size">12sp</dimen>
 	<dimen name="unread_bubble_padding_horizontal">6dp</dimen>
-	<dimen name="unread_bubble_size">19dp</dimen>
+	<dimen name="unread_bubble_size">22dp</dimen>
 
-	<dimen name="message_bubble_radius_big">16dp</dimen>
-	<dimen name="message_bubble_radius_small">4dp</dimen>
+	<dimen name="message_bubble_radius_big">20dp</dimen>
+	<dimen name="message_bubble_radius_small">7dp</dimen>
 	<dimen name="message_bubble_radius_top_inner">@dimen/message_bubble_radius_small</dimen>
 	<dimen name="message_bubble_radius_top_outer">@dimen/message_bubble_radius_big</dimen>
 	<dimen name="message_bubble_margin">6dp</dimen>
@@ -54,14 +54,14 @@
 	<dimen name="message_bubble_image_min_height">100dp</dimen>
 	<dimen name="message_bubble_image_max_height">320dp</dimen>
 	<dimen name="message_bubble_border">2dp</dimen>
-	<dimen name="message_bubble_padding_sides">12dp</dimen>
-	<dimen name="message_bubble_padding_sides_inner">10dp</dimen>
-	<dimen name="message_bubble_padding_top">6dp</dimen>
-	<dimen name="message_bubble_padding_top_inner">4dp</dimen>
-	<dimen name="message_bubble_padding_bottom">4dp</dimen>
-	<dimen name="message_bubble_padding_bottom_inner">2dp</dimen>
+	<dimen name="message_bubble_padding_sides">14dp</dimen>
+	<dimen name="message_bubble_padding_sides_inner">12dp</dimen>
+	<dimen name="message_bubble_padding_top">9dp</dimen>
+	<dimen name="message_bubble_padding_top_inner">7dp</dimen>
+	<dimen name="message_bubble_padding_bottom">6dp</dimen>
+	<dimen name="message_bubble_padding_bottom_inner">4dp</dimen>
 	<dimen name="message_bubble_timestamp_margin">4dp</dimen>
-	<dimen name="message_bubble_elevation">2dp</dimen>
+	<dimen name="message_bubble_elevation">0dp</dimen>
 	<dimen name="message_bubble_margin_tail">8dp</dimen>
 	<dimen name="message_bubble_margin_non_tail">30dp</dimen>
 	<dimen name="message_bubble_stroke">1px</dimen>
@@ -73,5 +73,5 @@
 	<dimen name="blogs_avatar_icon_size">15dp</dimen>
 	<dimen name="blogs_avatar_comment_size">20dp</dimen>
 
-	<dimen name="text_input_height">42dp</dimen>
+	<dimen name="text_input_height">48dp</dimen>
 </resources>

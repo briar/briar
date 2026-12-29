@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources xmlns:tools="http://schemas.android.com/tools">
   <!--Setup-->
-  <string name="setup_title">Vitajte v Briar</string>
+  <string name="setup_title">Vitajte v KLIQ</string>
   <string name="setup_name_explanation">Vaša prezývka sa bude zobrazovať pri každom obsahu, ktorý zverejníte. Po vytvorení účtu ju už nemôžete zmeniť.</string>
   <string name="setup_next">Ďalej</string>
   <string name="setup_password_intro">Zvoľte si heslo</string>
-  <string name="setup_password_explanation">Vaše konto Briar je uložené šifrovane vo vašom zariadení, nie v cloude. Ak zabudnete heslo alebo odinštalujete aplikáciu Briar, konto sa nedá obnoviť.\n\nVyberte si dlhé heslo, ktoré je ťažké uhádnuť, napríklad štyri náhodné slová alebo desať náhodných písmen, číslic a symbolov.</string>
-  <string name="dnkm_doze_intro">Aby ste mohli prijímať správy, musí byť Briar pripojený na pozadí.</string>
-  <string name="dnkm_doze_explanation">Aby ste mohli prijímať správy, musí byť Briar pripojený na pozadí. Vypnite optimalizáciu batérie, aby Briar mohol zostať pripojený.</string>
+  <string name="setup_password_explanation">Vaše konto KLIQ je uložené šifrovane vo vašom zariadení, nie v cloude. Ak zabudnete heslo alebo odinštalujete aplikáciu KLIQ, konto sa nedá obnoviť.\n\nVyberte si dlhé heslo, ktoré je ťažké uhádnuť, napríklad štyri náhodné slová alebo desať náhodných písmen, číslic a symbolov.</string>
+  <string name="dnkm_doze_intro">Aby ste mohli prijímať správy, musí byť KLIQ pripojený na pozadí.</string>
+  <string name="dnkm_doze_explanation">Aby ste mohli prijímať správy, musí byť KLIQ pripojený na pozadí. Vypnite optimalizáciu batérie, aby KLIQ mohol zostať pripojený.</string>
   <string name="choose_nickname">Vyberte si svoju prezývku</string>
   <string name="choose_password">Zvoľte si heslo</string>
   <string name="confirm_password">Potvrďte svoje heslo</string>
@@ -19,46 +19,46 @@
   <string name="create_account_button">Vytvoriť účet</string>
   <string name="more_info">Viac informácií</string>
   <string name="don_t_ask_again">Nepýtať sa znova</string>
-  <string name="dnkm_huawei_protected_text">Ťuknite na tlačidlo nižšie a na obrazovke \"Chránené aplikácie\" skontrolujte, či je aplikácia Briar chránená.</string>
-  <string name="dnkm_huawei_protected_button">Ochrániť Briar</string>
-  <string name="dnkm_huawei_protected_help">Ak Briar nie je pridaný do zoznamu chránených aplikácií, nebude môcť byť spustený na pozadí.</string>
-  <string name="dnkm_huawei_app_launch_text">Ťuknite na tlačidlo nižšie, otvorte obrazovku \"Spustenie aplikácie\" a uistite sa, že je Briar nastavený na \"Spravovať ručne\".</string>
-  <string name="dnkm_huawei_app_launch_help">Ak Briar nie je na obrazovke \"Spustenie aplikácie\" nastavený na možnosť \"Spravovať ručne\", nebude môcť byť spustený na pozadí.</string>
-  <string name="dnkm_xiaomi_text">Ak má byť aplikácia Briar spustená na pozadí, musí byť uzamknutá v zozname posledných aplikácií.</string>
-  <string name="dnkm_xiaomi_button">Ochrániť Briar</string>
-  <string name="dnkm_xiaomi_help">Ak Briar nie je uzamknutý v zozname posledných aplikácií, nebude môcť byť spustený na pozadí.</string>
-  <string name="dnkm_xiaomi_dialog_body_old">1. Otvorte zoznam posledných aplikácií (nazývaný aj prepínač aplikácií)\n\n2. Potiahnite prstom nadol na obrázok Briar, aby sa zobrazila ikona visiaceho zámku\n\n3. Ak visiaci zámok nie je zamknutý, ťuknutím naň ho zamknite</string>
-  <string name="dnkm_xiaomi_dialog_body_new">1. Otvorte zoznam posledných aplikácií (nazývaný aj prepínač aplikácií)\n\n2. Ak má Briar vedľa svojho názvu malý obrázok visiaceho zámku, nemusíte robiť nič\n\n3. Ak tam visiaci zámok nie je, stlačte a podržte obrázok Briar, kým sa nezobrazí tlačidlo visiaceho zámku, a potom naň ťuknite</string>
-  <string name="dnkm_xiaomi_lock_apps_text">Ťuknutím na tlačidlo nižšie otvorte nastavenia zabezpečenia. Klepnite na položku \"Zvýšenie rýchlosti\", potom klepnite na položku \"Uzamknúť aplikácie\" a uistite sa, že je Briar nastavený na možnosť \"Uzamknuté\".</string>
-  <string name="dnkm_xiaomi_lock_apps_help">Ak Briar nie je na obrazovke \"Uzamknuté aplikácie\" nastavený na možnosť \"Uzamknuté\", nebude môcť byť spustený na pozadí.</string>
-  <string name="dnkm_warning_dozed_1">Aplikáciu Briar sa nepodarilo spustiť na pozadí</string>
+  <string name="dnkm_huawei_protected_text">Ťuknite na tlačidlo nižšie a na obrazovke \"Chránené aplikácie\" skontrolujte, či je aplikácia KLIQ chránená.</string>
+  <string name="dnkm_huawei_protected_button">Ochrániť KLIQ</string>
+  <string name="dnkm_huawei_protected_help">Ak KLIQ nie je pridaný do zoznamu chránených aplikácií, nebude môcť byť spustený na pozadí.</string>
+  <string name="dnkm_huawei_app_launch_text">Ťuknite na tlačidlo nižšie, otvorte obrazovku \"Spustenie aplikácie\" a uistite sa, že je KLIQ nastavený na \"Spravovať ručne\".</string>
+  <string name="dnkm_huawei_app_launch_help">Ak KLIQ nie je na obrazovke \"Spustenie aplikácie\" nastavený na možnosť \"Spravovať ručne\", nebude môcť byť spustený na pozadí.</string>
+  <string name="dnkm_xiaomi_text">Ak má byť aplikácia KLIQ spustená na pozadí, musí byť uzamknutá v zozname posledných aplikácií.</string>
+  <string name="dnkm_xiaomi_button">Ochrániť KLIQ</string>
+  <string name="dnkm_xiaomi_help">Ak KLIQ nie je uzamknutý v zozname posledných aplikácií, nebude môcť byť spustený na pozadí.</string>
+  <string name="dnkm_xiaomi_dialog_body_old">1. Otvorte zoznam posledných aplikácií (nazývaný aj prepínač aplikácií)\n\n2. Potiahnite prstom nadol na obrázok KLIQ, aby sa zobrazila ikona visiaceho zámku\n\n3. Ak visiaci zámok nie je zamknutý, ťuknutím naň ho zamknite</string>
+  <string name="dnkm_xiaomi_dialog_body_new">1. Otvorte zoznam posledných aplikácií (nazývaný aj prepínač aplikácií)\n\n2. Ak má KLIQ vedľa svojho názvu malý obrázok visiaceho zámku, nemusíte robiť nič\n\n3. Ak tam visiaci zámok nie je, stlačte a podržte obrázok KLIQ, kým sa nezobrazí tlačidlo visiaceho zámku, a potom naň ťuknite</string>
+  <string name="dnkm_xiaomi_lock_apps_text">Ťuknutím na tlačidlo nižšie otvorte nastavenia zabezpečenia. Klepnite na položku \"Zvýšenie rýchlosti\", potom klepnite na položku \"Uzamknúť aplikácie\" a uistite sa, že je KLIQ nastavený na možnosť \"Uzamknuté\".</string>
+  <string name="dnkm_xiaomi_lock_apps_help">Ak KLIQ nie je na obrazovke \"Uzamknuté aplikácie\" nastavený na možnosť \"Uzamknuté\", nebude môcť byť spustený na pozadí.</string>
+  <string name="dnkm_warning_dozed_1">Aplikáciu KLIQ sa nepodarilo spustiť na pozadí</string>
   <!--Login-->
   <string name="enter_password">Heslo</string>
   <string name="try_again">Nesprávne heslo, skúste to znova</string>
   <string name="dialog_title_cannot_check_password">Nie je možné skontrolovať heslo</string>
-  <string name="dialog_message_cannot_check_password">Briar nemôže skontrolovať vaše heslo. Skúste tento problém vyriešiť reštartovaním zariadenia.</string>
-  <string name="sign_in_title">Prihlásiť sa do Briar</string>
+  <string name="dialog_message_cannot_check_password">KLIQ nemôže skontrolovať vaše heslo. Skúste tento problém vyriešiť reštartovaním zariadenia.</string>
+  <string name="sign_in_title">Prihlásiť sa do KLIQ</string>
   <string name="sign_in_button">Prihlásiť sa</string>
   <string name="forgotten_password">Zabudli ste heslo?</string>
   <string name="dialog_title_lost_password">Zabudnuté heslo</string>
-  <string name="dialog_message_lost_password">Vaše konto Briar je uložené šifrovane vo vašom zariadení, nie v cloude, takže vaše heslo nemôžeme resetovať. Chcete odstrániť svoj účet a začať znova?\n\nPozor:  Vaše identity, kontakty a správy budú natrvalo stratené.</string>
-  <string name="startup_failed_activity_title">Zlyhanie spustenia aplikácie Briar</string>
-  <string name="startup_failed_clock_error">Briar sa nepodarilo spustiť, pretože hodiny vášho zariadenia sú nesprávne.\n\nProsím, nastavte hodiny vášho zariadenia na správny čas a skúste to znova.</string>
-  <string name="startup_failed_db_error">Aplikácii Briar sa nepodarilo otvoriť databázu, ktorá obsahuje vaše konto, kontakty a správy.\n\nProsím, aktualizujte na najnovšiu verziu aplikácie a skúste to znova, alebo si nastavte nové konto výberom možnosti \"Zabudol som heslo\" vo výzve na zadanie hesla.</string>
+  <string name="dialog_message_lost_password">Vaše konto KLIQ je uložené šifrovane vo vašom zariadení, nie v cloude, takže vaše heslo nemôžeme resetovať. Chcete odstrániť svoj účet a začať znova?\n\nPozor:  Vaše identity, kontakty a správy budú natrvalo stratené.</string>
+  <string name="startup_failed_activity_title">Zlyhanie spustenia aplikácie KLIQ</string>
+  <string name="startup_failed_clock_error">KLIQ sa nepodarilo spustiť, pretože hodiny vášho zariadenia sú nesprávne.\n\nProsím, nastavte hodiny vášho zariadenia na správny čas a skúste to znova.</string>
+  <string name="startup_failed_db_error">Aplikácii KLIQ sa nepodarilo otvoriť databázu, ktorá obsahuje vaše konto, kontakty a správy.\n\nProsím, aktualizujte na najnovšiu verziu aplikácie a skúste to znova, alebo si nastavte nové konto výberom možnosti \"Zabudol som heslo\" vo výzve na zadanie hesla.</string>
   <string name="startup_failed_data_too_old_error">Vaše konto bolo vytvorené v starej verzii tejto aplikácie a v tejto verzii sa nedá otvoriť.\n\nMusíte buď nainštalovať starú verziu, alebo nastaviť nové konto výberom možnosti \"Zabudol som heslo\" vo výzve na zadanie hesla.</string>
   <string name="startup_failed_data_too_new_error">Vaše konto bolo vytvorené s novšou verziou tejto aplikácie a s touto verziou ho nemožno otvoriť.\n\nProsím, aktualizujte na najnovšiu verziu a skúste to znova.</string>
-  <string name="startup_failed_service_error">Briar nedokázal spustiť požadovaný komponent.\n\nProsím, aktualizujte na najnovšiu verziu aplikácie a skúste to znova.</string>
+  <string name="startup_failed_service_error">KLIQ nedokázal spustiť požadovaný komponent.\n\nProsím, aktualizujte na najnovšiu verziu aplikácie a skúste to znova.</string>
   <plurals name="expiry_warning">
-    <item quantity="one">Toto je testovacia verzia aplikácie Briar. Platnosť vášho účtu vyprší o %d deň a nie je možné ho obnoviť.</item>
-    <item quantity="few">Toto je testovacia verzia aplikácie Briar. Platnosť vášho účtu vyprší o %d dni a nie je možné ho obnoviť.</item>
-    <item quantity="many">Toto je testovacia verzia aplikácie Briar. Platnosť vášho účtu vyprší o %d dní a nie je možné ho obnoviť.</item>
-    <item quantity="other">Toto je testovacia verzia aplikácie Briar. Platnosť vášho účtu vyprší o %d dní a nie je možné ho obnoviť.</item>
+    <item quantity="one">Toto je testovacia verzia aplikácie KLIQ. Platnosť vášho účtu vyprší o %d deň a nie je možné ho obnoviť.</item>
+    <item quantity="few">Toto je testovacia verzia aplikácie KLIQ. Platnosť vášho účtu vyprší o %d dni a nie je možné ho obnoviť.</item>
+    <item quantity="many">Toto je testovacia verzia aplikácie KLIQ. Platnosť vášho účtu vyprší o %d dní a nie je možné ho obnoviť.</item>
+    <item quantity="other">Toto je testovacia verzia aplikácie KLIQ. Platnosť vášho účtu vyprší o %d dní a nie je možné ho obnoviť.</item>
   </plurals>
   <string name="expiry_date_reached">Platnosť tohto softvéru vypršala.\nĎakujeme za testovanie!</string>
-  <string name="download_briar">Ak chcete pokračovať v používaní aplikácie Briar, stiahnite si najnovšiu verziu.</string>
+  <string name="download_briar">Ak chcete pokračovať v používaní aplikácie KLIQ, stiahnite si najnovšiu verziu.</string>
   <string name="create_new_account">Budete si musieť vytvoriť nový účet, ale môžete použiť rovnakú prezývku.</string>
   <string name="download_briar_button">Stiahnite si najnovšiu verziu</string>
-  <string name="old_android_expiry_date_reached">Briar už nefunguje na systéme Android 4.\nProsím, nainštalujte Briar na novšie zariadenie.</string>
+  <string name="old_android_expiry_date_reached">KLIQ už nefunguje na systéme Android 4.\nProsím, nainštalujte KLIQ na novšie zariadenie.</string>
   <string name="old_android_delete_account">Ťuknutím na tlačidlo nižšie môžete odstrániť svoje konto z tohto zariadenia.</string>
   <string name="delete_account_button">Vymazať účet</string>
   <string name="startup_open_database">Dešifrovanie databázy...</string>
@@ -75,43 +75,43 @@
   <string name="lock_button">Zamknúť aplikáciu</string>
   <string name="settings_button">Nastavenia</string>
   <string name="sign_out_button">Odhlásiť sa</string>
-  <string name="transports_onboarding_text">Ťuknutím sem môžete ovládať, ako sa Briar pripája k vašim kontaktom.</string>
+  <string name="transports_onboarding_text">Ťuknutím sem môžete ovládať, ako sa KLIQ pripája k vašim kontaktom.</string>
   <!--Transports: Tor-->
   <string name="transport_tor">Internet</string>
   <string name="tor_device_status_online_wifi">Váš telefón má prístup na internet cez Wi-Fi</string>
   <string name="tor_device_status_online_mobile">Váš telefón má prístup na internet cez mobilné dáta</string>
   <string name="tor_device_status_offline">Váš telefón nemá prístup na internet</string>
-  <string name="tor_plugin_status_enabling">Briar sa pripája na internet</string>
-  <string name="tor_plugin_status_active">Briar sa pripojený na internet</string>
-  <string name="tor_plugin_status_inactive">Briar sa nemôže pripojiť na internet</string>
-  <string name="tor_plugin_status_disabled">Briar je nastavený tak, aby nepoužíval internet</string>
-  <string name="tor_plugin_status_disabled_mobile_data">Briar je nastavený tak, aby nepoužíval mobilné dáta</string>
-  <string name="tor_plugin_status_disabled_battery">Briar je nastavený tak, aby nepoužíval internet, keď ide na batériu</string>
-  <string name="tor_plugin_status_disabled_country_blocked">Briar je nastavený tak, aby v tejto krajine nepoužíval internet</string>
+  <string name="tor_plugin_status_enabling">KLIQ sa pripája na internet</string>
+  <string name="tor_plugin_status_active">KLIQ sa pripojený na internet</string>
+  <string name="tor_plugin_status_inactive">KLIQ sa nemôže pripojiť na internet</string>
+  <string name="tor_plugin_status_disabled">KLIQ je nastavený tak, aby nepoužíval internet</string>
+  <string name="tor_plugin_status_disabled_mobile_data">KLIQ je nastavený tak, aby nepoužíval mobilné dáta</string>
+  <string name="tor_plugin_status_disabled_battery">KLIQ je nastavený tak, aby nepoužíval internet, keď ide na batériu</string>
+  <string name="tor_plugin_status_disabled_country_blocked">KLIQ je nastavený tak, aby v tejto krajine nepoužíval internet</string>
   <!--Transports: Wi-Fi-->
   <string name="transport_lan">Wi-Fi</string>
   <string name="transport_lan_long">Rovnaká sieť Wi-Fi</string>
   <string name="lan_device_status_on">Váš telefón je pripojený k sieti Wi-Fi</string>
   <string name="lan_device_status_off">Váš telefón nie je pripojený k sieti Wi-Fi</string>
-  <string name="lan_plugin_status_enabling">Briar sa pripája k sieti Wi-Fi</string>
-  <string name="lan_plugin_status_active">Briar je pripojený k sieti Wi-Fi</string>
-  <string name="lan_plugin_status_inactive">Briar sa nemôže pripojiť k sieti Wi-Fi</string>
-  <string name="lan_plugin_status_disabled">Briar je nastavený tak, aby nepoužíval sieť Wi-Fi</string>
+  <string name="lan_plugin_status_enabling">KLIQ sa pripája k sieti Wi-Fi</string>
+  <string name="lan_plugin_status_active">KLIQ je pripojený k sieti Wi-Fi</string>
+  <string name="lan_plugin_status_inactive">KLIQ sa nemôže pripojiť k sieti Wi-Fi</string>
+  <string name="lan_plugin_status_disabled">KLIQ je nastavený tak, aby nepoužíval sieť Wi-Fi</string>
   <!--Transports: Bluetooth-->
   <string name="transport_bt">Bluetooth</string>
   <string name="bt_device_status_on">Váš telefón má zapnuté Bluetooth</string>
   <string name="bt_device_status_off">Váš telefón má vypnuté Bluetooth</string>
-  <string name="bt_plugin_status_enabling">Briar sa pripája cez Bluetooth</string>
-  <string name="bt_plugin_status_active">Briar je pripojený cez Bluetooth</string>
-  <string name="bt_plugin_status_inactive">Briar sa nedokáže pripojiť k Bluetooth</string>
-  <string name="bt_plugin_status_disabled">Briar je nastavený tak, aby nepoužíval Bluetooth</string>
+  <string name="bt_plugin_status_enabling">KLIQ sa pripája cez Bluetooth</string>
+  <string name="bt_plugin_status_active">KLIQ je pripojený cez Bluetooth</string>
+  <string name="bt_plugin_status_inactive">KLIQ sa nedokáže pripojiť k Bluetooth</string>
+  <string name="bt_plugin_status_disabled">KLIQ je nastavený tak, aby nepoužíval Bluetooth</string>
   <!--Notifications-->
-  <string name="reminder_notification_title">Odhlásený z aplikácie Briar</string>
+  <string name="reminder_notification_title">Odhlásený z aplikácie KLIQ</string>
   <string name="reminder_notification_text">Ťuknutím sa prihláste späť.</string>
-  <string name="reminder_notification_channel_title">Pripomienka prihlásenia do aplikácie Briar</string>
+  <string name="reminder_notification_channel_title">Pripomienka prihlásenia do aplikácie KLIQ</string>
   <string name="reminder_notification_dismiss">Odmietnuť</string>
-  <string name="ongoing_notification_title">Prihlásený do Briar</string>
-  <string name="ongoing_notification_text">Dotknutím sa otvorte Briar.</string>
+  <string name="ongoing_notification_title">Prihlásený do KLIQ</string>
+  <string name="ongoing_notification_text">Dotknutím sa otvorte KLIQ.</string>
   <plurals name="private_message_notification_text">
     <item quantity="one">Nová súkromná správa</item>
     <item quantity="few">%d nové súkromné správy</item>
@@ -234,7 +234,7 @@
   <string name="save_image_success">Obrázok bol uložený</string>
   <string name="save_image_error">Obrázok sa nepodarilo uložiť</string>
   <string name="dialog_title_no_image_support">Obrázky nie sú dostupné</string>
-  <string name="dialog_message_no_image_support">Aplikácia Briar vášho kontaktu zatiaľ nepodporuje obrázkové prílohy. Po ich aktualizácii sa vám zobrazí iná ikona.</string>
+  <string name="dialog_message_no_image_support">Aplikácia KLIQ vášho kontaktu zatiaľ nepodporuje obrázkové prílohy. Po ich aktualizácii sa vám zobrazí iná ikona.</string>
   <string name="dialog_title_image_support">Tomuto kontaktu môžete teraz posielať obrázky</string>
   <string name="dialog_message_image_support">Ťuknutím na túto ikonu pripojíte obrázky.</string>
   <string name="messaging_too_many_attachments_toast">Odošle sa len prvých %d obrázkov</string>
@@ -251,10 +251,10 @@
   <string name="contact_already_exists">Kontakt %s už existuje</string>
   <string name="contact_already_exists_general">Kontakt už existuje</string>
   <string name="qr_code_invalid">QR kód nie je platný</string>
-  <string name="qr_code_too_old_1">QR kód, ktorý ste naskenovali, pochádza zo staršej verzie aplikácie Briar.\n\nProsím, požiadajte svoj kontakt o aktualizáciu na najnovšiu verziu a potom to skúste znova.</string>
-  <string name="qr_code_too_new_1">QR kód, ktorý ste naskenovali, pochádza z novšej verzie aplikácie Briar.\n\nProsím, aktualizujte prosím na najnovšiu verziu a potom to skúste znova.</string>
-  <string name="mailbox_qr_code_for_contact">QR kód, ktorý ste naskenovali, pochádza z Briar Mailbox.\n\nAk chcete prepojiť Mailbox, vyberte prosím Nastavenia &gt; Mailbox z ponuky Briar.</string>
-  <string name="qr_code_format_unknown">QR kód, ktorý ste naskenovali, nie je určený na pridanie kontaktu Briar.\n\nNaskenujte QR kód zobrazený na obrazovke kontaktu.</string>
+  <string name="qr_code_too_old_1">QR kód, ktorý ste naskenovali, pochádza zo staršej verzie aplikácie KLIQ.\n\nProsím, požiadajte svoj kontakt o aktualizáciu na najnovšiu verziu a potom to skúste znova.</string>
+  <string name="qr_code_too_new_1">QR kód, ktorý ste naskenovali, pochádza z novšej verzie aplikácie KLIQ.\n\nProsím, aktualizujte prosím na najnovšiu verziu a potom to skúste znova.</string>
+  <string name="mailbox_qr_code_for_contact">@string/kliq_mailbox_unavailable</string>
+  <string name="qr_code_format_unknown">QR kód, ktorý ste naskenovali, nie je určený na pridanie kontaktu KLIQ.\n\nNaskenujte QR kód zobrazený na obrazovke kontaktu.</string>
   <string name="camera_error">Chyba kamery</string>
   <string name="connecting_to_device">Pripájanie k zariadeniu\u2026</string>
   <string name="authenticating_with_device">Overovanie so zariadením\u2026</string>
@@ -276,7 +276,7 @@
   <string name="add_contact_choose_a_nickname">Zadajte prezývku</string>
   <string name="nickname_intro">Dajte svojmu kontaktu prezývku. Len vy ju môžete vidieť.</string>
   <string name="your_link">Poskytnite tento odkaz kontaktu, ktorý chcete pridať</string>
-  <string name="link_clip_label">Odkaz Briar</string>
+  <string name="link_clip_label">Odkaz KLIQ</string>
   <string name="link_copied_toast">Odkaz skopírovaný</string>
   <string name="adding_contact_error">Pri pridávaní kontaktu došlo k chybe.</string>
   <string name="pending_contact_requests_snackbar">Existujú čakajúce žiadosti o kontakt</string>
@@ -291,7 +291,7 @@
   <string name="own_link_error">Zadajte odkaz vášho kontaktu, nie svoj vlastný</string>
   <string name="nickname_missing">Zadajte prosím prezývku</string>
   <string name="invalid_link">Neplatný odkaz</string>
-  <string name="unsupported_link">Tento odkaz pochádza z novšej verzie aplikácie Briar. Prejdite na najnovšiu verziu a skúste to znova.</string>
+  <string name="unsupported_link">Tento odkaz pochádza z novšej verzie aplikácie KLIQ. Prejdite na najnovšiu verziu a skúste to znova.</string>
   <string name="intent_own_link">Otvorili ste svoj vlastný odkaz. Použite ten odkaz na kontakt, ktorý chcete pridať!</string>
   <string name="missing_link">Prosím, zadajte odkaz</string>
   <!--This is a numeral indicating the first step in a series of screens-->
@@ -328,7 +328,7 @@
   <string name="peer_trust_level_stranger">Cudzinec</string>
   <!--Introductions-->
   <string name="introduction_onboarding_title">Zoznámte svoje kontakty</string>
-  <string name="introduction_onboarding_text">Zoznámte svoje kontakty navzájom, aby sa mohli spojiť v aplikácii Briar.</string>
+  <string name="introduction_onboarding_text">Zoznámte svoje kontakty navzájom, aby sa mohli spojiť v aplikácii KLIQ.</string>
   <string name="introduction_menu_item">Zoznámiť</string>
   <string name="introduction_activity_title">Vybrať kontakt</string>
   <string name="introduction_not_possible">S týmito kontaktmi už máte jedno zoznámenie za sebou. Prosím, umožnite, aby sa najskôr toto zoznámenie dokončilo. Ak ste vy alebo vaše kontakty zriedkakedy online, môže to chvíľu trvať.</string>
@@ -532,7 +532,7 @@
   <string name="change_profile_picture_failed_message">Je nám ľúto, ale pri aktualizácii vašej profilovej fotografie sa niečo pokazilo</string>
   <!--Settings Display-->
   <string name="pref_language_title">Jazyk a región</string>
-  <string name="pref_language_changed">Toto nastavenie sa prejaví po reštartovaní aplikácie Briar. Odhláste sa a reštartujte Briar.</string>
+  <string name="pref_language_changed">Toto nastavenie sa prejaví po reštartovaní aplikácie KLIQ. Odhláste sa a reštartujte KLIQ.</string>
   <string name="pref_language_default">Predvolené systémom</string>
   <string name="display_settings_title">Zobrazenie</string>
   <string name="pref_theme_title">Téma</string>
@@ -558,11 +558,11 @@
   <!--Settings Security and Panic-->
   <string name="security_settings_title">Bezpečnosť</string>
   <string name="pref_lock_title">Zámok aplikácie</string>
-  <string name="pref_lock_summary">Použite zámok obrazovky zariadenia na ochranu aplikácie Briar, keď ste prihlásení</string>
+  <string name="pref_lock_summary">Použite zámok obrazovky zariadenia na ochranu aplikácie KLIQ, keď ste prihlásení</string>
   <string name="pref_lock_disabled_summary">Ak chcete používať túto funkciu, nastavte pre svoje zariadenie zámok obrazovky.</string>
   <string name="pref_lock_timeout_title">Časový limit nečinnosti zámku aplikácie</string>
   <!--The %s placeholder is replaced with the following time spans, e.g. 5 Minutes, 1 Hour-->
-  <string name="pref_lock_timeout_summary">Ak nepoužívate program Briar, automaticky sa uzamkne po %s</string>
+  <string name="pref_lock_timeout_summary">Ak nepoužívate program KLIQ, automaticky sa uzamkne po %s</string>
   <!--Will be shown in a list of lock times. Should fit into the %s of "automatically lock it after %s"-->
   <string name="pref_lock_timeout_1">1 minúte</string>
   <!--Will be shown in a list of lock times. Should fit into the %s of "automatically lock it after %s"-->
@@ -574,7 +574,7 @@
   <!--Will be shown in a list of lock times. Should fit into the %s of "automatically lock it after %s"-->
   <string name="pref_lock_timeout_60">1 hodina</string>
   <string name="pref_lock_timeout_never">Nikdy</string>
-  <string name="pref_lock_timeout_never_summary">Nikdy automaticky nezamykať Briar</string>
+  <string name="pref_lock_timeout_never_summary">Nikdy automaticky nezamykať KLIQ</string>
   <string name="change_password">Zmeniť heslo</string>
   <string name="current_password">Aktuálne heslo</string>
   <string name="choose_new_password">Nové heslo</string>
@@ -582,7 +582,7 @@
   <string name="password_changed">Heslo bolo zmenené.</string>
   <string name="panic_setting">Nastavenie tlačidla paniky</string>
   <string name="panic_setting_title">Tlačidlo Paniky</string>
-  <string name="panic_setting_hint">Nastavte, ako bude aplikácia Briar reagovať, keď použijete aplikáciu tlačidla paniky</string>
+  <string name="panic_setting_hint">Nastavte, ako bude aplikácia KLIQ reagovať, keď použijete aplikáciu tlačidla paniky</string>
   <string name="panic_app_setting_title">Aplikácia tlačidla paniky</string>
   <string name="unknown_app">neznáma aplikácia</string>
   <string name="panic_app_setting_summary">Žiadna aplikácia nebola nastavená</string>
@@ -591,9 +591,9 @@
   <string name="dialog_message_connect_panic_app">Ste si istí, že chcete povoliť aplikácii %1$sspustenie deštruktívnych akcií tlačidla paniky?</string>
   <string name="panic_setting_destructive_action">Deštruktívne akcie</string>
   <string name="panic_setting_signout_title">Odhlásiť sa</string>
-  <string name="panic_setting_signout_summary">Odhlásiť sa z Briaru, ak je stlačené tlačidlo pre paniku</string>
+  <string name="panic_setting_signout_summary">Odhlásiť sa z KLIQu, ak je stlačené tlačidlo pre paniku</string>
   <string name="purge_setting_title">Vymazať účet</string>
-  <string name="purge_setting_summary">Vymazať svoje konto Briar pri stlačení tlačidla paniky. Pozor: Týmto sa natrvalo vymažú vaše identity, kontakty a správy</string>
+  <string name="purge_setting_summary">Vymazať svoje konto KLIQ pri stlačení tlačidla paniky. Pozor: Týmto sa natrvalo vymažú vaše identity, kontakty a správy</string>
   <!--Settings Notifications-->
   <string name="notification_settings_title">Oznámenia</string>
   <string name="notify_sign_in_title">Pripomenúť mi, aby som sa prihlásil</string>
@@ -619,29 +619,27 @@
   <!--Mailbox-->
   <string name="mailbox_settings_title">Mailbox</string>
   <string name="mailbox_setup_title">Nastavenie Mailbox</string>
-  <string name="mailbox_setup_intro">Aplikácia Mailbox umožňuje vašim kontaktom posielať správy, aj keď ste v režime offline. Schránka bude prijímať vaše správy a uchovávať ich, kým sa neobjavíte online.
-\nAplikáciu Briar Mailbox môžete nainštalovať do náhradného zariadenia. Udržujte ho pripojené k napájaniu a Wi-Fi, aby bolo vždy online.</string>
-  <string name="mailbox_setup_download">Najprv nainštalujte aplikáciu Mailbox do iného zariadenia vyhľadaním \"Briar Mailbox\" v službe Google Play alebo kdekoľvek kde ste si stiahli Briar.\n
-\nPotom prepojte svoj Mailbox s aplikáciou Briar naskenovaním QR kódu, ktorý zobrazí aplikácia Mailbox.</string>
+  <string name="mailbox_setup_intro">@string/kliq_mailbox_unavailable</string>
+  <string name="mailbox_setup_download">@string/kliq_mailbox_unavailable</string>
   <string name="mailbox_setup_download_link">Zdieľať odkaz na stiahnutie</string>
   <string name="mailbox_setup_button_scan">Naskenovať kód QR aplikácie Mailbox</string>
   <string name="permission_camera_qr_denied_body">Odmietli ste prístup ku kamere, ale skenovanie QR kódu vyžaduje použitie kamery.\n\nProsím, zvážte udelenie prístupu.</string>
   <string name="mailbox_setup_connecting">Pripájanie na Mailbox...</string>
   <!--This string is shown when connecting to a Mailbox for the first time. The placeholder will be replaced with a duration, e.g. "2 minutes".-->
   <string name="mailbox_setup_connecting_info">Toto môže trvať až %1s</string>
-  <string name="mailbox_qr_code_too_old">QR kód, ktorý ste naskenovali, pochádza zo staršej verzie aplikácie Briar Mailbox.\n\nProsím, aktualizujte Briar Mailbox na najnovšiu verziu a potom to skúste znova.</string>
-  <string name="mailbox_qr_code_too_new">QR kód, ktorý ste naskenovali, pochádza z novšej verzie aplikácie Briar Mailbox.\n\nProsím, aktualizujte Briar na najnovšiu verziu a potom to skúste znova.</string>
-  <string name="contact_qr_code_for_mailbox">Naskenovaný QR kód slúži na pridanie kontaktu Briar.\n\nAk chcete pridať kontakt, prejdite do zoznamu kontaktov a ťuknite na ikonu +.</string>
-  <string name="mailbox_setup_qr_code_wrong_description">QR kód, ktorý ste naskenovali, nepochádza z aplikácie Briar Mailbox.\n\nProsím, otvorte aplikáciu Briar Mailbox na svojom Mailbox zariadení a naskenujte QR kód, ktorý sa v nej nachádza.</string>
+  <string name="mailbox_qr_code_too_old">QR kód, ktorý ste naskenovali, pochádza zo staršej verzie aplikácie KLIQ Mailbox.\n\nProsím, aktualizujte KLIQ Mailbox na najnovšiu verziu a potom to skúste znova.</string>
+  <string name="mailbox_qr_code_too_new">QR kód, ktorý ste naskenovali, pochádza z novšej verzie aplikácie KLIQ Mailbox.\n\nProsím, aktualizujte KLIQ na najnovšiu verziu a potom to skúste znova.</string>
+  <string name="contact_qr_code_for_mailbox">Naskenovaný QR kód slúži na pridanie kontaktu KLIQ.\n\nAk chcete pridať kontakt, prejdite do zoznamu kontaktov a ťuknite na ikonu +.</string>
+  <string name="mailbox_setup_qr_code_wrong_description">QR kód, ktorý ste naskenovali, nepochádza z aplikácie KLIQ Mailbox.\n\nProsím, otvorte aplikáciu KLIQ Mailbox na svojom Mailbox zariadení a naskenujte QR kód, ktorý sa v nej nachádza.</string>
   <string name="mailbox_setup_already_paired_title">Mailbox je už prepojený</string>
   <string name="mailbox_setup_already_paired_description">Odpojte Mailbox na vašom druhom zariadení a skúste to znova.</string>
   <string name="mailbox_setup_io_error_title">Nepodarilo sa pripojiť</string>
   <string name="mailbox_setup_io_error_description">Skontrolujte, či sú obe zariadenia pripojené k internetu, a skúste to znova.</string>
   <string name="mailbox_setup_assertion_error_title">Chyba aplikácie Mailbox</string>
-  <string name="mailbox_setup_assertion_error_description">Ak problém pretrváva, pošlite prosím spätnú väzbu (s anonymnými údajmi) prostredníctvom aplikácie Briar.</string>
+  <string name="mailbox_setup_assertion_error_description">Ak problém pretrváva, pošlite prosím spätnú väzbu (s anonymnými údajmi) prostredníctvom aplikácie KLIQ.</string>
   <string name="mailbox_setup_camera_error_description">Nepodarilo sa získať prístup ku kamere. Skúste to znova, možno po reštartovaní zariadenia.</string>
   <string name="mailbox_setup_paired_title">Pripojené</string>
-  <string name="mailbox_setup_paired_description">Vaša aplikácia Mailbox bola úspešne prepojená s Briar.\n
+  <string name="mailbox_setup_paired_description">Vaša aplikácia Mailbox bola úspešne prepojená s KLIQ.\n
 		\nUdržujte svoju aplikáciu Mailbox pripojenú k napájaniu a Wi-Fi, aby bola vždy online.</string>
   <string name="tor_offline_title">Odpojený</string>
   <string name="tor_offline_description">Skontrolujte, či je toto zariadenie online a či je povolené pripojenie na internet.\n
@@ -650,10 +648,10 @@
   <string name="tor_offline_button_check">Skontrolovať nastavenia pripojenia</string>
   <string name="mailbox_status_title">Stav aplikácie Mailbox</string>
   <string name="mailbox_status_connected_title">Mailbox je spustený</string>
-  <string name="mailbox_status_problem_title">Briar má problémy s pripojením k Mailbox</string>
+  <string name="mailbox_status_problem_title">KLIQ má problémy s pripojením k Mailbox</string>
   <string name="mailbox_status_failure_title">Mailbox nie je dostupný</string>
-  <string name="mailbox_status_app_too_old_title">Briar je príliš starý</string>
-  <string name="mailbox_status_app_too_old_message">Aktualizujte aplikáciu Briar na najnovšiu verziu a skúste to znova.</string>
+  <string name="mailbox_status_app_too_old_title">KLIQ je príliš starý</string>
+  <string name="mailbox_status_app_too_old_message">Aktualizujte aplikáciu KLIQ na najnovšiu verziu a skúste to znova.</string>
   <string name="mailbox_status_mailbox_too_old_title">Mailbox je príliš starý</string>
   <string name="mailbox_status_mailbox_too_old_message">Aktualizujte aplikáciu Mailbox na najnovšiu verziu a skúste to znova.</string>
   <string name="mailbox_status_check_button">Skontrolovať pripojenie</string>
@@ -664,12 +662,12 @@
   <string name="mailbox_status_unlink_button">Odpojiť</string>
   <string name="mailbox_status_unlink_dialog_title">Odpojiť Mailbox?</string>
   <string name="mailbox_status_unlink_dialog_question">Ste si istí, že chcete zrušiť prepojenie s Mailbox?</string>
-  <string name="mailbox_status_unlink_dialog_warning">Ak zrušíte prepojenie s Mailbox, nebudete môcť prijímať správy, keď je Briar v režime offline.</string>
+  <string name="mailbox_status_unlink_dialog_warning">Ak zrušíte prepojenie s Mailbox, nebudete môcť prijímať správy, keď je KLIQ v režime offline.</string>
   <string name="mailbox_status_unlink_no_wipe_title">Váš Mailbox bol odpojený</string>
   <string name="mailbox_status_unlink_no_wipe_message">Keď budete mať nabudúce prístup k zariadeniu Mailbox, otvorte aplikáciu Mailbox a ťuknutím na tlačidlo \"Odpojiť\" dokončite proces.\n\nAk už nemáte prístup k zariadeniu Mailbox, neznepokojujte sa. Vaše údaje sú zašifrované, takže zostanú v bezpečí, aj keď proces nedokončíte.</string>
   <string name="mailbox_status_unlink_success">Váš Mailbox bol odpojený</string>
-  <string name="mailbox_error_notification_channel_title">Briar Mailbox problém</string>
-  <string name="mailbox_error_notification_title">Briar Mailbox nie je dostupný</string>
+  <string name="mailbox_error_notification_channel_title">KLIQ Mailbox problém</string>
+  <string name="mailbox_error_notification_title">KLIQ Mailbox nie je dostupný</string>
   <string name="mailbox_error_notification_text">Ťuknutím na položku opravte problém.</string>
   <string name="mailbox_error_wizard_button">Opraviť problém</string>
   <string name="mailbox_error_wizard_title">Sprievodca riešením problémov Mailbox</string>
@@ -685,16 +683,16 @@
   <string name="mailbox_error_wizard_answer1_4">Vidím \"Zariadenie je v režime offline\"</string>
   <string name="mailbox_error_wizard_info1_1_1">Zrušte prosím prepojenie aplikácie Mailbox pomocou nižšie uvedeného tlačidla a potom postupujte podľa pokynov na zariadení Mailbox, aby ste ju opäť prepojili.</string>
   <string name="mailbox_error_wizard_info_1_1_2">Zrušte prosím prepojenie aplikácie Mailbox pomocou tlačidla nižšie a potom naskenujte QR kód, aby ste ju opäť prepojili.</string>
-  <string name="mailbox_error_wizard_info1_1_3">Pomocou nasledujúceho tlačidla skontrolujte prosím pripojenie medzi aplikáciami Briar a Mailbox.\n\n
+  <string name="mailbox_error_wizard_info1_1_3">Pomocou nasledujúceho tlačidla skontrolujte prosím pripojenie medzi aplikáciami KLIQ a Mailbox.\n\n
 		Ak spojenie opäť zlyhá:\n
-		\u2022 Skontrolujte, či sú aplikácie Mailbox a Briar aktualizované na najnovšiu verziu.\n
-		\u2022 Reštartujte svoje zariadenia Mailbox a Briar a skúste to znova.</string>
-  <string name="mailbox_error_wizard_info1_1_4">Skontrolujte, či je zariadenie Mailbox správne pripojené k internetu.\n\nPrekontrolujte, či hodiny na zariadení Mailbox ukazujú správny čas, dátum a časové pásmo.\n\nPrekontrolujte, či sú aplikácie Mailbox a Briar aktualizované na najnovšiu verziu.\n\nReštartujte zariadenia Mailbox a Briar a skúste to znova.</string>
+		\u2022 Skontrolujte, či sú aplikácie Mailbox a KLIQ aktualizované na najnovšiu verziu.\n
+		\u2022 Reštartujte svoje zariadenia Mailbox a KLIQ a skúste to znova.</string>
+  <string name="mailbox_error_wizard_info1_1_4">Skontrolujte, či je zariadenie Mailbox správne pripojené k internetu.\n\nPrekontrolujte, či hodiny na zariadení Mailbox ukazujú správny čas, dátum a časové pásmo.\n\nPrekontrolujte, či sú aplikácie Mailbox a KLIQ aktualizované na najnovšiu verziu.\n\nReštartujte zariadenia Mailbox a KLIQ a skúste to znova.</string>
   <string name="mailbox_error_wizard_info2">Vráťte sa prosím späť na túto obrazovku, keď budete mať prístup k zariadeniu.</string>
   <string name="mailbox_error_wizard_info3">Zrušte prosím prepojenie svojej aplikácie Mailbox pomocou tlačidla nižšie.\n\nPo zrušení prepojenia vašej starej aplikácie Mailbox môžete kedykoľvek nastaviť novú aplikáciu Mailbox.</string>
   <!--About-->
   <string name="about_title">O programe</string>
-  <string name="briar_version">Briar verzia: %s</string>
+  <string name="briar_version">KLIQ verzia: %s</string>
   <string name="tor_version">Tor verzia: %s</string>
   <string name="links">Odkazy</string>
   <string name="briar_website">\u2022 <a href="">Webová stránka</a></string>
@@ -719,7 +717,7 @@
   <!--Settings Actions-->
   <string name="pref_category_actions">Akcie</string>
   <string name="share_app_link">Zdieľať odkaz na stiahnutie</string>
-  <string name="share_app_link_text">Stiahnuť Briar na %s</string>
+  <string name="share_app_link_text">KLIQ: %s</string>
   <string name="send_feedback">Odoslať spätnú väzbu</string>
   <!--Link Warning-->
   <string name="link_warning_title">Varovanie o odkaze</string>
@@ -727,10 +725,10 @@
   <string name="link_warning_text">Toto môže byť použité na vašu identifikáciu. Premyslite si, či dôverujete osobe, ktorá vám poslala tento odkaz, a zvážte jeho otvorenie pomocou prehliadača Tor.</string>
   <string name="link_warning_open_link">Otvoriť odkaz</string>
   <!--Crash Reporter-->
-  <string name="crash_report_title">Briar Hlásenie o chybe</string>
-  <string name="briar_crashed">Prepáčte, aplikácia Briar spadla</string>
+  <string name="crash_report_title">KLIQ Hlásenie o chybe</string>
+  <string name="briar_crashed">Prepáčte, aplikácia KLIQ spadla</string>
   <string name="not_your_fault">Toto nie je vaša chyba.</string>
-  <string name="please_send_report">Pomôžte nám prosím vytvoriť lepší Briar tým, že nám pošlete hlásenie o chybe.</string>
+  <string name="please_send_report">Pomôžte nám prosím vytvoriť lepší KLIQ tým, že nám pošlete hlásenie o chybe.</string>
   <string name="report_is_encrypted">Sľubujeme, že hlásenie bude zašifrované a odoslané bezpečne.</string>
   <string name="feedback_title">Spätná väzba</string>
   <string name="describe_crash">Opíšte, čo sa stalo (nepovinné)</string>
@@ -755,72 +753,72 @@
   <string name="close">Zavrieť</string>
   <string name="dev_report_sending">Odosielanie spätnej väzby...</string>
   <string name="dev_report_sent">Spätná väzba odoslaná</string>
-  <string name="dev_report_saved">Hlásenie bolo uložené. Odošle sa pri ďalšom prihlásení do aplikácie Briar.</string>
+  <string name="dev_report_saved">Hlásenie bolo uložené. Odošle sa pri ďalšom prihlásení do aplikácie KLIQ.</string>
   <string name="dev_report_error">Chyba: Odoslanie hlásenia zlyhalo</string>
   <!--Sign Out-->
-  <string name="progress_title_logout">Odhlasovanie z Briar...</string>
+  <string name="progress_title_logout">Odhlasovanie z KLIQ...</string>
   <!--Screen Filters & Tapjacking-->
   <string name="screen_filter_title">Rozpoznané prekrytie obrazovky</string>
-  <string name="screen_filter_body">Ďalšia aplikácia vykresľuje nad aplikáciou Briar. Na ochranu vašej bezpečnosti nebude Briar reagovať na dotyky, keď naň vykresľuje iná aplikácia.\n\nNasledujúce aplikácie môžu vykresľovať nad ňou:\n\n%1$s</string>
-  <string name="screen_filter_body_api_30">Iná aplikácia vykresľuje údaje nad aplikáciou Briar. Na ochranu vašej bezpečnosti nebude Briar reagovať na dotyky, keď naň vykresľuje iná aplikácia.\n\nPreskúmajte aplikácie nižšie uvedené a nájdite zodpovednú aplikáciu.</string>
+  <string name="screen_filter_body">Ďalšia aplikácia vykresľuje nad aplikáciou KLIQ. Na ochranu vašej bezpečnosti nebude KLIQ reagovať na dotyky, keď naň vykresľuje iná aplikácia.\n\nNasledujúce aplikácie môžu vykresľovať nad ňou:\n\n%1$s</string>
+  <string name="screen_filter_body_api_30">Iná aplikácia vykresľuje údaje nad aplikáciou KLIQ. Na ochranu vašej bezpečnosti nebude KLIQ reagovať na dotyky, keď naň vykresľuje iná aplikácia.\n\nPreskúmajte aplikácie nižšie uvedené a nájdite zodpovednú aplikáciu.</string>
   <string name="screen_filter_allow">Povoliť týmto aplikáciám vykresľovanie nad aplikáciou</string>
   <string name="screen_filter_review_apps">Preskúmať aplikácie</string>
   <!--Permission Requests-->
   <string name="permission_camera_title">Povolenie na používanie kamery</string>
-  <string name="permission_camera_request_body">Na naskenovanie QR kódu potrebuje Briar prístup ku kamere.</string>
+  <string name="permission_camera_request_body">Na naskenovanie QR kódu potrebuje KLIQ prístup ku kamere.</string>
   <string name="permission_location_title">Povolenie na určenie polohy</string>
   <string name="permission_nearby_devices_title">Povolenie pre blízke zariadenia</string>
-  <string name="permission_location_request_body">Na zistenie zariadení Bluetooth potrebuje Briar povolenie na prístup k vašej polohe.\n\nBriar neukladá vašu polohu ani ju s nikým nezdieľa.</string>
+  <string name="permission_location_request_body">Na zistenie zariadení Bluetooth potrebuje KLIQ povolenie na prístup k vašej polohe.\n\nKLIQ neukladá vašu polohu ani ju s nikým nezdieľa.</string>
   <string name="permission_camera_location_title">Kamera a poloha</string>
-  <string name="permission_camera_location_request_body">Na skenovanie QR kódu potrebuje Briar prístup ku kamere.\n\nNa zistenie zariadení Bluetooth potrebuje Briar povolenie na prístup k vašej polohe.\n\nBriar neukladá vašu polohu ani ju s nikým nezdieľa.</string>
+  <string name="permission_camera_location_request_body">Na skenovanie QR kódu potrebuje KLIQ prístup ku kamere.\n\nNa zistenie zariadení Bluetooth potrebuje KLIQ povolenie na prístup k vašej polohe.\n\nKLIQ neukladá vašu polohu ani ju s nikým nezdieľa.</string>
   <string name="permission_camera_bluetooth_title">Kamera a blízke zariadenia</string>
-  <string name="permission_camera_bluetooth_request_body">Na skenovanie QR kódu potrebuje Briar prístup ku kamere.\n\nNa zisťovanie zariadení Bluetooth potrebuje Briar povolenie na vyhľadanie a pripojenie k blízkym zariadeniam.</string>
+  <string name="permission_camera_bluetooth_request_body">Na skenovanie QR kódu potrebuje KLIQ prístup ku kamere.\n\nNa zisťovanie zariadení Bluetooth potrebuje KLIQ povolenie na vyhľadanie a pripojenie k blízkym zariadeniam.</string>
   <string name="permission_camera_denied_body">Odmietli ste prístup k fotoaparátu, ale pridávanie kontaktov vyžaduje používanie fotoaparátu.\n\nProsím, zvážte udelenie prístupu.</string>
-  <string name="permission_location_denied_body">Odmietli ste prístup k vašej polohe, ale Briar potrebuje toto povolenie na zistenie zariadení Bluetooth.\n\nProsím, zvážte udelenie prístupu.</string>
+  <string name="permission_location_denied_body">Odmietli ste prístup k vašej polohe, ale KLIQ potrebuje toto povolenie na zistenie zariadení Bluetooth.\n\nProsím, zvážte udelenie prístupu.</string>
   <string name="permission_location_setting_title">Nastavenie polohy</string>
   <string name="permission_location_setting_body">Nastavenie polohy vášho zariadenia musí byť zapnuté, aby ste mohli nájsť iné zariadenia prostredníctvom Bluetooth. Ak chcete pokračovať, povoľte určovanie polohy. Neskôr ho môžete opäť vypnúť.</string>
   <string name="permission_location_setting_hotspot_body">Ak chcete vytvoriť prístupový bod Wi-Fi, musí byť v zariadení zapnuté nastavenie polohy. Ak chcete pokračovať, povoľte určovanie polohy. Neskôr ho môžete opäť zakázať.</string>
   <string name="permission_location_setting_button">Zapnúť polohu</string>
   <string name="permission_bluetooth_title">Povolenie pre blízke zariadenia</string>
-  <string name="permission_bluetooth_body">Na používanie komunikácie Bluetooth potrebuje zariadenie Briar povolenie na vyhľadávanie a pripojenie k blízkym zariadeniam.</string>
-  <string name="permission_bluetooth_denied_body">Odmietli ste prístup k blízkym zariadeniam, ale Briar potrebuje toto povolenie na používanie Bluetooth.\n\nProsím, zvážte udelenie prístupu.</string>
+  <string name="permission_bluetooth_body">Na používanie komunikácie Bluetooth potrebuje zariadenie KLIQ povolenie na vyhľadávanie a pripojenie k blízkym zariadeniam.</string>
+  <string name="permission_bluetooth_denied_body">Odmietli ste prístup k blízkym zariadeniam, ale KLIQ potrebuje toto povolenie na používanie Bluetooth.\n\nProsím, zvážte udelenie prístupu.</string>
   <string name="qr_code">QR kód</string>
   <string name="show_qr_code_fullscreen">Zobraziť QR kód na celú obrazovku</string>
   <!--App Locking-->
-  <string name="lock_unlock">Odomknúť Briar</string>
-  <string name="lock_unlock_verbose">Na odomknutie zariadenia Briar zadajte PIN, vzor alebo heslo.</string>
+  <string name="lock_unlock">Odomknúť KLIQ</string>
+  <string name="lock_unlock_verbose">Na odomknutie zariadenia KLIQ zadajte PIN, vzor alebo heslo.</string>
   <string name="lock_unlock_fingerprint_description">Dotknite sa snímača odtlačkov prstov registrovaným prstom a pokračujte</string>
   <string name="lock_unlock_password">Použiť heslo</string>
-  <string name="lock_is_locked">Briar je zamknutý</string>
+  <string name="lock_is_locked">KLIQ je zamknutý</string>
   <string name="lock_tap_to_unlock">Ťuknutím odomknite</string>
   <!--Connections Screen-->
-  <string name="transports_help_text">Briar sa môže pripojiť ku kontaktom cez internet, Wi-Fi alebo Bluetooth.\n\nVšetky internetové pripojenia prechádzajú cez sieť Tor kvôli ochrane súkromia.\n\nAk sa kontakt dá dosiahnuť viacerými spôsobmi, Briar ich bude používať paralelne.</string>
+  <string name="transports_help_text">KLIQ sa môže pripojiť ku kontaktom cez internet, Wi-Fi alebo Bluetooth.\n\nVšetky internetové pripojenia prechádzajú cez sieť Tor kvôli ochrane súkromia.\n\nAk sa kontakt dá dosiahnuť viacerými spôsobmi, KLIQ ich bude používať paralelne.</string>
   <!--Share app offline-->
   <string name="hotspot_title">Zdieľať túto aplikáciu v režime offline</string>
   <string name="hotspot_intro">Zdieľajte túto aplikáciu s niekým v okolí bez pripojenia na internet pomocou Wi-Fi v telefóne.
-\n\nVáš telefón spustí prístupový bod Wi-Fi. Ľudia v blízkosti sa budú môcť pripojiť k prístupovému bodu a stiahnuť si aplikáciu Briar z vášho telefónu.</string>
+\n\nVáš telefón spustí prístupový bod Wi-Fi. Ľudia v blízkosti sa budú môcť pripojiť k prístupovému bodu a stiahnuť si aplikáciu KLIQ z vášho telefónu.</string>
   <string name="hotspot_button_start_sharing">Spustiť prístupový bod</string>
   <string name="hotspot_button_stop_sharing">Zastaviť prístupový bod</string>
   <string name="hotspot_progress_text_start">Nastavovanie prístupového bodu...</string>
   <string name="hotspot_notification_channel_title">Prístupový bod Wi-Fi</string>
-  <string name="hotspot_notification_title">Zdieľanie aplikácie Briar v režime offline</string>
+  <string name="hotspot_notification_title">Zdieľanie aplikácie KLIQ v režime offline</string>
   <string name="hotspot_button_connected">Ďalej</string>
-  <string name="permission_hotspot_location_request_body">Na vytvorenie prístupového bodu Wi-Fi potrebuje Briar povolenie na prístup k vašej polohe.\n\nBriar neukladá vašu polohu ani ju s nikým nezdieľa.</string>
-  <string name="permission_hotspot_location_request_precise_body">Na vytvorenie prístupového bodu Wi-Fi potrebuje Briar povolenie na prístup k vašej presnej polohe.\n\nBriar neukladá vašu polohu ani ju s nikým nezdieľa.</string>
-  <string name="permission_hotspot_location_denied_body">Odmietli ste prístup k svojej polohe, ale Briar potrebuje toto povolenie na vytvorenie prístupového bodu Wi-Fi.\n\nProsím, zvážte udelenie prístupu.</string>
-  <string name="permission_hotspot_location_denied_precise_body">Odmietli ste prístup k presnej polohe, ale Briar potrebuje toto povolenie na vytvorenie prístupového bodu Wi-Fi.\n\nProsím, zvážte udelenie prístupu.</string>
-  <string name="permission_hotspot_nearby_wifi_request_body">Na vytvorenie Wi-Fi prístupového bodu potrebuje aplikácia Briar povolenie na prístup k okolitým zariadeniam.</string>
-  <string name="permission_hotspot_nearby_wifi_denied_body">Odmietli ste prístup k okolitým zariadeniam, ale Briar potrebuje toto povolenie na vytvorenie prístupového bodu Wi-Fi.\n\nProsíme, zvážte udelenie prístupu.</string>
+  <string name="permission_hotspot_location_request_body">Na vytvorenie prístupového bodu Wi-Fi potrebuje KLIQ povolenie na prístup k vašej polohe.\n\nKLIQ neukladá vašu polohu ani ju s nikým nezdieľa.</string>
+  <string name="permission_hotspot_location_request_precise_body">Na vytvorenie prístupového bodu Wi-Fi potrebuje KLIQ povolenie na prístup k vašej presnej polohe.\n\nKLIQ neukladá vašu polohu ani ju s nikým nezdieľa.</string>
+  <string name="permission_hotspot_location_denied_body">Odmietli ste prístup k svojej polohe, ale KLIQ potrebuje toto povolenie na vytvorenie prístupového bodu Wi-Fi.\n\nProsím, zvážte udelenie prístupu.</string>
+  <string name="permission_hotspot_location_denied_precise_body">Odmietli ste prístup k presnej polohe, ale KLIQ potrebuje toto povolenie na vytvorenie prístupového bodu Wi-Fi.\n\nProsím, zvážte udelenie prístupu.</string>
+  <string name="permission_hotspot_nearby_wifi_request_body">Na vytvorenie Wi-Fi prístupového bodu potrebuje aplikácia KLIQ povolenie na prístup k okolitým zariadeniam.</string>
+  <string name="permission_hotspot_nearby_wifi_denied_body">Odmietli ste prístup k okolitým zariadeniam, ale KLIQ potrebuje toto povolenie na vytvorenie prístupového bodu Wi-Fi.\n\nProsíme, zvážte udelenie prístupu.</string>
   <string name="wifi_settings_title">Nastavenie Wi-Fi</string>
-  <string name="wifi_settings_request_enable_body">Ak chcete vytvoriť prístupový bod Wi-Fi, zariadenie Briar musí používať Wi-Fi. Povoľte ho.</string>
+  <string name="wifi_settings_request_enable_body">Ak chcete vytvoriť prístupový bod Wi-Fi, zariadenie KLIQ musí používať Wi-Fi. Povoľte ho.</string>
   <string name="hotspot_tab_manual">Manuálne</string>
   <!--The placeholder to be inserted into the string 'hotspot_manual_wifi': People can connect by %s-->
   <string name="hotspot_scanning_a_qr_code">naskenovaním QR kódu</string>
   <!--Wi-Fi setup-->
   <!--The %s placeholder will be replaced with the translation of 'hotspot_scanning_a_qr_code'-->
-  <string name="hotspot_manual_wifi">Váš telefón poskytuje prístupový bod Wi-Fi. Ľudia, ktorí si chcú stiahnuť Briar, sa môžu pripojiť k vášmu prístupovému bodu pridaním nižšie uvedených údajov do nastavení Wi-Fi svojho zariadenia alebo pomocou %s. Po ich pripojení k prístupovému bodu stlačte tlačidlo \"Ďalej\".</string>
+  <string name="hotspot_manual_wifi">Váš telefón poskytuje prístupový bod Wi-Fi. Ľudia, ktorí si chcú stiahnuť KLIQ, sa môžu pripojiť k vášmu prístupovému bodu pridaním nižšie uvedených údajov do nastavení Wi-Fi svojho zariadenia alebo pomocou %s. Po ich pripojení k prístupovému bodu stlačte tlačidlo \"Ďalej\".</string>
   <string name="hotspot_manual_wifi_ssid">Názov siete</string>
-  <string name="hotspot_qr_wifi">Váš telefón poskytuje prístupový bod Wi-Fi. Ľudia, ktorí si chcú stiahnuť program Briar, sa môžu pripojiť k prístupovému bodu naskenovaním tohto QR kódu. Po ich pripojení k prístupovému bodu stlačte tlačidlo \'Ďalej\'.</string>
+  <string name="hotspot_qr_wifi">Váš telefón poskytuje prístupový bod Wi-Fi. Ľudia, ktorí si chcú stiahnuť program KLIQ, sa môžu pripojiť k prístupovému bodu naskenovaním tohto QR kódu. Po ich pripojení k prístupovému bodu stlačte tlačidlo \'Ďalej\'.</string>
   <string name="hotspot_no_peers_connected">Žiadne pripojené zariadenia</string>
   <plurals name="hotspot_peers_connected">
     <item quantity="one">%spripojené zariadenie</item>
@@ -830,13 +828,13 @@
   </plurals>
   <!--Download link-->
   <!--The %s placeholder will be replaced with the translation of 'hotspot_scanning_a_qr_code'-->
-  <string name="hotspot_manual_site">Váš telefón poskytuje prístupový bod Wi-Fi. Ľudia, ktorí sú pripojení k prístupovému bodu, si môžu stiahnuť aplikáciu Briar zadaním nasledujúceho odkazu do webového prehliadača alebo %s.</string>
+  <string name="hotspot_manual_site">Váš telefón poskytuje prístupový bod Wi-Fi. Ľudia, ktorí sú pripojení k prístupovému bodu, si môžu stiahnuť aplikáciu KLIQ zadaním nasledujúceho odkazu do webového prehliadača alebo %s.</string>
   <string name="hotspot_manual_site_address">Adresa (URL)</string>
-  <string name="hotspot_qr_site">Váš telefón poskytuje prístupový bod Wi-Fi. Ľudia, ktorí sú pripojení k prístupovému bodu, si môžu stiahnuť Briar naskenovaním tohto QR kódu.</string>
+  <string name="hotspot_qr_site">Váš telefón poskytuje prístupový bod Wi-Fi. Ľudia, ktorí sú pripojení k prístupovému bodu, si môžu stiahnuť KLIQ naskenovaním tohto QR kódu.</string>
   <!--e.g. Download Briar 1.2.20-->
-  <string name="website_download_title_1">Stiahnuť Briar %s</string>
-  <string name="website_download_intro_1">Niekto v okolí s vami zdieľa Briar.</string>
-  <string name="website_download_button">Stiahnuť Briar</string>
+  <string name="website_download_title_1">Stiahnuť KLIQ %s</string>
+  <string name="website_download_intro_1">Niekto v okolí s vami zdieľa KLIQ.</string>
+  <string name="website_download_button">Stiahnuť KLIQ</string>
   <string name="website_download_outro">Po dokončení sťahovania otvorte stiahnutý súbor a nainštalujte ho.</string>
   <string name="website_troubleshooting_title">Riešenie problémov</string>
   <string name="website_troubleshooting_1">Ak sa vám aplikáciu nepodarí stiahnuť, skúste to pomocou inej aplikácie webového prehliadača.</string>
@@ -845,14 +843,14 @@
   <string name="hotspot_help_wifi_title">Problémy s pripojením k sieti Wi-Fi:</string>
   <string name="hotspot_help_wifi_1">Skúste vypnúť a znova povoliť Wi-Fi na oboch telefónoch a skúste to znova.</string>
   <string name="hotspot_help_wifi_2">Ak sa telefón sťažuje, že v sieti Wi-Fi nie je internet, povedzte mu, že aj tak chcete zostať pripojení.</string>
-  <string name="hotspot_help_wifi_3">Reštartujte telefón, v ktorom je spustený prístupový bod Wi-Fi, potom spustite aplikáciu Briar a skúste zdieľanie znova.</string>
+  <string name="hotspot_help_wifi_3">Reštartujte telefón, v ktorom je spustený prístupový bod Wi-Fi, potom spustite aplikáciu KLIQ a skúste zdieľanie znova.</string>
   <string name="hotspot_help_site_title">Problémy s návštevou miestnej webovej stránky:</string>
   <string name="hotspot_help_site_1">Skontrolujte, či ste adresu zadali presne tak, ako je zobrazená. Aj malá chyba môže spôsobiť zlyhanie.</string>
   <string name="hotspot_help_site_2">Pri pokuse o prístup na stránku sa uistite, že je telefón stále pripojený k správnej sieti Wi-Fi (pozrite vyššie).</string>
   <string name="hotspot_help_site_3">Ak máte aplikáciu firewall, skontrolujte, či neblokuje prístup.</string>
-  <string name="hotspot_help_site_4">Ak môžete navštíviť stránku, ale nemôžete si stiahnuť aplikáciu Briar, skúste to pomocou inej aplikácie webového prehliadača.</string>
+  <string name="hotspot_help_site_4">Ak môžete navštíviť stránku, ale nemôžete si stiahnuť aplikáciu KLIQ, skúste to pomocou inej aplikácie webového prehliadača.</string>
   <string name="hotspot_help_fallback_title">Nič nefunguje?</string>
-  <string name="hotspot_help_fallback_intro">Môžete sa pokúsiť uložiť aplikáciu ako súbor .apk a zdieľať ju iným spôsobom. Po prenesení súboru do druhého zariadenia ho môžete použiť na inštaláciu aplikácie Briar.
+  <string name="hotspot_help_fallback_intro">Môžete sa pokúsiť uložiť aplikáciu ako súbor .apk a zdieľať ju iným spôsobom. Po prenesení súboru do druhého zariadenia ho môžete použiť na inštaláciu aplikácie KLIQ.
 \n\nTip: Pri zdieľaní cez Bluetooth bude možno potrebné najprv premenovať súbor tak, aby končil na .zip.</string>
   <string name="hotspot_help_fallback_button">Uložiť aplikáciu</string>
   <!--error handling-->
@@ -862,18 +860,18 @@
   <string name="hotspot_error_start_callback_failed_unknown">Prístupový bod sa nepodarilo spustiť s neznámej príčiny, dôvod %d</string>
   <string name="hotspot_error_start_callback_no_group_info">Prístupový bod sa nepodarilo spustiť: žiadne informácie o skupine</string>
   <string name="hotspot_error_web_server_start">Chyba pri spustení webového servera</string>
-  <string name="hotspot_error_web_server_serve">Chyba pri zobrazovaní webovej stránky.\n\nProsím, pošlite spätnú väzbu (s anonymnými údajmi) prostredníctvom aplikácie Briar, ak problém pretrváva.</string>
+  <string name="hotspot_error_web_server_serve">Chyba pri zobrazovaní webovej stránky.\n\nProsím, pošlite spätnú väzbu (s anonymnými údajmi) prostredníctvom aplikácie KLIQ, ak problém pretrváva.</string>
   <string name="hotspot_flag_test">Varovanie: Táto aplikácia bola nainštalovaná pomocou aplikácie Android Studio a NIE je možné ju nainštalovať do iného zariadenia.</string>
   <string name="hotspot_error_framework_busy">Prístupový bod sa nedá spustiť.\n\nAk máte spustený iný prístupový bod alebo zdieľate internetové pripojenie cez Wi-Fi, skúste ho zastaviť a potom to skúste znova.</string>
   <!--Transfer Data via Removable Drives-->
   <string name="removable_drive_menu_title">Pripojiť cez vymeniteľný disk</string>
-  <string name="removable_drive_intro">Ak sa nemôžete pripojiť ku kontaktu cez internet, Wi-Fi alebo Bluetooth, Briar dokáže prenášať správy aj na vymeniteľnom disku, ako je USB kľúč alebo SD karta.</string>
-  <string name="removable_drive_explanation">Ak sa nemôžete pripojiť ku kontaktu cez internet, Wi-Fi alebo Bluetooth, Briar dokáže prenášať správy aj na vymeniteľnom disku, ako je napríklad USB kľúč alebo SD karta.\n\nPri použití tlačidla \"Odoslať údaje\" sa všetky údaje, ktoré čakajú na odoslanie kontaktu, zapíšu na vymeniteľný disk. Patria sem súkromné správy, prílohy, blogy, fóra a súkromné skupiny.\n\nVšetko bude zašifrované pred zápisom na vymeniteľný disk.\n\nKeď váš kontakt dostane vymeniteľný disk, môže použiť tlačidlo \"Prijať údaje\" na import správ do aplikácie Briar.</string>
+  <string name="removable_drive_intro">Ak sa nemôžete pripojiť ku kontaktu cez internet, Wi-Fi alebo Bluetooth, KLIQ dokáže prenášať správy aj na vymeniteľnom disku, ako je USB kľúč alebo SD karta.</string>
+  <string name="removable_drive_explanation">Ak sa nemôžete pripojiť ku kontaktu cez internet, Wi-Fi alebo Bluetooth, KLIQ dokáže prenášať správy aj na vymeniteľnom disku, ako je napríklad USB kľúč alebo SD karta.\n\nPri použití tlačidla \"Odoslať údaje\" sa všetky údaje, ktoré čakajú na odoslanie kontaktu, zapíšu na vymeniteľný disk. Patria sem súkromné správy, prílohy, blogy, fóra a súkromné skupiny.\n\nVšetko bude zašifrované pred zápisom na vymeniteľný disk.\n\nKeď váš kontakt dostane vymeniteľný disk, môže použiť tlačidlo \"Prijať údaje\" na import správ do aplikácie KLIQ.</string>
   <string name="removable_drive_title_send">Odoslať údaje</string>
   <string name="removable_drive_title_receive">Prijať údaje</string>
   <string name="removable_drive_send_intro">Ťuknutím na tlačidlo nižšie vytvoríte nový súbor obsahujúci zašifrované správy. Môžete si vybrať, kam sa súbor uloží.\n\nAk chcete súbor uložiť na vymeniteľný disk, vložte ho teraz.</string>
   <string name="removable_drive_send_no_data">V súčasnosti nie sú žiadne správy čakajúce na odoslanie tomuto kontaktu.</string>
-  <string name="removable_drive_send_not_supported">Tento kontakt používa starú verziu aplikácie Briar alebo staré zariadenie, ktoré túto funkciu nepodporuje.</string>
+  <string name="removable_drive_send_not_supported">Tento kontakt používa starú verziu aplikácie KLIQ alebo staré zariadenie, ktoré túto funkciu nepodporuje.</string>
   <string name="removable_drive_send_button">Výber súboru na exportovanie</string>
   <string name="removable_drive_ongoing">Počkajte na dokončenie prebiehajúcej úlohy</string>
   <string name="removable_drive_receive_intro">Ťuknite na tlačidlo nižšie a vyberte súbor, ktorý vám poslal váš kontakt.\n\nAk je súbor na vymeniteľnom disku, vložte ho teraz.</string>
@@ -883,9 +881,9 @@
   <string name="removable_drive_success_receive_title">Nahrávanie bolo úspešné</string>
   <string name="removable_drive_success_receive_text">Všetky zašifrované správy obsiahnuté v tomto súbore boli prijaté.</string>
   <string name="removable_drive_error_send_title">Chyba pri exportovaní údajov</string>
-  <string name="removable_drive_error_send_text">Došlo k chybe pri zápise údajov do súboru.\n\nAk používate vymeniteľný disk, uistite sa, že je správne vložený a skúste to znova.\n\nAk chyba pretrváva, pošlite spätnú väzbu a informujte o probléme tím Briar.</string>
+  <string name="removable_drive_error_send_text">Došlo k chybe pri zápise údajov do súboru.\n\nAk používate vymeniteľný disk, uistite sa, že je správne vložený a skúste to znova.\n\nAk chyba pretrváva, pošlite spätnú väzbu a informujte o probléme tím KLIQ.</string>
   <string name="removable_drive_error_receive_title">Chyba pri importovaní údajov</string>
-  <string name="removable_drive_error_receive_text">Vybraný súbor neobsahoval nič, čo by Briar mohol rozpoznať.\n\nProsím, skontrolujte, či ste vybrali správny súbor.\n\nAk váš kontakt vytvoril súbor pred viac ako 28 dňami, Briar ho nebude môcť rozpoznať.</string>
+  <string name="removable_drive_error_receive_text">Vybraný súbor neobsahoval nič, čo by KLIQ mohol rozpoznať.\n\nProsím, skontrolujte, či ste vybrali správny súbor.\n\nAk váš kontakt vytvoril súbor pred viac ako 28 dňami, KLIQ ho nebude môcť rozpoznať.</string>
   <!--Screenshots-->
   <!--This is a name to be used in screenshots. Feel free to change it to a local name.-->
   <string name="screenshot_alice">Alica</string>
@@ -896,7 +894,7 @@
   <!--This is a message to be used in screenshots. Please use the same translation for Bob!-->
   <string name="screenshot_message_1">Ahoj, Robo!</string>
   <!--This is a message to be used in screenshots. Please use the same translation for Alice!-->
-  <string name="screenshot_message_2">Ahoj Alica! Vďaka, že si mi povedala o Briar!</string>
+  <string name="screenshot_message_2">Ahoj Alica! Vďaka, že si mi povedala o KLIQ!</string>
   <!--This is a message to be used in screenshots.-->
   <string name="screenshot_message_3">Žiadny problém, dúfam, že sa ti páči 😀</string>
 </resources>

@@ -8,6 +8,7 @@ import org.briarproject.briar.api.blog.BlogCommentHeader;
 import org.briarproject.briar.api.blog.BlogManager;
 import org.briarproject.briar.api.blog.BlogPost;
 import org.briarproject.briar.api.blog.BlogPostHeader;
+import org.briarproject.briar.api.blog.StoryData;
 import org.briarproject.briar.test.BriarIntegrationTest;
 import org.briarproject.briar.test.BriarIntegrationTestComponent;
 import org.briarproject.briar.test.DaggerBriarIntegrationTestComponent;
@@ -27,6 +28,8 @@ import static org.briarproject.briar.api.blog.MessageType.COMMENT;
 import static org.briarproject.briar.api.blog.MessageType.POST;
 import static org.briarproject.briar.api.blog.MessageType.WRAPPED_COMMENT;
 import static org.briarproject.briar.api.blog.MessageType.WRAPPED_POST;
+import static org.briarproject.bramble.test.TestUtils.getRandomBytes;
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -455,6 +458,61 @@ public class BlogManagerIntegrationTest
 			assertEquals(COMMENT, h.getType());
 			assertTrue(((BlogCommentHeader) h).getRootPost().isRssFeed());
 		}
+	}
+
+	@Test
+	public void testReblogMediaPost() throws Exception {
+		// three media parts
+		byte[] data = getRandomBytes(60 * 1024);
+		blogManager0.addLocalMediaPost(blog0.getId(),
+				c0.getClock().currentTimeMillis(), author0, "song",
+				"audio/mpeg", data);
+		sync0To1(4, true);
+
+		BlogPostHeader header = blogManager1.getPostHeaders(blog0.getId())
+				.iterator().next();
+		assertArrayEquals(data, blogManager1.getPostMedia(header.getId()));
+
+		// 1 reblogs: three wrapped parts, wrapped post and comment
+		blogManager1.addLocalComment(author1, blog1.getId(), null, header);
+		sync1To0(5, true);
+
+		BlogCommentHeader h = (BlogCommentHeader) blogManager0
+				.getPostHeaders(blog1.getId()).iterator().next();
+		MessageId parentId = h.getParentId();
+		assertNotNull(parentId);
+		assertEquals("song", blogManager0.getPostText(parentId));
+		assertEquals("audio/mpeg", blogManager0.getPostMediaType(parentId));
+		assertArrayEquals(data, blogManager0.getPostMedia(parentId));
+
+		// 0 reblogs the reblog back into their own blog
+		blogManager0.addLocalComment(author0, blog0.getId(), null, h);
+		for (BlogPostHeader p : blogManager0.getPostHeaders(blog0.getId())) {
+			if (p instanceof BlogCommentHeader) {
+				MessageId root =
+						((BlogCommentHeader) p).getRootPost().getId();
+				assertArrayEquals(data, blogManager0.getPostMedia(root));
+			}
+		}
+	}
+
+	@Test
+	public void testStorySync() throws Exception {
+		StoryData story = new StoryData();
+		story.title = "song";
+		story.audio = getRandomBytes(40 * 1024);
+		byte[] data = story.encode();
+		blogManager0.addLocalMediaPost(blog0.getId(),
+				c0.getClock().currentTimeMillis(), author0, "",
+				StoryData.MIME, data);
+		// two media parts and the post
+		sync0To1(3, true);
+
+		BlogPostHeader header = blogManager1.getPostHeaders(blog0.getId())
+				.iterator().next();
+		assertEquals(StoryData.MIME,
+				blogManager1.getPostMediaType(header.getId()));
+		assertArrayEquals(data, blogManager1.getPostMedia(header.getId()));
 	}
 
 	@Test

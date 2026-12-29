@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-	<item android:drawable="@color/item_background_highlight" android:state_checked="true"/>
+	<item android:state_checked="true">
+		<inset android:insetLeft="8dp" android:insetRight="8dp" android:insetTop="2dp" android:insetBottom="2dp">
+			<shape><corners android:radius="18dp"/><solid android:color="@color/item_background_highlight"/></shape>
+		</inset>
+	</item>
 	<item android:drawable="@android:color/transparent" android:state_checked="false"/>
 </selector>

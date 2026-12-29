@@ -40,25 +40,25 @@ dependencies {
 	implementation project(':bramble-java')
 	implementation project(':briar-core')
 
-	linux "org.briarproject:tor-linux:$tor_version"
-	linux "org.briarproject:lyrebird-linux:$lyrebird_version"
+	linux "org.briarproject:tor-linux:${rootProject.ext.tor_version}"
+	linux "org.briarproject:lyrebird-linux:${rootProject.ext.lyrebird_version}"
 
-	windows "org.briarproject:tor-windows:$tor_version"
-	windows "org.briarproject:lyrebird-windows:$lyrebird_version"
+	windows "org.briarproject:tor-windows:${rootProject.ext.tor_version}"
+	windows "org.briarproject:lyrebird-windows:${rootProject.ext.lyrebird_version}"
 
-	macos "org.briarproject:tor-macos:$tor_version"
-	macos "org.briarproject:lyrebird-macos:$lyrebird_version"
+	macos "org.briarproject:tor-macos:${rootProject.ext.tor_version}"
+	macos "org.briarproject:lyrebird-macos:${rootProject.ext.lyrebird_version}"
 
-	implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:$kotlin_version"
+	implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:${rootProject.ext.kotlin_version}"
 	implementation 'io.javalin:javalin:3.5.0'
 	implementation 'org.slf4j:slf4j-simple:2.0.20'
 	implementation 'com.github.ajalt:clikt:2.8.0'
-	implementation "org.bouncycastle:bcprov-jdk15to18:$bouncy_castle_version"
-	implementation "com.squareup.okhttp3:okhttp:$okhttp_version"
-	implementation "com.fasterxml.jackson.core:jackson-databind:$jackson_version"
-	implementation "org.briarproject:onionwrapper-java:$onionwrapper_version"
+	implementation "org.bouncycastle:bcprov-jdk15to18:${rootProject.ext.bouncy_castle_version}"
+	implementation "com.squareup.okhttp3:okhttp:${rootProject.ext.okhttp_version}"
+	implementation "com.fasterxml.jackson.core:jackson-databind:${rootProject.ext.jackson_version}"
+	implementation "org.briarproject:onionwrapper-java:${rootProject.ext.onionwrapper_version}"
 
-	kapt "com.google.dagger:dagger-compiler:$dagger_version"
+	kapt "com.google.dagger:dagger-compiler:${rootProject.ext.dagger_version}"
 
 	testImplementation project(path: ':bramble-api', configuration: 'testOutput')
 	testImplementation project(path: ':bramble-core', configuration: 'testOutput')
@@ -74,7 +74,7 @@ dependencies {
 	testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:$junitVersion"
 	testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.5.2"
 
-	kaptTest "com.google.dagger:dagger-compiler:$dagger_version"
+	kaptTest "com.google.dagger:dagger-compiler:${rootProject.ext.dagger_version}"
 }
 
 void jarFactory(Jar jarTask, os, architecture, configuration) {
@@ -100,7 +100,7 @@ void jarFactory(Jar jarTask, os, architecture, configuration) {
 		configuration.collect { it.isDirectory() ? it : zipTree(it) }
 	}
 		{
-			it.duplicatesStrategy(DuplicatesStrategy.EXCLUDE)
+			it.duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 			if (os == "linux" || os == "macos") {
 				String[] architectures = [
 					"aarch64",

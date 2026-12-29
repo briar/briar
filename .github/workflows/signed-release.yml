@@ -1,0 +1,81 @@
+name: Signed release APK
+
+on:
+  push:
+    branches:
+      - kliq/signed-release   # unsigned check build
+    tags:
+      - 'kliq-v*'             # signed release
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Install Android SDK 37
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0"
+
+      - name: Restore keystore
+        if: github.ref_type == 'tag'
+        env:
+          KEYSTORE_B64: ${{ secrets.KLIQ_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.KLIQ_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KLIQ_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KLIQ_KEY_PASSWORD }}
+        run: |
+          for v in KEYSTORE_B64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            [ -n "${!v}" ] || { echo "::error::Missing signing secret: $v"; exit 1; }
+          done
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/kliq.p12"
+
+      - name: Build signed release
+        if: github.ref_type == 'tag'
+        env:
+          KLIQ_STORE_FILE: ${{ runner.temp }}/kliq.p12
+          KLIQ_STORE_PASSWORD: ${{ secrets.KLIQ_STORE_PASSWORD }}
+          KLIQ_KEY_ALIAS: ${{ secrets.KLIQ_KEY_ALIAS }}
+          KLIQ_KEY_PASSWORD: ${{ secrets.KLIQ_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon --stacktrace :briar-android:assembleOfficialRelease :briar-android:bundleOfficialRelease
+
+      - name: Build unsigned release (check only)
+        if: github.ref_type == 'branch'
+        run: ./gradlew --no-daemon --stacktrace :briar-android:assembleOfficialRelease
+
+      - name: Verify signature and collect outputs
+        run: |
+          mkdir -p dist
+          out=briar-android/build/outputs
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose --print-certs "$out/apk/official/release/briar-android-official-release.apk"
+            cp "$out/apk/official/release/briar-android-official-release.apk" dist/kliq-lite-release.apk
+            cp "$out/bundle/officialRelease/briar-android-official-release.aab" dist/kliq-lite-release.aab
+          else
+            cp "$out"/apk/official/release/*.apk dist/kliq-lite-release-unsigned.apk
+          fi
+          (cd dist && sha256sum * > SHA256SUMS)
+
+      - name: Upload
+        uses: actions/upload-artifact@v6
+        with:
+          name: kliq-release
+          path: dist/
+          if-no-files-found: error
+
+      - name: Remove keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/kliq.p12"

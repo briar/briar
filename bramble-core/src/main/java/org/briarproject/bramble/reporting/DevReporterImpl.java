@@ -59,6 +59,7 @@ class DevReporterImpl implements DevReporter, EventListener {
 
 	private Socket connectToDevelopers() throws IOException {
 		String onion = devConfig.getDevOnionAddress();
+		if (onion.isEmpty()) throw new IOException("Reporting disabled");
 		Socket s = null;
 		try {
 			s = torSocketFactory.createSocket(onion, 80);
@@ -73,6 +74,8 @@ class DevReporterImpl implements DevReporter, EventListener {
 	@Override
 	public void encryptReportToFile(File reportDir, String filename,
 			String report) throws FileNotFoundException {
+		if (devConfig.getDevOnionAddress().isEmpty())
+			throw new FileNotFoundException("Reporting disabled");
 		LOG.info("Encrypting report to file");
 		byte[] plaintext = StringUtils.toUtf8(report);
 		byte[] ciphertext = crypto.encryptToKey(devConfig.getDevPublicKey(),
@@ -93,7 +96,8 @@ class DevReporterImpl implements DevReporter, EventListener {
 
 	@Override
 	public void eventOccurred(Event e) {
-		if (e instanceof TransportActiveEvent) {
+		if (e instanceof TransportActiveEvent &&
+				!devConfig.getDevOnionAddress().isEmpty()) {
 			TransportActiveEvent t = (TransportActiveEvent) e;
 			if (t.getTransportId().equals(TorConstants.ID))
 				ioExecutor.execute(this::sendReports);
@@ -102,6 +106,7 @@ class DevReporterImpl implements DevReporter, EventListener {
 
 	@Override
 	public int sendReports() {
+		if (devConfig.getDevOnionAddress().isEmpty()) return 0;
 		File reportDir = devConfig.getReportDir();
 		File[] reports = reportDir.listFiles();
 		int reportsSent = 0;
