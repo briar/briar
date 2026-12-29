@@ -104,11 +104,30 @@ abstract class BaseViewModel extends DbViewModel implements EventListener {
 			BlogCommentItem item = new BlogCommentItem(c);
 			text = getPostText(txn, item.getPostHeader().getId());
 			item.setText(text);
+			attachMedia(item);
 			return item;
 		} else {
 			text = getPostText(txn, h.getId());
-			return new BlogPostItem(h, text);
+			BlogPostItem item = new BlogPostItem(h, text);
+			attachMedia(item);
+			return item;
 		}
+	}
+
+	private void attachMedia(BlogPostItem item) {
+		MessageId id = item.getPostHeader().getId();
+		item.loader = (play, callback) -> runOnDbThread(() -> {
+			try {
+				String type = blogManager.getPostMediaType(id);
+				if (type == null) return;
+				boolean video = "video/mp4".equals(type);
+				byte[] bytes = video && !play ? null : blogManager.getPostMedia(id);
+				callback.loaded(video, bytes);
+			} catch (DbException e) {
+				logException(LOG, WARNING, e);
+				callback.loaded(false, null);
+			}
+		});
 	}
 
 	@DatabaseExecutor

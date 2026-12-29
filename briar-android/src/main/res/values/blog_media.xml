@@ -1,0 +1,9 @@
+<resources>
+	<string name="blog_pick">Add photo or MP4 (2 MiB max)</string>
+	<string name="blog_remove">Remove media</string>
+	<string name="blog_preview">Preview media</string>
+	<string name="blog_play">▶ Play video</string>
+	<string name="blog_invalid">Choose a photo or a valid MP4 up to 2 MiB.</string>
+	<string name="blog_metadata">The original video may include location and other metadata. Remove it before publishing if needed.</string>
+	<string name="blog_unavailable">Could not open this media.</string>
+</resources>

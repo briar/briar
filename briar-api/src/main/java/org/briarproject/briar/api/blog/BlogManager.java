@@ -32,6 +32,14 @@ public interface BlogManager {
 	 */
 	int MINOR_VERSION = 0;
 
+	void addLocalMediaPost(GroupId groupId, long timestamp, LocalAuthor author,
+			String html, boolean video, byte[] data) throws DbException,
+			org.briarproject.bramble.api.FormatException,
+			java.security.GeneralSecurityException;
+
+	@Nullable byte[] getPostMedia(MessageId id) throws DbException;
+	@Nullable String getPostMediaType(MessageId id) throws DbException;
+
 	/**
 	 * Adds the given {@link Blog}.
 	 */

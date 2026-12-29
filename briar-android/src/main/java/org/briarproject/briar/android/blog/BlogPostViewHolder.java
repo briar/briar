@@ -8,6 +8,11 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.Button;
+import android.widget.Toast;
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import android.widget.TextView;
 
 import org.briarproject.bramble.api.sync.MessageId;
@@ -42,6 +47,9 @@ class BlogPostViewHolder extends RecyclerView.ViewHolder {
 	private final AuthorView reblogger;
 	private final AuthorView author;
 	private final ImageButton reblogButton;
+	private final ImageView image;
+	private final Button play;
+	private int binding;
 	private final TextView text;
 	private final ViewGroup commentContainer;
 	private final boolean fullText, authorClickable;
@@ -61,6 +69,8 @@ class BlogPostViewHolder extends RecyclerView.ViewHolder {
 		reblogger = v.findViewById(R.id.rebloggerView);
 		author = v.findViewById(R.id.authorView);
 		reblogButton = v.findViewById(R.id.commentView);
+		image = v.findViewById(R.id.blogImage);
+		play = v.findViewById(R.id.blogPlay);
 		text = v.findViewById(R.id.textView);
 		commentContainer = v.findViewById(R.id.commentContainer);
 		padding = ctx.getResources()
@@ -85,6 +95,7 @@ class BlogPostViewHolder extends RecyclerView.ViewHolder {
 
 	void bindItem(BlogPostItem item) {
 		setTransitionName(item.getId());
+		bindMedia(item);
 		if (!fullText) {
 			layout.setClickable(true);
 			layout.setOnClickListener(v -> listener.onBlogPostClick(item));
@@ -133,6 +144,44 @@ class BlogPostViewHolder extends RecyclerView.ViewHolder {
 		} else {
 			reblogger.setVisibility(GONE);
 		}
+	}
+
+	void clearMedia() {
+		binding++;
+		Glide.with(image).clear(image);
+		image.setImageDrawable(null);
+		image.setVisibility(GONE);
+		play.setVisibility(GONE);
+		play.setOnClickListener(null);
+	}
+
+	private void bindMedia(BlogPostItem item) {
+		clearMedia();
+		BlogPostItem.MediaLoader loader = item.loader;
+		if (loader == null) return;
+		int token = binding;
+		loader.load(false, (video, data) -> image.post(() -> {
+			if (binding != token || !image.isAttachedToWindow()) return;
+			if (video) {
+				play.setEnabled(true);
+				play.setVisibility(VISIBLE);
+				play.setOnClickListener(v -> {
+					play.setEnabled(false);
+					loader.load(true, (clip, bytes) -> play.post(() -> {
+						if (binding != token || !play.isAttachedToWindow()) return;
+						play.setEnabled(true);
+						if (clip && bytes != null) BlogMedia.play(ctx, bytes);
+						else Toast.makeText(ctx, R.string.blog_unavailable,
+								Toast.LENGTH_SHORT).show();
+					}));
+				});
+			} else if (data != null) {
+				image.setVisibility(VISIBLE);
+				Glide.with(image).asBitmap().load(data).override(1280, 1280)
+						.fitCenter().diskCacheStrategy(DiskCacheStrategy.NONE)
+						.skipMemoryCache(true).into(image);
+			}
+		}));
 	}
 
 	private void onBindComment(BlogCommentItem item, boolean authorClickable) {

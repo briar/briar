@@ -1,0 +1,9 @@
+<resources>
+	<string name="blog_pick">إضافة صورة أو MP4 حتى ٢ ميجابايت</string>
+	<string name="blog_remove">إزالة المرفق</string>
+	<string name="blog_preview">معاينة المرفق</string>
+	<string name="blog_play">▶ تشغيل الفيديو</string>
+	<string name="blog_invalid">اختر صورة أو فيديو MP4 صالحًا بحد أقصى ٢ ميجابايت.</string>
+	<string name="blog_metadata">قد يحتوي الفيديو الأصلي على موقع التصوير وبيانات أخرى. احذفها قبل النشر إذا لزم الأمر.</string>
+	<string name="blog_unavailable">تعذّر فتح المرفق.</string>
+</resources>

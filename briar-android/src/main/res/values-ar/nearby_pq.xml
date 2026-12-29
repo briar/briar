@@ -1,0 +1,3 @@
+<resources>
+	<string name="require_pq_nearby">اشتراط التشفير الهجين ML-KEM لهذا الربط (تجريبي). سيفشل الربط إذا لم يكن متاحًا.</string>
+</resources>

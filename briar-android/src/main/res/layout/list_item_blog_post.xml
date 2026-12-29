@@ -55,6 +55,32 @@
 			app:layout_constraintTop_toBottomOf="@+id/authorView"
 			tools:text="This is a body text that shows the content of a blog post.\n\nThis one is not short, but it is also not too long." />
 
+		<LinearLayout
+			android:id="@+id/blogMedia"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:gravity="center"
+			android:orientation="vertical"
+			app:layout_constraintStart_toStartOf="parent"
+			app:layout_constraintEnd_toEndOf="parent"
+			app:layout_constraintTop_toBottomOf="@id/textView">
+
+			<ImageView
+				android:id="@+id/blogImage"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:adjustViewBounds="true"
+				android:contentDescription="@string/blog_preview"
+				android:visibility="gone" />
+
+			<Button
+				android:id="@+id/blogPlay"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="@string/blog_play"
+				android:visibility="gone" />
+		</LinearLayout>
+
 		<!-- TODO replace with RecyclerView -->
 		<LinearLayout
 			android:id="@+id/commentContainer"
@@ -62,7 +88,7 @@
 			android:layout_height="wrap_content"
 			android:layout_marginTop="@dimen/listitem_vertical_margin"
 			android:orientation="vertical"
-			app:layout_constraintTop_toBottomOf="@+id/textView">
+			app:layout_constraintTop_toBottomOf="@id/blogMedia">
 
 			<include
 				layout="@layout/list_item_blog_comment"
