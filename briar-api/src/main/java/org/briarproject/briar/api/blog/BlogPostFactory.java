@@ -9,6 +9,7 @@ import org.briarproject.bramble.api.sync.MessageId;
 import org.briarproject.nullsafety.NotNullByDefault;
 
 import java.security.GeneralSecurityException;
+import java.util.List;
 
 import javax.annotation.Nullable;
 
@@ -40,6 +41,32 @@ public interface BlogPostFactory {
 	 */
 	Message rewrapWrappedPost(GroupId groupId, BdfList body)
 			throws FormatException;
+
+	/**
+	 * Wraps a blog post with attached media. The media part IDs refer to
+	 * wrapped parts in the destination group.
+	 */
+	Message wrapMediaPost(GroupId groupId, byte[] descriptor, long timestamp,
+			BdfList body, List<MessageId> partIds) throws FormatException;
+
+	/**
+	 * Re-wraps a previously wrapped post with attached media
+	 */
+	Message rewrapWrappedMediaPost(GroupId groupId, BdfList body,
+			List<MessageId> partIds) throws FormatException;
+
+	/**
+	 * Wraps a media part. The original timestamp is kept, so the original
+	 * part can be reconstructed and its signature verified.
+	 */
+	Message wrapMediaPart(GroupId groupId, byte[] descriptor, long timestamp,
+			BdfList body) throws FormatException;
+
+	/**
+	 * Re-wraps a previously wrapped media part
+	 */
+	Message rewrapWrappedMediaPart(GroupId groupId, long timestamp,
+			BdfList body) throws FormatException;
 
 	/**
 	 * Wraps a blog comment

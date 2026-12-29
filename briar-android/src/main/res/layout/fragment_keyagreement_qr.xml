@@ -6,7 +6,7 @@
 	android:layout_height="match_parent"
 	android:keepScreenOn="true">
 
-	<org.briarproject.briar.android.qrcode.CameraView
+	<app.kliq.lite.android.qrcode.CameraView
 		android:id="@+id/camera_view"
 		android:layout_width="match_parent"
 		android:layout_height="match_parent" />
@@ -50,7 +50,7 @@
 				app:layout_constraintTop_toBottomOf="@+id/connect_progress"
 				tools:text="@string/waiting_for_contact_to_scan" />
 
-			<org.briarproject.briar.android.view.InfoView
+			<app.kliq.lite.android.view.InfoView
 				android:id="@+id/info_view"
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
@@ -61,7 +61,7 @@
 
 		</androidx.constraintlayout.widget.ConstraintLayout>
 
-		<org.briarproject.briar.android.view.QrCodeView
+		<app.kliq.lite.android.view.QrCodeView
 			android:id="@+id/qr_code_view"
 			android:layout_width="match_parent"
 			android:layout_height="0dp"

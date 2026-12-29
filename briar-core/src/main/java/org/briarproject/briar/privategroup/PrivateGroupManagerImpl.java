@@ -1,5 +1,9 @@
 package org.briarproject.briar.privategroup;
 
+import javax.annotation.Nullable;
+import org.briarproject.briar.api.privategroup.GroupImageMessage;
+import org.briarproject.briar.blog.MediaManifest;
+import java.io.ByteArrayOutputStream;
 import org.briarproject.bramble.api.FormatException;
 import org.briarproject.bramble.api.client.BdfIncomingMessageHook;
 import org.briarproject.bramble.api.client.ClientHelper;
@@ -55,6 +59,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import javax.annotation.concurrent.ThreadSafe;
 import javax.inject.Inject;
 
+import static org.briarproject.briar.api.privategroup.MessageType.MEDIA_PART;
 import static org.briarproject.bramble.api.sync.validation.IncomingMessageHook.DeliveryAction.ACCEPT_SHARE;
 import static org.briarproject.briar.api.identity.AuthorInfo.Status.UNVERIFIED;
 import static org.briarproject.briar.api.identity.AuthorInfo.Status.VERIFIED;
@@ -332,7 +337,62 @@ class PrivateGroupManagerImpl extends BdfIncomingMessageHook
 	private String getMessageText(BdfList body) throws FormatException {
 		// Message type (0), member (1), parent ID (2), previous message ID (3),
 		// text (4), signature (5)
-		return body.getString(4);
+		String text = body.getString(4);
+		MediaManifest media = MediaManifest.parse(text);
+		return media == null ? text : media.caption;
+	}
+
+	private boolean isMediaPart(BdfDictionary meta) throws FormatException {
+		return meta.getInt(KEY_TYPE) == MEDIA_PART.getInt();
+	}
+
+	@Override
+	public GroupMessageHeader addLocalImageMessage(Transaction txn,
+			GroupImageMessage m) throws DbException {
+		try {
+			for (Message part : m.getParts()) {
+				BdfDictionary meta = new BdfDictionary();
+				meta.put(KEY_TYPE, MEDIA_PART.getInt());
+				clientHelper.addLocalMessage(txn, part, meta, true, false);
+			}
+		} catch (FormatException e) {
+			throw new DbException(e);
+		}
+		return addLocalMessage(txn, m.getPost());
+	}
+
+	@Override
+	@Nullable
+	public byte[] getMessageImage(Transaction txn, MessageId m)
+			throws DbException {
+		try {
+			BdfList post = clientHelper.getMessageAsList(txn, m);
+			// Join messages have no text
+			if (post.getInt(0) != POST.getInt()) return null;
+			MediaManifest media = MediaManifest.parse(post.getString(4));
+			if (media == null) return null;
+			Author author =
+					clientHelper.parseAndValidateAuthor(post.getList(1));
+			GroupId g = clientHelper.getMessage(txn, m).getGroupId();
+			ByteArrayOutputStream out = new ByteArrayOutputStream();
+			for (int i = 0; i < media.ids.size(); i++) {
+				Message part = clientHelper.getMessage(txn, media.ids.get(i));
+				BdfList body = clientHelper.toList(part);
+				// The parts must be the author's own, from this group
+				if (!part.getGroupId().equals(g) ||
+						body.getInt(0) != MEDIA_PART.getInt() ||
+						!author.equals(clientHelper
+								.parseAndValidateAuthor(body.getList(1))) ||
+						body.getInt(2) != i) {
+					return null;
+				}
+				byte[] bytes = body.getRaw(3);
+				out.write(bytes, 0, bytes.length);
+			}
+			return out.toByteArray();
+		} catch (FormatException e) {
+			throw new DbException(e);
+		}
 	}
 
 	@Override
@@ -351,6 +411,7 @@ class PrivateGroupManagerImpl extends BdfIncomingMessageHook
 			// get all authors we need to get the information for
 			Set<AuthorId> authors = new HashSet<>();
 			for (BdfDictionary meta : metadata.values()) {
+				if (isMediaPart(meta)) continue;
 				authors.add(getAuthor(meta).getId());
 			}
 			// get information for all authors
@@ -361,6 +422,7 @@ class PrivateGroupManagerImpl extends BdfIncomingMessageHook
 			// parse the metadata
 			for (Entry<MessageId, BdfDictionary> entry : metadata.entrySet()) {
 				BdfDictionary meta = entry.getValue();
+				if (isMediaPart(meta)) continue;
 				if (meta.getInt(KEY_TYPE) == JOIN.getInt()) {
 					headers.add(getJoinMessageHeader(txn, g, entry.getKey(),
 							meta, authorInfos));
@@ -537,6 +599,9 @@ class PrivateGroupManagerImpl extends BdfIncomingMessageHook
 				return ACCEPT_SHARE;
 			case POST:
 				handleGroupMessage(txn, m, meta);
+				return ACCEPT_SHARE;
+			case MEDIA_PART:
+				// Nothing to show until the post that refers to it arrives
 				return ACCEPT_SHARE;
 			default:
 				// the validator should only let valid types pass

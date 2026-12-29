@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<org.briarproject.briar.android.view.PullDownLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<app.kliq.lite.android.view.PullDownLayout xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:tools="http://schemas.android.com/tools"
 	android:id="@+id/layout"
 	android:layout_width="match_parent"
@@ -54,4 +54,4 @@
 
 	</com.google.android.material.appbar.AppBarLayout>
 
-</org.briarproject.briar.android.view.PullDownLayout>
+</app.kliq.lite.android.view.PullDownLayout>

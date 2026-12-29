@@ -1,5 +1,6 @@
 package org.briarproject.briar.api.privategroup;
 
+import javax.annotation.Nullable;
 import org.briarproject.bramble.api.FormatException;
 import org.briarproject.bramble.api.db.DbException;
 import org.briarproject.bramble.api.db.Transaction;
@@ -221,5 +222,17 @@ public interface PrivateGroupManager {
 		void removingGroup(Transaction txn, GroupId g) throws DbException;
 
 	}
+
+	/**
+	 * Stores and sends a post with an image.
+	 */
+	GroupMessageHeader addLocalImageMessage(Transaction txn,
+			GroupImageMessage m) throws DbException;
+
+	/**
+	 * Returns the image of the post with the given ID, or null if it has none.
+	 */
+	@Nullable
+	byte[] getMessageImage(Transaction txn, MessageId m) throws DbException;
 
 }

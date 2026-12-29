@@ -14,16 +14,16 @@ dependencies {
 	def jna_version = '5.19.1'
 	implementation "net.java.dev.jna:jna:$jna_version"
 	implementation "net.java.dev.jna:jna-platform:$jna_version"
-	implementation "org.briarproject:onionwrapper-java:$onionwrapper_version"
+	implementation "org.briarproject:onionwrapper-java:${rootProject.ext.onionwrapper_version}"
 
-	annotationProcessor "com.google.dagger:dagger-compiler:$dagger_version"
+	annotationProcessor "com.google.dagger:dagger-compiler:${rootProject.ext.dagger_version}"
 
 	testImplementation project(path: ':bramble-api', configuration: 'testOutput')
 	testImplementation project(path: ':bramble-core', configuration: 'testOutput')
 
-	testImplementation "junit:junit:$junit_version"
-	testImplementation "org.jmock:jmock:$jmock_version"
-	testImplementation "org.jmock:jmock-junit4:$jmock_version"
+	testImplementation "junit:junit:${rootProject.ext.junit_version}"
+	testImplementation "org.jmock:jmock:${rootProject.ext.jmock_version}"
+	testImplementation "org.jmock:jmock-junit4:${rootProject.ext.jmock_version}"
 }
 
 tasks.withType(Test) {

@@ -1,5 +1,6 @@
 package org.briarproject.briar.privategroup;
 
+import org.briarproject.briar.api.privategroup.GroupImageMessage;
 import org.briarproject.bramble.api.contact.Contact;
 import org.briarproject.bramble.api.contact.ContactId;
 import org.briarproject.bramble.api.db.DbException;
@@ -24,6 +25,7 @@ import java.util.Collection;
 
 import javax.annotation.Nullable;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.briarproject.briar.api.autodelete.AutoDeleteConstants.NO_AUTO_DELETE_TIMER;
 import static org.briarproject.briar.api.identity.AuthorInfo.Status.OURSELVES;
 import static org.briarproject.briar.api.privategroup.Visibility.INVISIBLE;
@@ -218,6 +220,41 @@ public class PrivateGroupIntegrationTest
 		sync1To0(1, true);
 		headers = groupManager0.getHeaders(groupId0);
 		assertEquals(4, headers.size());
+	}
+
+	@Test
+	public void testImageMessage() throws Exception {
+		sendInvitation(contactId1From0, c0.getClock().currentTimeMillis(),
+				"Hi!");
+		sync0To1(1, true);
+		groupInvitationManager1
+				.respondToInvitation(contactId0From1, privateGroup0, true);
+		sync1To0(1, true);
+		sync0To1(2, true);
+		sync1To0(1, true);
+
+		byte[] image = new byte[60 * 1024];
+		for (int i = 0; i < image.length; i++) image[i] = (byte) i;
+		long time = Math.max(c0.getClock().currentTimeMillis(),
+				groupManager0.getGroupCount(groupId0).getLatestMsgTime() + 1);
+		GroupImageMessage m = groupMessageFactory.createImageMessage(groupId0,
+				time, null, author0, "A photo",
+				groupManager0.getPreviousMsgId(groupId0), image);
+		assertEquals(3, m.getParts().size());
+		c0.getDatabaseComponent().transaction(false,
+				txn -> groupManager0.addLocalImageMessage(txn, m));
+
+		// three parts and the post
+		sync0To1(4, true);
+
+		MessageId id = m.getPost().getMessage().getId();
+		c1.getDatabaseComponent().transaction(true, txn -> {
+			assertArrayEquals(image,
+					groupManager1.getMessageImage(txn, id));
+			assertEquals("A photo", groupManager1.getMessageText(txn, id));
+		});
+		// parts aren't shown as messages: two joins and the post
+		assertEquals(3, groupManager1.getHeaders(groupId0).size());
 	}
 
 	private void sendInvitation(ContactId c, long timestamp,

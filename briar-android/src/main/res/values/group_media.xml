@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="group_photo">Photo</string>
+	<string name="group_send_photo">Send photo</string>
+	<string name="group_photo_failed">Could not send this photo</string>
+</resources>
